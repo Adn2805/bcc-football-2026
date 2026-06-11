@@ -1,6 +1,6 @@
-# BCC Football Tournament 2026 — Management System
+# BCC Football Tournament 2026  Management System
 
-A premium, real-time sports tournament management system designed and developed by **Adnan ([@__adnan__28](https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==))** as a custom freelance project for hosting a 12-team football tournament in Ambur.
+A premium, real-time sports tournament management system designed and developed by me "Mohammed Adnan" ([@__adnan__28](https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==))** as a custom freelance project for hosting a 12-team football tournament in Ambur.
 
 The application features a sleek, dark-mode glassmorphic user interface fully optimized for mobile devices (iOS/Android) and laptops, backed by a real-time cloud database to sync scores and standings instantly to viewers.
 
