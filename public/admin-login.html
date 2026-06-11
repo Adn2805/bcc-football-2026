@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — BCC Football Tournament 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-card">
+
+    <!-- Logo -->
+    <div class="login-logo">
+      <div class="login-logo-icon">⚽</div>
+      <div class="login-title">Admin Login</div>
+      <div class="login-subtitle">BCC Football Tournament 2026</div>
+    </div>
+
+    <!-- Error Message -->
+    <div class="login-error" id="login-error">Invalid email or password. Please try again.</div>
+
+    <!-- Login Form -->
+    <form id="login-form" class="admin-form">
+
+      <div class="form-group">
+        <label class="form-label" for="email-input">Email Address</label>
+        <input
+          type="email"
+          id="email-input"
+          class="form-control"
+          placeholder="admin@example.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password-input">Password</label>
+        <input
+          type="password"
+          id="password-input"
+          class="form-control"
+          placeholder="••••••••"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="admin-btn admin-btn-primary admin-btn-full admin-btn-lg" id="login-btn">
+        🔐 Sign In
+      </button>
+
+    </form>
+
+    <p style="text-align:center; margin-top:20px; font-size:0.78rem; color:#4b5563;">
+      This is a private admin area. Public users should visit the
+      <a href="index.html" style="color:#00f0ff;">main website</a> instead.
+    </p>
+
+  </div>
+</div>
+
+<script type="module">
+  import { loginWithEmail, redirectIfLoggedIn } from "./js/auth.js";
+
+  // If already logged in, redirect to admin panel
+  redirectIfLoggedIn();
+
+  const form = document.getElementById("login-form");
+  const errorEl = document.getElementById("login-error");
+  const btn = document.getElementById("login-btn");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorEl.classList.remove("show");
+
+    const email = document.getElementById("email-input").value.trim();
+    const password = document.getElementById("password-input").value;
+
+    if (!email || !password) {
+      errorEl.textContent = "Please enter your email and password.";
+      errorEl.classList.add("show");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Signing in...";
+
+    try {
+      await loginWithEmail(email, password);
+      // Redirect to admin panel on success
+      window.location.href = "admin.html";
+    } catch (error) {
+      let message = "Invalid email or password. Please try again.";
+      if (error.code === "auth/too-many-requests") {
+        message = "Too many failed attempts. Please wait a few minutes and try again.";
+      } else if (error.code === "auth/network-request-failed") {
+        message = "Network error. Please check your internet connection.";
+      }
+      errorEl.textContent = message;
+      errorEl.classList.add("show");
+      btn.disabled = false;
+      btn.textContent = "🔐 Sign In";
+    }
+  });
+
+  // Enter key support
+  document.getElementById("password-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") form.dispatchEvent(new Event("submit"));
+  });
+</script>
+</body>
+</html>

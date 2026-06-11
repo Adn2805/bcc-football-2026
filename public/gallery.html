@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tournament Gallery — BCC Football Tournament 2026</title>
+  <meta name="description" content="View live photo gallery from the BCC Football Tournament 2026 at BCC Bismi Turf, Ambur." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#03081e" />
+  <style>
+    /* Gallery Grid & Item styles */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: var(--border-card);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      aspect-ratio: 4/3;
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-purple);
+      box-shadow: 0 8px 24px rgba(0, 94, 255,0.15);
+    }
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,10,30,0.85) 0%, rgba(15,10,30,0) 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    .gallery-caption {
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    /* Lightbox modal */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,10,30,0.95);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .lightbox-modal.open {
+      display: flex;
+    }
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(0, 94, 255,0.3);
+      object-fit: contain;
+    }
+    .lightbox-caption {
+      margin-top: 16px;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .lightbox-close:hover {
+      background: rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+<div class="ticker-wrap" id="ticker-wrap">
+  <div class="ticker"><span class="ticker-item" id="ticker-content">🏆 BCC Football Tournament 2026 — June 7, 2026</span></div>
+</div>
+
+<div id="nav-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:998;"></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand-container">
+      <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">⚽</div>
+      <div><div class="nav-logo-text">BCC Football</div><div class="nav-logo-sub">Tournament 2026</div></div>
+    </a>
+      
+    <div class="nav-dev">
+      <span class="nav-dev-label">Designed & Developed by</span>
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 3px; display: inline-block;">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="fixtures.html">Fixtures</a>
+      <a href="standings.html">Standings</a>
+      <a href="bracket.html">Bracket</a>
+      <a href="scorers.html">Scorers</a>
+      <a href="teams.html">Teams</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="stats.html">Stats</a>
+      <a href="rules.html">Rules</a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html"><span class="mobile-menu-icon">🏠</span> Home</a>
+  <a href="fixtures.html"><span class="mobile-menu-icon">📋</span> Fixtures</a>
+  <a href="standings.html"><span class="mobile-menu-icon">🏆</span> Standings</a>
+  <a href="bracket.html"><span class="mobile-menu-icon">🎯</span> Bracket</a>
+  <a href="scorers.html"><span class="mobile-menu-icon">⚽</span> Top Scorers</a>
+  <a href="teams.html"><span class="mobile-menu-icon">👥</span> Teams</a>
+  <a href="gallery.html" class="active"><span class="mobile-menu-icon">📸</span> Gallery</a>
+  <a href="stats.html"><span class="mobile-menu-icon">📊</span> Stats</a>
+  <a href="rules.html"><span class="mobile-menu-icon">📜</span> Rules</a>
+</div>
+
+<main class="page-container">
+  <div class="section-header">
+    <h1 class="section-title"><span class="icon">📸</span> Tournament Gallery</h1>
+    <p class="section-subtitle">Real-time photos, highlights, and match action</p>
+  </div>
+
+  <!-- Loading Skeletons -->
+  <div id="gallery-loading">
+    <div class="gallery-grid">
+      <div class="skeleton-card skeleton" style="border-radius:12px; aspect-ratio:4/3;"></div>
+      <div class="skeleton-card skeleton" style="border-radius:12px; aspect-ratio:4/3;"></div>
+      <div class="skeleton-card skeleton" style="border-radius:12px; aspect-ratio:4/3;"></div>
+    </div>
+  </div>
+
+  <!-- Gallery List -->
+  <div id="gallery-container" class="hidden">
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+</main>
+
+<!-- Lightbox Modal -->
+<div class="lightbox-modal" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">✕</button>
+  <img class="lightbox-content" id="lightbox-img" src="" alt="" />
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-container">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo footer-logo">
+        <div class="logo-icon">⚽</div>
+        <div class="logo-text"><span class="logo-title">BCC Football</span><span class="logo-year">2026</span></div>
+      </a>
+      <p class="footer-tagline">The Beautiful Game, Beautifully Tracked.</p>
+    </div>
+    <div class="footer-links-group">
+      <h3 class="footer-group-title">Navigation</h3>
+      <ul class="footer-links">
+        <li><a href="index.html" class="footer-link">Home</a></li>
+        <li><a href="fixtures.html" class="footer-link">Fixtures</a></li>
+        <li><a href="standings.html" class="footer-link">Standings</a></li>
+        <li><a href="bracket.html" class="footer-link">Bracket</a></li>
+        <li><a href="scorers.html" class="footer-link">Scorers</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-group">
+      <h3 class="footer-group-title">Tournament</h3>
+      <ul class="footer-links">
+        <li><a href="teams.html" class="footer-link">Teams</a></li>
+        <li><a href="gallery.html" class="footer-link">Gallery</a></li>
+        <li><a href="stats.html" class="footer-link">Stats</a></li>
+        <li><a href="rules.html" class="footer-link">Rules</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 BCC Football Tournament. All rights reserved.</p>
+  
+    <div class="footer-dev">
+      Designed & Developed by 
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+    </div>
+</footer>
+
+<button id="back-to-top" class="back-to-top">▲</button>
+
+<script type="module">
+  import { initNav, showBanner, initBackToTop } from './js/app.js?v=8';
+  import { onGallerySnapshot, onSettingsSnapshot } from './js/db.js?v=8';
+
+  // DOM elements
+  const loadingEl = document.getElementById('gallery-loading');
+  const containerEl = document.getElementById('gallery-container');
+  const gridEl = document.getElementById('gallery-grid');
+  
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.getElementById('lightbox-close');
+
+  // Open Lightbox
+  function openLightbox(url, caption) {
+    if (lightboxImg) lightboxImg.src = url;
+    if (lightboxCaption) lightboxCaption.textContent = caption;
+    if (lightbox) lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  // Close Lightbox
+  function closeLightbox() {
+    if (lightbox) lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  // Render Grid
+  function renderGallery(photos) {
+    if (!photos || photos.length === 0) {
+      gridEl.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1; text-align: center; padding: 60px 24px; color: rgba(255,255,255,0.4); width: 100%;">
+          <div style="font-size: 3rem; margin-bottom: 12px; filter: grayscale(1); opacity: 0.5;">📸</div>
+          <p style="font-size: 1.1rem; font-weight: 600; margin: 0; color: #fff;">No photos uploaded yet</p>
+          <p style="font-size: 0.85rem; margin: 6px 0 0; opacity: 0.7;">Photos of match action and highlights will appear here soon.</p>
+        </div>
+      `;
+      loadingEl.style.display = 'none';
+      containerEl.classList.remove('hidden');
+      return;
+    }
+    
+    gridEl.innerHTML = photos.map(item => `
+      <div class="gallery-item" data-url="${escapeHtml(item.url)}" data-caption="${escapeHtml(item.caption)}">
+        <img class="gallery-img" src="${escapeHtml(item.url)}" alt="${escapeHtml(item.caption)}" loading="lazy" />
+        <div class="gallery-overlay">
+          <div class="gallery-caption">${escapeHtml(item.caption)}</div>
+        </div>
+      </div>
+    `).join('');
+
+    // Attach click events
+    gridEl.querySelectorAll('.gallery-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const url = el.getAttribute('data-url');
+        const caption = el.getAttribute('data-caption');
+        openLightbox(url, caption);
+      });
+    });
+
+    loadingEl.style.display = 'none';
+    containerEl.classList.remove('hidden');
+  }
+
+  function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // Setup page
+  initNav();
+  initBackToTop();
+
+  // Load Firestore snapshots
+  onGallerySnapshot((photos) => {
+    renderGallery(photos);
+  });
+
+  onSettingsSnapshot(settings => {
+    if (settings && settings.announcementEnabled && settings.announcementText) {
+      showBanner(settings.announcementText);
+    }
+  });
+
+</script>
+</body>
+</html>

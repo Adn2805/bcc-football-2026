@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCC Football Tournament 2026 — Organized by Taw Boyz</title>
+  <meta name="description" content="BCC Football Tournament 2026 at BCC Bismi Turf, Ambur on June 7, 2026. Organized by Taw Boyz. 12 teams. Live scores, fixtures, standings and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#03081e" />
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    /* Page-specific styles */
+    .hero-cta-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:24px; }
+  </style>
+</head>
+<body>
+<!-- Ticker Banner -->
+<div class="ticker-wrap" id="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item" id="ticker-content">🏆 BCC Football Tournament 2026 — June 7, 2026 — BCC Bismi Turf, Ambur — Organized by Taw Boyz</span>
+  </div>
+</div>
+
+<!-- NAV OVERLAY (mobile) -->
+<div id="nav-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:998;"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand-container">
+      <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">⚽</div>
+      <div>
+        <div class="nav-logo-text">BCC Football</div>
+        <div class="nav-logo-sub">Tournament 2026</div>
+      </div>
+    </a>
+      
+    <div class="nav-dev">
+      <span class="nav-dev-label">Designed & Developed by</span>
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 3px; display: inline-block;">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="fixtures.html">Fixtures</a>
+      <a href="standings.html">Standings</a>
+      <a href="bracket.html">Bracket</a>
+      <a href="scorers.html">Scorers</a>
+      <a href="teams.html">Teams</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="stats.html">Stats</a>
+      <a href="rules.html">Rules</a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html"><span class="mobile-menu-icon">🏠</span> Home</a>
+  <a href="fixtures.html"><span class="mobile-menu-icon">📋</span> Fixtures</a>
+  <a href="standings.html"><span class="mobile-menu-icon">🏆</span> Standings</a>
+  <a href="bracket.html"><span class="mobile-menu-icon">🎯</span> Bracket</a>
+  <a href="scorers.html"><span class="mobile-menu-icon">⚽</span> Top Scorers</a>
+  <a href="teams.html"><span class="mobile-menu-icon">👥</span> Teams</a>
+  <a href="gallery.html"><span class="mobile-menu-icon">📸</span> Gallery</a>
+  <a href="stats.html"><span class="mobile-menu-icon">📊</span> Stats</a>
+  <a href="rules.html"><span class="mobile-menu-icon">📜</span> Rules</a>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-badge">
+    <span>🏆</span>
+    <span>Organized by Taw Boyz</span>
+  </div>
+  
+  <div class="ucl-banner">
+    <!-- Left: Tournament Info & Countdown -->
+    <div class="ucl-banner-left">
+      <h1 class="ucl-banner-title">BCC <span>Football</span><br/>Tournament 2026</h1>
+      <p class="ucl-banner-subtitle">June 7, 2026 · BCC Bismi Turf, Ambur</p>
+      
+      <!-- Countdown Timer -->
+      <div class="countdown" id="countdown">
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cd-days">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cd-hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cd-mins">00</span>
+          <span class="countdown-label">Mins</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cd-secs">00</span>
+          <span class="countdown-label">Secs</span>
+        </div>
+      </div>
+      
+      <div class="hero-cta-row" style="margin-top: 16px; justify-content: flex-start;">
+        <a href="fixtures.html" class="btn btn-primary btn-sm">Fixtures</a>
+        <a href="standings.html" class="btn btn-secondary btn-sm">Standings</a>
+      </div>
+    </div>
+    
+    <!-- Center: Glowing UCL Trophy Icon -->
+    <div class="ucl-banner-center" aria-hidden="true">
+      <svg class="ucl-trophy-svg" viewBox="0 0 100 120" width="80" height="96">
+        <!-- Outlined Trophy with Cyan Glow -->
+        <path d="M25,25 C25,10 75,10 75,25 L75,55 C75,70 65,85 50,90 C35,85 25,70 25,55 Z" fill="none" stroke="#00f0ff" stroke-width="2" />
+        <path d="M50,90 L50,105 M35,105 L65,105 M30,110 L70,110" fill="none" stroke="#00f0ff" stroke-width="2" />
+        <path d="M25,35 C10,35 10,60 25,60" fill="none" stroke="#00f0ff" stroke-width="2" />
+        <path d="M75,35 C90,35 90,60 75,60" fill="none" stroke="#00f0ff" stroke-width="2" />
+        <!-- Starball elements -->
+        <circle cx="50" cy="42" r="3" fill="#00f0ff" />
+        <circle cx="40" cy="50" r="2.5" fill="#00f0ff" />
+        <circle cx="60" cy="50" r="2.5" fill="#00f0ff" />
+        <circle cx="50" cy="62" r="3" fill="#00f0ff" />
+      </svg>
+    </div>
+    
+    <!-- Right: Next Match Feature -->
+    <div class="ucl-banner-right" id="hero-next-match-box">
+      <div class="skeleton-card skeleton" style="width:280px; height:120px; border-radius:12px; margin:0;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="page-container">
+
+  <!-- Champion Banner (hidden by default, shown when tournament complete) -->
+  <div id="champion-banner" class="champion-banner hidden">
+    <div class="champion-trophy">🏆</div>
+    <div class="champion-label">🎉 BCC Football 2026 Champion 🎉</div>
+    <div class="champion-team" id="champion-team-name">—</div>
+    <p style="color:var(--accent-gold-light); margin-top:8px; font-size:0.9rem;">Congratulations! Tournament Completed.</p>
+  </div>
+
+  <!-- Quick Navigation links - UCL Circular Stories style -->
+  <div class="quick-links-scroll">
+    <a href="fixtures.html" class="quick-link-circle-wrap">
+      <div class="quick-link-circle">
+        <span class="quick-link-circle-icon">📋</span>
+      </div>
+      <span class="quick-link-circle-text">Fixtures</span>
+    </a>
+    <a href="standings.html" class="quick-link-circle-wrap">
+      <div class="quick-link-circle">
+        <span class="quick-link-circle-icon">📊</span>
+      </div>
+      <span class="quick-link-circle-text">Standings</span>
+    </a>
+    <a href="bracket.html" class="quick-link-circle-wrap">
+      <div class="quick-link-circle">
+        <span class="quick-link-circle-icon">🎯</span>
+      </div>
+      <span class="quick-link-circle-text">Bracket</span>
+    </a>
+    <a href="scorers.html" class="quick-link-circle-wrap">
+      <div class="quick-link-circle">
+        <span class="quick-link-circle-icon">⚽</span>
+      </div>
+      <span class="quick-link-circle-text">Scorers</span>
+    </a>
+    <a href="teams.html" class="quick-link-circle-wrap">
+      <div class="quick-link-circle">
+        <span class="quick-link-circle-icon">👥</span>
+      </div>
+      <span class="quick-link-circle-text">Teams</span>
+    </a>
+    <a href="gallery.html" class="quick-link-circle-wrap">
+      <div class="quick-link-circle">
+        <span class="quick-link-circle-icon">📸</span>
+      </div>
+      <span class="quick-link-circle-text">Gallery</span>
+    </a>
+    <a href="stats.html" class="quick-link-circle-wrap">
+      <div class="quick-link-circle">
+        <span class="quick-link-circle-icon">📈</span>
+      </div>
+      <span class="quick-link-circle-text">Stats</span>
+    </a>
+    <a href="rules.html" class="quick-link-circle-wrap">
+      <div class="quick-link-circle">
+        <span class="quick-link-circle-icon">📜</span>
+      </div>
+      <span class="quick-link-circle-text">Rules</span>
+    </a>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="stat-cards-grid" id="stat-cards">
+    <div class="stat-card">
+      <div class="stat-card-icon">👥</div>
+      <div class="stat-card-value" id="stat-teams">12</div>
+      <div class="stat-card-label">Total Teams</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icon">📋</div>
+      <div class="stat-card-value" id="stat-played">0</div>
+      <div class="stat-card-label">Matches Played</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icon">⚽</div>
+      <div class="stat-card-value" id="stat-goals">0</div>
+      <div class="stat-card-label">Goals Scored</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icon">🏟️</div>
+      <div class="stat-card-value" id="stat-remaining">—</div>
+      <div class="stat-card-label">Teams Active</div>
+    </div>
+  </div>
+
+  <!-- Next Match -->
+  <div id="next-match-section">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔜</span> Next Match</h2>
+    </div>
+    <div id="next-match-container">
+      <div class="skeleton-card skeleton"></div>
+    </div>
+  </div>
+
+  <!-- Live Match (if any) -->
+  <div id="live-section" class="hidden">
+    <div class="section-header mt-16">
+      <h2 class="section-title"><span class="icon">🔴</span> Live Now</h2>
+    </div>
+    <div id="live-container"></div>
+  </div>
+
+  <!-- Latest Announcements -->
+  <div class="section-header mt-24">
+    <h2 class="section-title"><span class="icon">📢</span> Announcements</h2>
+  </div>
+  <div id="announcements-container">
+    <div class="skeleton-card skeleton"></div>
+    <div class="skeleton-card skeleton"></div>
+  </div>
+
+  <!-- Rules Summary -->
+  <div class="section-header mt-24">
+    <h2 class="section-title"><span class="icon">📜</span> Quick Rules</h2>
+  </div>
+  <div class="card">
+    <ul class="rules-list">
+      <li>12 teams divided into 3 groups (A, B, C) — 4 teams each. Every team plays all others in their group.</li>
+      <li>Top 2 teams from each group advance to the knockout stage (6 teams total qualify).</li>
+      <li>Ranking: Points (Win=3, Draw=1, Loss=0) → Goal Difference → Goals Scored.</li>
+      <li>Knockout: 3rd–6th ranked play Quarter Finals. 1st & 2nd ranked get byes to Semi Finals.</li>
+      <li>Formation: 8-2-8 (6 players + 2 rolling substitutes on field). No offside rule.</li>
+      <li>Man of the Match medal awarded after every match. Referee decision is final.</li>
+    </ul>
+    <div style="margin-top:14px; text-align:right;">
+      <a href="rules.html" class="btn btn-secondary btn-sm">Full Rules →</a>
+    </div>
+  </div>
+
+  <!-- Entry Info -->
+  <div class="section-header mt-24">
+    <h2 class="section-title"><span class="icon">💰</span> Entry Information</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:1fr; gap:12px;">
+    <div class="card" style="border-color:var(--accent-gold); background:rgba(245,158,11,0.05);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div style="font-size:1.4rem; font-weight:900; color:var(--accent-gold);">₹1,599/-</div>
+          <div style="color:var(--text-muted); font-size:0.85rem;">Entry Fee per Team</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:1rem; font-weight:700; color:var(--text-primary);">₹600 Advance</div>
+          <div style="color:var(--text-muted); font-size:0.8rem;">Required before entry confirmation</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="background:rgba(0, 94, 255,0.05);">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div style="font-size:2rem;">🏆</div>
+        <div>
+          <div style="font-weight:700; color:var(--text-primary);">Grand Champion: Trophy + Medal</div>
+          <div style="color:var(--text-muted); font-size:0.85rem;">Runner Up: Trophy + Medal | Man of the Match every game</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:0.8rem; color:var(--color-danger); font-weight:600; text-align:center; background:rgba(239,68,68,0.07); padding:10px; border-radius:8px; border:1px solid rgba(239,68,68,0.2);">
+      ⚠️ Only 12 slots available — Limited registration! Book your spot now.
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <div class="section-header mt-24">
+    <h2 class="section-title"><span class="icon">📞</span> Contact</h2>
+  </div>
+  <div class="contact-cards">
+    <a href="tel:7418080710" class="contact-card" style="text-decoration:none;">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Call / WhatsApp</div>
+        <div class="contact-value">74180 80710</div>
+      </div>
+    </a>
+    <a href="tel:9597860267" class="contact-card" style="text-decoration:none;">
+      <div class="contact-icon">📱</div>
+      <div>
+        <div class="contact-label">Call / WhatsApp</div>
+        <div class="contact-value">95978 60267</div>
+      </div>
+    </a>
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Venue</div>
+        <div class="contact-value">BCC Bismi Turf, Ambur</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📅</div>
+      <div>
+        <div class="contact-label">Tournament Date</div>
+        <div class="contact-value">June 7, 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code -->
+  <div class="section-header mt-24">
+    <h2 class="section-title"><span class="icon">📲</span> Share Website</h2>
+  </div>
+  <div class="card text-center qr-section">
+    <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:12px;">Scan to open on your phone</p>
+    <div class="qr-code-wrap">
+      <div id="qr-code"></div>
+    </div>
+    <p style="color:var(--text-secondary); font-size:0.8rem; margin-top:8px;" id="site-url-display">bcc-football-2026.web.app</p>
+    <button class="btn btn-secondary btn-sm mt-8" onclick="shareWhatsApp('', 'BCC Football 2026', '', '', '', 'Tournament Website')">📱 Share via WhatsApp</button>
+  </div>
+
+</main>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">⚽ BCC Football Tournament 2026</div>
+  <div class="footer-links">
+    <a href="fixtures.html">Fixtures</a>
+    <a href="standings.html">Standings</a>
+    <a href="teams.html">Teams</a>
+    <a href="rules.html">Rules</a>
+  </div>
+  <div class="footer-text">
+    Organized by <strong style="color:var(--accent-gold);">Taw Boyz</strong> · BCC Bismi Turf, Ambur<br/>
+    📞 74180 80710 / 95978 60267
+  </div>
+    <div class="footer-dev">
+      Designed & Developed by 
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+</footer>
+
+<script type="module">
+  import { initNav, startCountdown, initBackToTop, showBanner, renderMatchCard, sortMatches, showToast, detectLiveMatches, generateQRCode, formatDate } from './js/app.js?v=8';
+  import { onMatchesSnapshot, onAnnouncementsSnapshot, onSettingsSnapshot } from './js/db.js?v=8';
+  import { SITE_URL } from './js/firebase-config.js?v=8';
+
+  // Initialize UI
+  initNav();
+  startCountdown();
+  initBackToTop();
+
+  // QR Code
+  generateQRCode("qr-code", SITE_URL);
+  const siteUrlEl = document.getElementById("site-url-display");
+  if (siteUrlEl) siteUrlEl.textContent = SITE_URL;
+
+  // WhatsApp share override for home page
+  window.shareWhatsApp = function() {
+    const text = encodeURIComponent(`🏆 BCC Football Tournament 2026\n📅 June 7, 2026 | 📍 BCC Bismi Turf, Ambur\nOrganized by Taw Boyz\n🔗 ${SITE_URL}`);
+    window.open(`https://wa.me/?text=${text}`, "_blank");
+  };
+
+  // Real-time: Settings (banner, champion)
+  onSettingsSnapshot((settings) => {
+    showBanner(settings.bannerMessage);
+
+    // Champion banner
+    const banner = document.getElementById("champion-banner");
+    const championName = document.getElementById("champion-team-name");
+    if (settings.tournamentComplete && settings.championTeam) {
+      if (banner) banner.classList.remove("hidden");
+      if (championName) championName.textContent = settings.championTeam;
+    } else {
+      if (banner) banner.classList.add("hidden");
+    }
+  });
+
+  // Real-time: Matches
+  let prevStatuses = {};
+  onMatchesSnapshot((matches) => {
+    // Stats
+    const completed = matches.filter(m => m.status === "completed");
+    const totalGoals = completed.reduce((sum, m) => sum + (Number(m.teamA_goals)||0) + (Number(m.teamB_goals)||0), 0);
+    document.getElementById("stat-played").textContent = completed.length;
+    document.getElementById("stat-goals").textContent = totalGoals;
+
+    // Live matches
+    const live = matches.filter(m => m.status === "live");
+    const liveSection = document.getElementById("live-section");
+    const liveContainer = document.getElementById("live-container");
+    if (live.length > 0) {
+      liveSection.classList.remove("hidden");
+      liveContainer.innerHTML = live.map(m => renderMatchCard(m)).join("");
+    } else {
+      liveSection.classList.add("hidden");
+    }
+
+    // Next upcoming match
+    const upcoming = matches
+      .filter(m => m.status === "upcoming")
+      .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+    const nextContainer = document.getElementById("next-match-container");
+    const heroNextContainer = document.getElementById("hero-next-match-box");
+
+    if (upcoming.length > 0) {
+      const next = upcoming[0];
+      const matchLabelShort = next.matchLabel.split("—")[1] || next.matchLabel;
+
+      if (nextContainer) {
+        nextContainer.innerHTML = `
+          <div class="next-match-card fade-in">
+            <div class="next-match-label">⏰ Next Match Up</div>
+            <div class="next-match-teams">
+              <span class="next-match-team">${next.teamA_name}</span>
+              <span class="next-match-vs">vs</span>
+              <span class="next-match-team">${next.teamB_name}</span>
+            </div>
+            <div class="next-match-info">
+              <span>📋 ${next.matchLabel}</span>
+              <span>📅 ${formatDate(next.date)}</span>
+              <span>🕐 ${next.time}</span>
+              <span>📍 ${next.venue}</span>
+            </div>
+            <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <a href="fixtures.html" class="btn btn-secondary btn-sm">View All Fixtures →</a>
+              <button class="calendar-btn" onclick="addToCalendar('${next.matchLabel}', '${next.date}', '${next.time}', '${next.venue}')">📅 Add to Calendar</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (heroNextContainer) {
+        heroNextContainer.innerHTML = `
+          <div class="ucl-hero-match fade-in">
+            <div class="ucl-hero-match-badge">⏰ Next Match Up</div>
+            <div class="ucl-hero-match-teams">
+              <span class="ucl-hero-match-team">${next.teamA_name}</span>
+              <span class="ucl-hero-match-vs">VS</span>
+              <span class="ucl-hero-match-team">${next.teamB_name}</span>
+            </div>
+            <div class="ucl-hero-match-info">
+              <span>${matchLabelShort} · ${formatDate(next.date)} · ${next.time}</span>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px; justify-content:center;">
+              <a href="fixtures.html" class="btn btn-primary btn-sm" style="min-height:30px; font-size:0.7rem; padding: 4px 12px;">Centre</a>
+              <button class="calendar-btn" onclick="addToCalendar('${next.matchLabel}', '${next.date}', '${next.time}', '${next.venue}')" style="font-size:0.65rem; padding:4px 8px; min-height:30px;">📅 Add</button>
+            </div>
+          </div>
+        `;
+      }
+    } else {
+      const emptyHtml = `
+        <div class="card text-center" style="padding:24px;">
+          <div style="font-size:2rem; margin-bottom:8px;">🏁</div>
+          <div style="color:var(--text-muted);">No upcoming matches at this time.</div>
+        </div>
+      `;
+      if (nextContainer) nextContainer.innerHTML = emptyHtml;
+      if (heroNextContainer) {
+        heroNextContainer.innerHTML = `
+          <div class="ucl-hero-match fade-in" style="padding: 24px 16px;">
+            <div style="font-size: 1.8rem; margin-bottom: 6px;">🏁</div>
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-weight:700; color:var(--text-secondary); text-transform:uppercase; font-size:0.9rem;">Tournament Complete</div>
+          </div>
+        `;
+      }
+    }
+  });
+
+  // Real-time: Announcements (latest 3)
+  onAnnouncementsSnapshot((announcements) => {
+    const container = document.getElementById("announcements-container");
+    const latest = announcements.slice(0, 3);
+
+    if (latest.length === 0) {
+      container.innerHTML = `
+        <div class="card text-center" style="padding:20px;">
+          <div style="color:var(--text-muted); font-size:0.9rem;">No announcements yet.</div>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = latest.map(ann => `
+      <div class="announcement-card ${ann.pinned ? 'pinned' : ''} fade-in">
+        ${ann.pinned ? '<span class="announcement-pin-icon">📌</span>' : '<span class="announcement-pin-icon" style="color:var(--text-muted);">📣</span>'}
+        <div>
+          <div class="announcement-title">${ann.title}</div>
+          <div class="announcement-body">${ann.body}</div>
+          <div class="announcement-date">${ann.createdAt?.toDate ? ann.createdAt.toDate().toLocaleDateString('en-IN', {day:'numeric',month:'short',year:'numeric'}) : ''}</div>
+        </div>
+      </div>
+    `).join("");
+  });
+</script>
+</body>
+</html>

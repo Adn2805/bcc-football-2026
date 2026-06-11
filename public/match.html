@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Match Details — BCC Football Tournament 2026</title>
+  <meta name="description" content="Match detail page for BCC Football Tournament 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#03081e" />
+</head>
+<body>
+<div class="ticker-wrap" id="ticker-wrap">
+  <div class="ticker"><span class="ticker-item" id="ticker-content">🏆 BCC Football Tournament 2026</span></div>
+</div>
+
+<div id="nav-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:998;"></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand-container">
+      <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">⚽</div>
+      <div><div class="nav-logo-text">BCC Football</div><div class="nav-logo-sub">Tournament 2026</div></div>
+    </a>
+      
+    <div class="nav-dev">
+      <span class="nav-dev-label">Designed & Developed by</span>
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 3px; display: inline-block;">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="fixtures.html">Fixtures</a>
+      <a href="standings.html">Standings</a>
+      <a href="bracket.html">Bracket</a>
+      <a href="scorers.html">Scorers</a>
+      <a href="teams.html">Teams</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="stats.html">Stats</a>
+      <a href="rules.html">Rules</a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html"><span class="mobile-menu-icon">🏠</span> Home</a>
+  <a href="fixtures.html"><span class="mobile-menu-icon">📋</span> Fixtures</a>
+  <a href="standings.html"><span class="mobile-menu-icon">🏆</span> Standings</a>
+  <a href="bracket.html"><span class="mobile-menu-icon">🎯</span> Bracket</a>
+  <a href="scorers.html"><span class="mobile-menu-icon">⚽</span> Top Scorers</a>
+  <a href="teams.html"><span class="mobile-menu-icon">👥</span> Teams</a>
+  <a href="gallery.html"><span class="mobile-menu-icon">📸</span> Gallery</a>
+  <a href="stats.html"><span class="mobile-menu-icon">📊</span> Stats</a>
+  <a href="rules.html"><span class="mobile-menu-icon">📜</span> Rules</a>
+</div>
+
+<main class="page-container">
+  <!-- Back button -->
+  <a href="fixtures.html" class="btn btn-secondary btn-sm mb-16" style="display:inline-flex;">
+    ← Back to Fixtures
+  </a>
+
+  <!-- Loading State -->
+  <div id="match-loading">
+    <div class="skeleton-card skeleton" style="height:180px; margin-bottom:16px;"></div>
+    <div class="skeleton-card skeleton" style="height:80px;"></div>
+  </div>
+
+  <!-- Match Not Found -->
+  <div id="match-not-found" class="hidden">
+    <div class="card text-center" style="padding:40px 20px;">
+      <div style="font-size:3rem; margin-bottom:12px;">❌</div>
+      <h3 style="color:var(--text-primary); margin-bottom:8px;">Match Not Found</h3>
+      <p style="color:var(--text-muted); margin-bottom:20px;">This match doesn't exist or may have been removed.</p>
+      <a href="fixtures.html" class="btn btn-primary">View All Fixtures</a>
+    </div>
+  </div>
+
+  <!-- Match Detail Content -->
+  <div id="match-content" class="hidden">
+
+    <!-- Status + Label -->
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+      <div id="match-label-display" style="font-size:0.85rem; color:var(--text-muted); font-weight:600;"></div>
+      <div id="match-status-badge"></div>
+    </div>
+
+    <!-- Scoreline -->
+    <div class="match-detail-scoreline">
+      <div class="scoreline-teams">
+        <div class="scoreline-team" id="match-team-a-name">—</div>
+        <div class="scoreline-score" id="match-scoreline">
+          <span id="sl-goals-a">?</span>
+          <span class="scoreline-dash">—</span>
+          <span id="sl-goals-b">?</span>
+        </div>
+        <div class="scoreline-team" id="match-team-b-name">—</div>
+      </div>
+      <!-- Winner indicator -->
+      <div id="match-winner" style="margin-top:12px; font-size:0.85rem; color:var(--accent-gold); font-weight:700;"></div>
+    </div>
+
+    <!-- Match Info -->
+    <div class="card mb-16" style="padding:16px;">
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px;">
+        <div>
+          <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Date</div>
+          <div style="font-weight:700; color:var(--text-primary); margin-top:2px;" id="match-date">—</div>
+        </div>
+        <div>
+          <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Time</div>
+          <div style="font-weight:700; color:var(--text-primary); margin-top:2px;" id="match-time">—</div>
+        </div>
+        <div>
+          <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Venue</div>
+          <div style="font-weight:700; color:var(--text-primary); margin-top:2px;" id="match-venue">—</div>
+        </div>
+        <div>
+          <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Stage</div>
+          <div style="font-weight:700; color:var(--text-primary); margin-top:2px;" id="match-stage">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Man of the Match -->
+    <div id="mom-section" class="mom-section mb-16 hidden">
+      <div class="mom-icon">⭐</div>
+      <div>
+        <div class="mom-label">Man of the Match</div>
+        <div class="mom-player" id="mom-player-name">—</div>
+        <div class="mom-team" id="mom-team-name">—</div>
+      </div>
+    </div>
+
+    <!-- Share buttons -->
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;" id="share-section">
+      <button class="whatsapp-btn" id="whatsapp-share-btn">📱 Share Result on WhatsApp</button>
+      <button class="calendar-btn" id="calendar-btn">📅 Add to Calendar</button>
+    </div>
+
+    <!-- Live indicator for ongoing match -->
+    <div id="live-indicator" class="hidden" style="background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); border-radius:10px; padding:12px 16px; display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+      <span style="width:10px; height:10px; background:#ef4444; border-radius:50%; animation:pulse-live 1.5s infinite; display:inline-block;"></span>
+      <span style="color:#ef4444; font-weight:700; font-size:0.9rem;">This match is currently LIVE! Scores update in real time.</span>
+    </div>
+
+  </div>
+</main>
+
+<div class="toast-container" id="toast-container"></div>
+
+<footer class="footer">
+  <div class="footer-logo">⚽ BCC Football Tournament 2026</div>
+  <div class="footer-links">
+    <a href="fixtures.html">Fixtures</a>
+    <a href="standings.html">Standings</a>
+    <a href="teams.html">Teams</a>
+    <a href="rules.html">Rules</a>
+  </div>
+  <div class="footer-text">Organized by <strong style="color:var(--accent-gold);">Taw Boyz</strong> · BCC Bismi Turf, Ambur</div>
+    <div class="footer-dev">
+      Designed & Developed by 
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+</footer>
+
+<script type="module">
+  import { initNav, showBanner, showToast, formatDate } from './js/app.js?v=8';
+  import { onMatchSnapshot, onSettingsSnapshot } from './js/db.js?v=8';
+  import { SITE_URL } from './js/firebase-config.js?v=8';
+
+  initNav();
+
+  onSettingsSnapshot(s => showBanner(s.bannerMessage));
+
+  // Get match ID from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const matchId = urlParams.get("id");
+
+  if (!matchId) {
+    document.getElementById("match-loading").style.display = "none";
+    document.getElementById("match-not-found").classList.remove("hidden");
+  } else {
+    // Listen to this specific match in real time
+    onMatchSnapshot(matchId, (match) => {
+      document.getElementById("match-loading").style.display = "none";
+
+      if (!match) {
+        document.getElementById("match-not-found").classList.remove("hidden");
+        return;
+      }
+
+      document.getElementById("match-content").classList.remove("hidden");
+      document.title = `${match.teamA_name} vs ${match.teamB_name} — BCC Football 2026`;
+
+      // Team names
+      document.getElementById("match-team-a-name").textContent = match.teamA_name || "—";
+      document.getElementById("match-team-b-name").textContent = match.teamB_name || "—";
+      document.getElementById("match-label-display").textContent = match.matchLabel || "";
+
+      // Status badge
+      const statusBadge = document.getElementById("match-status-badge");
+      if (match.status === "live") {
+        statusBadge.innerHTML = `<span class="badge badge-live">LIVE</span>`;
+        document.getElementById("live-indicator").classList.remove("hidden");
+      } else if (match.status === "completed") {
+        statusBadge.innerHTML = `<span class="badge badge-completed">COMPLETED</span>`;
+        document.getElementById("live-indicator").classList.add("hidden");
+      } else {
+        statusBadge.innerHTML = `<span class="badge badge-upcoming">UPCOMING</span>`;
+        document.getElementById("live-indicator").classList.add("hidden");
+      }
+
+      // Scores
+      const goalA = match.teamA_goals;
+      const goalB = match.teamB_goals;
+      document.getElementById("sl-goals-a").textContent = goalA ?? "—";
+      document.getElementById("sl-goals-b").textContent = goalB ?? "—";
+
+      // Winner indicator
+      const winnerEl = document.getElementById("match-winner");
+      if (match.status === "completed" && goalA !== null && goalB !== null) {
+        if (goalA > goalB) winnerEl.textContent = `🏆 ${match.teamA_name} wins!`;
+        else if (goalB > goalA) winnerEl.textContent = `🏆 ${match.teamB_name} wins!`;
+        else winnerEl.textContent = "🤝 Match ended in a Draw";
+      } else {
+        winnerEl.textContent = "";
+      }
+
+      // Match info
+      document.getElementById("match-date").textContent = formatDate(match.date) || "—";
+      document.getElementById("match-time").textContent = match.time || "—";
+      document.getElementById("match-venue").textContent = match.venue || "—";
+      document.getElementById("match-stage").textContent = match.stage || "—";
+
+      // Man of the Match
+      const momSection = document.getElementById("mom-section");
+      if (match.mom_player) {
+        momSection.classList.remove("hidden");
+        document.getElementById("mom-player-name").textContent = match.mom_player;
+        document.getElementById("mom-team-name").textContent = match.mom_team ? `(${match.mom_team})` : "";
+      } else {
+        momSection.classList.add("hidden");
+      }
+
+      // Share buttons
+      const shareSection = document.getElementById("share-section");
+      if (match.status === "completed") {
+        document.getElementById("whatsapp-share-btn").style.display = "inline-flex";
+        document.getElementById("calendar-btn").style.display = "none";
+      } else if (match.status === "upcoming") {
+        document.getElementById("whatsapp-share-btn").style.display = "none";
+        document.getElementById("calendar-btn").style.display = "inline-flex";
+      } else {
+        document.getElementById("whatsapp-share-btn").style.display = "none";
+        document.getElementById("calendar-btn").style.display = "none";
+      }
+
+      // WhatsApp share
+      document.getElementById("whatsapp-share-btn").onclick = () => {
+        const text = encodeURIComponent(
+          `⚽ BCC Football Tournament 2026\n${match.teamA_name} ${goalA} — ${goalB} ${match.teamB_name}\n📌 ${match.matchLabel}\n🔗 ${SITE_URL}/match.html?id=${match.id}`
+        );
+        window.open(`https://wa.me/?text=${text}`, "_blank");
+      };
+
+      // Add to calendar
+      document.getElementById("calendar-btn").onclick = () => {
+        window.addToCalendar(match.matchLabel, match.date, match.time, match.venue);
+      };
+    });
+  }
+
+  // addToCalendar from app.js imported globally via the match card
+  // But we need it here directly
+  window.addToCalendar = function(title, date, time, venue) {
+    const [year, month, day] = (date || "2026-06-07").split("-");
+    const timeMatch = (time || "09:00 AM").match(/(\d+):(\d+)\s?(AM|PM)/i);
+    let hour = parseInt(timeMatch?.[1] || "9", 10);
+    const minute = parseInt(timeMatch?.[2] || "0", 10);
+    const isPM = (timeMatch?.[3] || "").toUpperCase() === "PM";
+    if (isPM && hour !== 12) hour += 12;
+    if (!isPM && hour === 12) hour = 0;
+    const pad = n => String(n).padStart(2, "0");
+    const dtStart = `${year}${month}${day}T${pad(hour)}${pad(minute)}00`;
+    const dtEnd = `${year}${month}${day}T${pad(hour+1)}${pad(minute)}00`;
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0",
+      "BEGIN:VEVENT",
+      `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
+      `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
+      `SUMMARY:${title} - BCC Football 2026`,
+      `LOCATION:${venue}`,
+      "STATUS:CONFIRMED",
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\n");
+    const blob = new Blob([ics], { type: "text/calendar" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "bcc-match.ics"; a.click();
+    URL.revokeObjectURL(url);
+  };
+</script>
+</body>
+</html>

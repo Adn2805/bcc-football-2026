@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BCC Football Tournament 2026 – Live Fixtures, Scores & Match Schedule" />
+  <meta name="theme-color" content="#0f0a1e" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Fixtures | BCC Football Tournament 2026" />
+  <meta property="og:description" content="Follow live scores, upcoming matches and completed results for BCC Football Tournament 2026." />
+  <meta property="og:type" content="website" />
+
+  <title>Fixtures | BCC Football Tournament 2026</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=8" />
+
+  <style>
+    /* ─── Page-level overrides & component styles ─── */
+
+    /* Announcement Banner */
+    #site-banner {
+      display: none;
+      background: linear-gradient(90deg, #005eff, #f59e0b);
+      color: #fff;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      position: relative;
+      z-index: 200;
+    }
+    #site-banner.visible { display: block; }
+    #site-banner .banner-close {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 10, 30, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 94, 255, 0.25);
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+    .navbar-brand .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #005eff, #f59e0b);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .navbar-brand .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .navbar-brand .brand-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+    .navbar-brand .brand-sub {
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: #f59e0b;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: none;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+    .nav-links a {
+      display: block;
+      padding: 0.45rem 0.85rem;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(0, 94, 255, 0.25);
+    }
+    .nav-links a.active { color: #00f0ff; }
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+      border-radius: 6px;
+    }
+    @media (min-width: 768px) { .hamburger { display: none; } }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: rgba(15, 10, 30, 0.98);
+      border-bottom: 1px solid rgba(0, 94, 255, 0.25);
+      padding: 0.75rem 1rem 1rem;
+      position: absolute;
+      top: 64px;
+      left: 0;
+      right: 0;
+      z-index: 99;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 0.7rem 0.5rem;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a.active { color: #00f0ff; }
+    .mobile-menu a:hover { color: #fff; }
+
+    /* ── Page Hero ── */
+    .page-hero {
+      background: linear-gradient(160deg, #1e1440 0%, #0f0a1e 60%);
+      padding: 3.5rem 1rem 2.5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 94, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 50%, rgba(0, 94, 255,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 80% 30%, rgba(245,158,11,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 0.5rem;
+      position: relative;
+    }
+    .page-hero h1 span { color: #f59e0b; }
+    .page-hero p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.6);
+      margin: 0;
+      position: relative;
+    }
+
+    /* ── Live Indicator strip ── */
+    .live-strip {
+      background: rgba(239,68,68,0.12);
+      border-bottom: 1px solid rgba(239,68,68,0.2);
+      padding: 0.45rem 1rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: #fca5a5;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .live-strip.has-live { display: flex; }
+    .live-strip .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    /* ── Filter Tabs ── */
+    .filters-wrapper {
+      background: rgba(30, 20, 64, 0.6);
+      border-bottom: 1px solid rgba(0, 94, 255, 0.15);
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+      backdrop-filter: blur(8px);
+    }
+    .filters-scroll {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 0.65rem 1rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .filters-scroll::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      flex-shrink: 0;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      border: 1px solid rgba(0, 94, 255,0.3);
+      background: transparent;
+      color: rgba(255,255,255,0.65);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .filter-btn:hover {
+      border-color: rgba(0, 94, 255,0.6);
+      color: #fff;
+      background: rgba(0, 94, 255,0.15);
+    }
+    .filter-btn.active {
+      background: #005eff;
+      border-color: #005eff;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(0, 94, 255,0.4);
+    }
+    .filter-btn[data-filter="live"].active {
+      background: #ef4444;
+      border-color: #ef4444;
+      box-shadow: 0 0 12px rgba(239,68,68,0.4);
+    }
+    .filter-btn[data-filter="upcoming"].active {
+      background: #d97706;
+      border-color: #d97706;
+      box-shadow: 0 0 12px rgba(217,119,6,0.4);
+    }
+    .filter-btn[data-filter="completed"].active {
+      background: #16a34a;
+      border-color: #16a34a;
+      box-shadow: 0 0 12px rgba(22,163,74,0.4);
+    }
+
+    /* ── Main Content ── */
+    .fixtures-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    /* Match count summary */
+    .match-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .match-count {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .match-count strong {
+      color: #00f0ff;
+      font-weight: 600;
+    }
+    .sort-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      cursor: default;
+    }
+    .sort-toggle svg { opacity: 0.6; }
+
+    /* ── Section Label ── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 1.75rem 0 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .section-label .label-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+    .section-label.live-label { color: #ef4444; }
+    .section-label.upcoming-label { color: #f59e0b; }
+    .section-label.completed-label { color: #4ade80; }
+
+    /* ── Match Grid ── */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .match-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .match-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ── Match Card ── */
+    .match-card {
+      background: #1e1440;
+      border: 1px solid rgba(0, 94, 255,0.18);
+      border-radius: 14px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      animation: cardIn 0.35s ease both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .match-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 94, 255,0.45);
+      box-shadow: 0 8px 28px rgba(0, 94, 255,0.18);
+    }
+    .match-card.live-card {
+      border-color: rgba(239,68,68,0.4);
+      box-shadow: 0 0 0 1px rgba(239,68,68,0.2), 0 6px 24px rgba(239,68,68,0.12);
+    }
+    .match-card.live-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ef4444, #f97316, #ef4444);
+      background-size: 200% 100%;
+      animation: shimmerBar 2s linear infinite;
+    }
+    .match-card.upcoming-card {
+      border-color: rgba(245,158,11,0.25);
+    }
+    .match-card.completed-card {
+      border-color: rgba(74,222,128,0.18);
+      opacity: 0.88;
+    }
+    @keyframes shimmerBar {
+      0%   { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    /* Card Top Row */
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stage-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #00f0ff;
+      background: rgba(0, 94, 255,0.15);
+      padding: 0.18rem 0.55rem;
+      border-radius: 50px;
+    }
+    /* Status Badges */
+    .status-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.6rem;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .status-badge.live {
+      background: rgba(239,68,68,0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.35);
+    }
+    .status-badge.live .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    .status-badge.upcoming {
+      background: rgba(245,158,11,0.15);
+      color: #fcd34d;
+      border: 1px solid rgba(245,158,11,0.3);
+    }
+    .status-badge.completed {
+      background: rgba(74,222,128,0.12);
+      color: #86efac;
+      border: 1px solid rgba(74,222,128,0.25);
+    }
+
+    /* Teams Row */
+    .teams-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .team-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      flex: 1;
+      min-width: 0;
+    }
+    .team-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2d1f6e, #005eff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      border: 2px solid rgba(0, 94, 255,0.3);
+      overflow: hidden;
+    }
+    .team-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .team-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+    /* Score / VS */
+    .score-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      flex-shrink: 0;
+    }
+    .score-display {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .score-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      min-width: 1.4ch;
+      text-align: center;
+    }
+    .score-num.winner { color: #f59e0b; }
+    .score-sep {
+      font-size: 1rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.3);
+    }
+    .vs-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+    .match-minute {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #f87171;
+      letter-spacing: 0.04em;
+    }
+
+    /* Card Meta */
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .meta-row svg {
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+    .meta-row span { line-height: 1.4; }
+
+    /* Card Actions */
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: rgba(255,255,255,0.65);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .action-btn:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-color: rgba(255,255,255,0.2);
+    }
+    .action-btn.whatsapp:hover {
+      background: rgba(37,211,102,0.15);
+      border-color: rgba(37,211,102,0.35);
+      color: #4ade80;
+    }
+    .action-btn.calendar:hover {
+      background: rgba(96,165,250,0.15);
+      border-color: rgba(96,165,250,0.35);
+      color: #93c5fd;
+    }
+
+    /* ── Skeleton Loading ── */
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .skeleton-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .skeleton-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .skeleton-card {
+      background: #1e1440;
+      border: 1px solid rgba(0, 94, 255,0.12);
+      border-radius: 14px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite;
+      border-radius: 6px;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .sk-row { display: flex; justify-content: space-between; }
+    .sk-pill { height: 20px; width: 70px; border-radius: 50px; }
+    .sk-teams {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .sk-team { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; flex: 1; }
+    .sk-avatar { width: 44px; height: 44px; border-radius: 50%; }
+    .sk-name { height: 12px; width: 70%; border-radius: 4px; }
+    .sk-score { width: 60px; height: 30px; border-radius: 6px; }
+    .sk-meta-line { height: 11px; width: 80%; }
+    .sk-meta-line.short { width: 55%; }
+
+    /* ── Empty State ── */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      display: none;
+    }
+    .empty-state.visible { display: block; }
+    .empty-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+    .empty-state h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      margin: 0 0 0.4rem;
+    }
+    .empty-state p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+      margin: 0;
+    }
+
+    /* ── Toast ── */
+    #toast-container {
+      position: fixed;
+      bottom: 5rem;
+      right: 1rem;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+    .toast {
+      background: #1e1440;
+      border: 1px solid rgba(0, 94, 255,0.3);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      max-width: 300px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      animation: toastIn 0.35s ease both;
+      pointer-events: all;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(60px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .toast.toast-live {
+      border-color: rgba(239,68,68,0.4);
+      background: rgba(30,10,20,0.98);
+    }
+    .toast-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .toast-body { flex: 1; }
+    .toast-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 0.15rem;
+    }
+    .toast-msg {
+      font-size: 0.73rem;
+      color: rgba(255,255,255,0.55);
+      margin: 0;
+      line-height: 1.4;
+    }
+    .toast-close {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.4);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0;
+      flex-shrink: 0;
+      pointer-events: all;
+    }
+    .toast-close:hover { color: #fff; }
+    .toast.removing {
+      animation: toastOut 0.3s ease forwards;
+    }
+    @keyframes toastOut {
+      to { opacity: 0; transform: translateX(60px); }
+    }
+
+    /* ── Back to Top ── */
+    #back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.25rem;
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #005eff, #002288);
+      border: none;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 94, 255,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 150;
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+    #back-to-top:hover {
+      box-shadow: 0 6px 20px rgba(0, 94, 255,0.6);
+      transform: translateY(-2px);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: rgba(15,10,30,0.98);
+      border-top: 1px solid rgba(0, 94, 255,0.2);
+      padding: 2.5rem 1rem 1.5rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    @media (min-width: 640px) {
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+    }
+    .footer-brand h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 0.5rem;
+    }
+    .footer-brand p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .footer-col h4 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #00f0ff;
+      margin: 0 0 0.75rem;
+    }
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .footer-col ul li a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+      margin: 0;
+    }
+    .footer-bottom a {
+      color: rgba(0, 94, 255,0.7);
+      text-decoration: none;
+    }
+    .footer-bottom a:hover { color: #00f0ff; }
+
+    /* ── Pulse Keyframe ── */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.85); }
+    }
+  </style>
+</head>
+<body>
+<!-- ═══════════════════════════════════════════════
+     ANNOUNCEMENT BANNER
+════════════════════════════════════════════════ -->
+<div id="site-banner" role="alert" aria-live="polite">
+  <span id="banner-text"></span>
+  <button class="banner-close" id="banner-close-btn" aria-label="Dismiss banner">✕</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand-container">
+      <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">⚽</div>
+      <div>
+        <div class="nav-logo-text">BCC Football</div>
+        <div class="nav-logo-sub">Tournament 2026</div>
+      </div>
+    </a>
+      
+    <div class="nav-dev">
+      <span class="nav-dev-label">Designed & Developed by</span>
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 3px; display: inline-block;">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="fixtures.html" class="active">Fixtures</a>
+      <a href="standings.html">Standings</a>
+      <a href="bracket.html">Bracket</a>
+      <a href="scorers.html">Scorers</a>
+      <a href="teams.html">Teams</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="stats.html">Stats</a>
+      <a href="rules.html">Rules</a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html"><span class="mobile-menu-icon">🏠</span> Home</a>
+  <a href="fixtures.html" class="active"><span class="mobile-menu-icon">📋</span> Fixtures</a>
+  <a href="standings.html"><span class="mobile-menu-icon">🏆</span> Standings</a>
+  <a href="bracket.html"><span class="mobile-menu-icon">🎯</span> Bracket</a>
+  <a href="scorers.html"><span class="mobile-menu-icon">⚽</span> Top Scorers</a>
+  <a href="teams.html"><span class="mobile-menu-icon">👥</span> Teams</a>
+  <a href="gallery.html"><span class="mobile-menu-icon">📸</span> Gallery</a>
+  <a href="stats.html"><span class="mobile-menu-icon">📊</span> Stats</a>
+  <a href="rules.html"><span class="mobile-menu-icon">📜</span> Rules</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     LIVE STRIP
+════════════════════════════════════════════════ -->
+<div class="live-strip" id="live-strip" aria-live="polite" aria-atomic="true">
+  <span class="pulse-dot" aria-hidden="true"></span>
+  <span id="live-strip-text">Matches are LIVE right now!</span>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE HERO
+════════════════════════════════════════════════ -->
+<header class="page-hero">
+  <h1>Match <span>Fixtures</span></h1>
+  <p>Live scores · Results · Upcoming schedule</p>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     FILTER TABS
+════════════════════════════════════════════════ -->
+<div class="filters-wrapper" role="navigation" aria-label="Match filters">
+  <div class="filters-scroll" role="tablist" aria-label="Filter matches">
+    <button class="filter-btn active" data-filter="all"       role="tab" aria-selected="true"  aria-controls="matches-section">All</button>
+    <button class="filter-btn"        data-filter="upcoming"  role="tab" aria-selected="false" aria-controls="matches-section">Upcoming</button>
+    <button class="filter-btn"        data-filter="live"      role="tab" aria-selected="false" aria-controls="matches-section">🔴 Live</button>
+    <button class="filter-btn"        data-filter="completed" role="tab" aria-selected="false" aria-controls="matches-section">Completed</button>
+    <button class="filter-btn"        data-filter="group-a"   role="tab" aria-selected="false" aria-controls="matches-section">Group A</button>
+    <button class="filter-btn"        data-filter="group-b"   role="tab" aria-selected="false" aria-controls="matches-section">Group B</button>
+    <button class="filter-btn"        data-filter="group-c"   role="tab" aria-selected="false" aria-controls="matches-section">Group C</button>
+    <button class="filter-btn"        data-filter="qf"        role="tab" aria-selected="false" aria-controls="matches-section">QF</button>
+    <button class="filter-btn"        data-filter="sf"        role="tab" aria-selected="false" aria-controls="matches-section">SF</button>
+    <button class="filter-btn"        data-filter="final"     role="tab" aria-selected="false" aria-controls="matches-section">Final</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════════ -->
+<main class="fixtures-main" id="matches-section" role="tabpanel">
+
+  <!-- Match summary bar -->
+  <div class="match-summary">
+    <p class="match-count" id="match-count" aria-live="polite" aria-atomic="true">
+      Showing <strong id="count-num">–</strong> matches
+    </p>
+    <div class="sort-toggle">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 6h18M7 12h10M11 18h2"/>
+      </svg>
+      Live first · Upcoming by date · Completed newest
+    </div>
+  </div>
+
+  <!-- ── Loading Skeletons ── -->
+  <div id="skeletons" class="skeleton-grid" aria-label="Loading matches…" aria-busy="true">
+    <!-- Skeleton 1 -->
+    <div class="skeleton-card" aria-hidden="true">
+      <div class="sk-row">
+        <div class="skeleton sk-pill"></div>
+        <div class="skeleton sk-pill" style="width:55px"></div>
+      </div>
+      <div class="sk-teams">
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+        <div class="skeleton sk-score"></div>
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+      </div>
+      <div class="skeleton sk-meta-line"></div>
+      <div class="skeleton sk-meta-line short"></div>
+    </div>
+    <!-- Skeleton 2 -->
+    <div class="skeleton-card" aria-hidden="true">
+      <div class="sk-row">
+        <div class="skeleton sk-pill"></div>
+        <div class="skeleton sk-pill" style="width:55px"></div>
+      </div>
+      <div class="sk-teams">
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+        <div class="skeleton sk-score"></div>
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+      </div>
+      <div class="skeleton sk-meta-line"></div>
+      <div class="skeleton sk-meta-line short"></div>
+    </div>
+    <!-- Skeleton 3 -->
+    <div class="skeleton-card" aria-hidden="true">
+      <div class="sk-row">
+        <div class="skeleton sk-pill"></div>
+        <div class="skeleton sk-pill" style="width:55px"></div>
+      </div>
+      <div class="sk-teams">
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+        <div class="skeleton sk-score"></div>
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+      </div>
+      <div class="skeleton sk-meta-line"></div>
+      <div class="skeleton sk-meta-line short"></div>
+    </div>
+    <!-- Skeleton 4 -->
+    <div class="skeleton-card" aria-hidden="true">
+      <div class="sk-row">
+        <div class="skeleton sk-pill"></div>
+        <div class="skeleton sk-pill" style="width:55px"></div>
+      </div>
+      <div class="sk-teams">
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+        <div class="skeleton sk-score"></div>
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+      </div>
+      <div class="skeleton sk-meta-line"></div>
+      <div class="skeleton sk-meta-line short"></div>
+    </div>
+    <!-- Skeleton 5 -->
+    <div class="skeleton-card" aria-hidden="true">
+      <div class="sk-row">
+        <div class="skeleton sk-pill"></div>
+        <div class="skeleton sk-pill" style="width:55px"></div>
+      </div>
+      <div class="sk-teams">
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+        <div class="skeleton sk-score"></div>
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+      </div>
+      <div class="skeleton sk-meta-line"></div>
+      <div class="skeleton sk-meta-line short"></div>
+    </div>
+    <!-- Skeleton 6 -->
+    <div class="skeleton-card" aria-hidden="true">
+      <div class="sk-row">
+        <div class="skeleton sk-pill"></div>
+        <div class="skeleton sk-pill" style="width:55px"></div>
+      </div>
+      <div class="sk-teams">
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+        <div class="skeleton sk-score"></div>
+        <div class="sk-team">
+          <div class="skeleton sk-avatar"></div>
+          <div class="skeleton sk-name"></div>
+        </div>
+      </div>
+      <div class="skeleton sk-meta-line"></div>
+      <div class="skeleton sk-meta-line short"></div>
+    </div>
+  </div>
+
+  <!-- ── Live Matches Section ── -->
+  <div id="section-live" style="display:none">
+    <div class="section-label live-label">
+      <span>🔴 Live Now</span>
+      <span class="label-line" aria-hidden="true"></span>
+    </div>
+    <div class="match-grid" id="grid-live" role="list" aria-label="Live matches"></div>
+  </div>
+
+  <!-- ── Upcoming Matches Section ── -->
+  <div id="section-upcoming" style="display:none">
+    <div class="section-label upcoming-label">
+      <span>🗓 Upcoming</span>
+      <span class="label-line" aria-hidden="true"></span>
+    </div>
+    <div class="match-grid" id="grid-upcoming" role="list" aria-label="Upcoming matches"></div>
+  </div>
+
+  <!-- ── Completed Matches Section ── -->
+  <div id="section-completed" style="display:none">
+    <div class="section-label completed-label">
+      <span>✅ Completed</span>
+      <span class="label-line" aria-hidden="true"></span>
+    </div>
+    <div class="match-grid" id="grid-completed" role="list" aria-label="Completed matches"></div>
+  </div>
+
+  <!-- ── Empty State ── -->
+  <div class="empty-state" id="empty-state" role="status">
+    <div class="empty-icon">📭</div>
+    <h3>No matches found</h3>
+    <p>Try a different filter or check back later.</p>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>⚽ BCC Football 2026</h3>
+        <p>The premier internal football tournament. Passion, teamwork, and glory on every pitch.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fixtures.html">Fixtures</a></li>
+          <li><a href="standings.html">Standings</a></li>
+          <li><a href="teams.html">Teams</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="stats.html">Tournament Stats</a></li>
+          <li><a href="#" id="footer-rules">Tournament Rules</a></li>
+          <li><a href="#" id="footer-contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 BCC Football Tournament. All rights reserved.</p>
+      <p>Built with ❤️ for the beautiful game</p>
+    
+    <div class="footer-dev">
+      Designed & Developed by 
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     TOAST CONTAINER
+════════════════════════════════════════════════ -->
+<div id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+<!-- ═══════════════════════════════════════════════
+     BACK TO TOP
+════════════════════════════════════════════════ -->
+<button id="back-to-top" aria-label="Back to top" title="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<!-- ═══════════════════════════════════════════════
+     FIREBASE & APP SCRIPTS
+════════════════════════════════════════════════ -->
+<script type="module">
+  /* ─────────────────────────────────────────────────
+     Imports
+  ───────────────────────────────────────────────── */
+  import { initializeApp }       from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+  import { getFirestore,
+           collection,
+           onSnapshot,
+           query,
+           orderBy }             from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+  /* ── Optional shared helpers (graceful fallback if module not found) ── */
+  let initNav, showBanner, renderMatchCard, sortMatches, showToast,
+      detectLiveMatches, initBackToTop, onMatchesSnapshot,
+      onSettingsSnapshot, SITE_URL;
+
+  try {
+    const appJs = await import('./js/app.js?v=8');
+    initNav          = appJs.initNav;
+    showBanner       = appJs.showBanner;
+    renderMatchCard  = appJs.renderMatchCard;
+    sortMatches      = appJs.sortMatches;
+    showToast        = appJs.showToast;
+    detectLiveMatches = appJs.detectLiveMatches;
+    initBackToTop    = appJs.initBackToTop;
+  } catch (e) {
+    console.info('[fixtures] app.js not found – using inline implementations.');
+  }
+
+  try {
+    const dbJs = await import('./js/db.js?v=8');
+    onMatchesSnapshot  = dbJs.onMatchesSnapshot;
+    onSettingsSnapshot = dbJs.onSettingsSnapshot;
+  } catch (e) {
+    console.info('[fixtures] db.js not found – using inline Firestore listener.');
+  }
+
+  try {
+    const cfgJs = await import('./js/firebase-config.js?v=8');
+    SITE_URL = cfgJs.SITE_URL || location.origin;
+  } catch (e) {
+    SITE_URL = location.origin;
+  }
+
+  /* ─────────────────────────────────────────────────
+     Firebase Config
+  ───────────────────────────────────────────────── */
+  import { db } from './js/firebase-config.js?v=8';
+
+  /* ─────────────────────────────────────────────────
+     State
+  ───────────────────────────────────────────────── */
+  let allMatches        = [];   // full unfiltered list from Firestore
+  let prevLiveIds       = new Set();
+  let activeFilter      = 'all';
+  let dataLoaded        = false;
+
+  /* ─────────────────────────────────────────────────
+     DOM refs
+  ───────────────────────────────────────────────── */
+  const skeletons      = document.getElementById('skeletons');
+  const gridLive       = document.getElementById('grid-live');
+  const gridUpcoming   = document.getElementById('grid-upcoming');
+  const gridCompleted  = document.getElementById('grid-completed');
+  const secLive        = document.getElementById('section-live');
+  const secUpcoming    = document.getElementById('section-upcoming');
+  const secCompleted   = document.getElementById('section-completed');
+  const emptyState     = document.getElementById('empty-state');
+  const countNum       = document.getElementById('count-num');
+  const liveStrip      = document.getElementById('live-strip');
+  const liveStripText  = document.getElementById('live-strip-text');
+  const filterBtns     = document.querySelectorAll('.filter-btn');
+  const toastContainer = document.getElementById('toast-container');
+  const bttBtn         = document.getElementById('back-to-top');
+  const hamburger      = document.getElementById('hamburger');
+  const mobileMenu     = document.getElementById('mobile-menu');
+
+  /* ─────────────────────────────────────────────────
+     Hamburger toggle (inline – also called by initNav)
+  ───────────────────────────────────────────────── */
+  function setupNav() {
+    if (typeof initNav === 'function') { initNav(); return; }
+    hamburger?.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    });
+    // Close on outside click
+    document.addEventListener('click', (e) => {
+      if (!hamburger?.contains(e.target) && !mobileMenu?.contains(e.target)) {
+        mobileMenu?.classList.remove('open');
+        hamburger?.classList.remove('open');
+        hamburger?.setAttribute('aria-expanded', 'false');
+        mobileMenu?.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
+
+  /* ─────────────────────────────────────────────────
+     Back to Top (inline fallback)
+  ───────────────────────────────────────────────── */
+  function setupBackToTop() {
+    if (typeof initBackToTop === 'function') { initBackToTop(); return; }
+    const handleScroll = () => {
+      bttBtn?.classList.toggle('visible', window.scrollY > 320);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    bttBtn?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ─────────────────────────────────────────────────
+     Toast (inline fallback)
+  ───────────────────────────────────────────────── */
+  function fireToast(title, message, type = 'info', durationMs = 5000) {
+    if (typeof showToast === 'function') { showToast(title, message, type); return; }
+    const icons = { live: '🔴', info: 'ℹ️', success: '✅', error: '❌' };
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.setAttribute('role', 'alert');
+    toast.innerHTML = `
+      <span class="toast-icon" aria-hidden="true">${icons[type] || icons.info}</span>
+      <div class="toast-body">
+        <p class="toast-title">${escHtml(title)}</p>
+        <p class="toast-msg">${escHtml(message)}</p>
+      </div>
+      <button class="toast-close" aria-label="Dismiss notification">✕</button>
+    `;
+    toast.querySelector('.toast-close').addEventListener('click', () => dismissToast(toast));
+    toastContainer.appendChild(toast);
+    const timer = setTimeout(() => dismissToast(toast), durationMs);
+    toast._timer = timer;
+  }
+
+  function dismissToast(toast) {
+    clearTimeout(toast._timer);
+    toast.classList.add('removing');
+    toast.addEventListener('animationend', () => toast.remove(), { once: true });
+  }
+
+  /* ─────────────────────────────────────────────────
+     Utility helpers
+  ───────────────────────────────────────────────── */
+  function escHtml(str = '') {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatDate(ts) {
+    if (!ts) return '–';
+    const d = ts?.toDate ? ts.toDate() : new Date(ts);
+    if (isNaN(d)) return '–';
+    return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function formatTime(ts) {
+    if (!ts) return '';
+    const d = ts?.toDate ? ts.toDate() : new Date(ts);
+    if (isNaN(d)) return '';
+    return d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+  }
+
+  function stageSlug(stage = '', group = '') {
+    // Normalise stage to match filter keys
+    const s = stage.toLowerCase().trim();
+    const g = group.toLowerCase().trim();
+    if (s.includes('group a') || (s === 'group' && g === 'a')) return 'group-a';
+    if (s.includes('group b') || (s === 'group' && g === 'b')) return 'group-b';
+    if (s.includes('group c') || (s === 'group' && g === 'c')) return 'group-c';
+    if (s.includes('quarter') || s === 'qf') return 'qf';
+    if (s.includes('semi')    || s === 'sf') return 'sf';
+    if (s === 'final') return 'final';
+    return s;
+  }
+
+  function teamInitials(name = '') {
+    return name.trim().split(/\s+/).map(w => w[0]).join('').toUpperCase().slice(0, 2) || '?';
+  }
+
+  /* ─────────────────────────────────────────────────
+     Sort matches: live → upcoming (soonest) → completed (newest)
+  ───────────────────────────────────────────────── */
+  function doSortMatches(matches) {
+    if (typeof sortMatches === 'function') return sortMatches(matches);
+    const statusOrder = { live: 0, upcoming: 1, completed: 2 };
+    return [...matches].sort((a, b) => {
+      const sa = statusOrder[a.status] ?? 1;
+      const sb = statusOrder[b.status] ?? 1;
+      if (sa !== sb) return sa - sb;
+
+      const ta = a.matchDate?.toDate ? a.matchDate.toDate() : new Date(a.matchDate || 0);
+      const tb = b.matchDate?.toDate ? b.matchDate.toDate() : new Date(b.matchDate || 0);
+      if (a.status === 'completed') return tb - ta;   // newest first
+      return ta - tb;                                  // soonest first
+    });
+  }
+
+  /* ─────────────────────────────────────────────────
+     Live detection & toast on new live matches
+  ───────────────────────────────────────────────── */
+  function checkForNewLive(matches) {
+    // No-op: Handled globally by app.js matches listener to prevent duplicates
+  }
+
+  /* ─────────────────────────────────────────────────
+     WhatsApp share helper
+  ───────────────────────────────────────────────── */
+  function buildWhatsAppUrl(match) {
+    const teamA    = escHtml(match.teamA?.name || match.teamAName || 'Team A');
+    const teamB    = escHtml(match.teamB?.name || match.teamBName || 'Team B');
+    const scoreA   = match.scoreA ?? '–';
+    const scoreB   = match.scoreB ?? '–';
+    const date     = formatDate(match.matchDate);
+    const venue    = match.venue || 'BCC Ground';
+    const url      = `${SITE_URL}/fixtures.html`;
+    const text     = `⚽ *BCC Football 2026 – Full Time!*\n\n` +
+                     `*${teamA}* ${scoreA} – ${scoreB} *${teamB}*\n` +
+                     `📍 ${venue} · 📅 ${date}\n\n` +
+                     `🔗 More: ${url}`;
+    return `https://wa.me/?text=${encodeURIComponent(text)}`;
+  }
+
+  /* ─────────────────────────────────────────────────
+     Add to Calendar (ICS / Google Calendar)
+  ───────────────────────────────────────────────── */
+  function buildCalendarUrl(match) {
+    const teamA  = match.teamA?.name || match.teamAName || 'Team A';
+    const teamB  = match.teamB?.name || match.teamBName || 'Team B';
+    const venue  = match.venue || 'BCC Ground';
+    const stage  = match.stage || '';
+    const d      = match.matchDate?.toDate ? match.matchDate.toDate() : new Date(match.matchDate || Date.now());
+    const fmt    = (dt) => dt.toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+    const start  = fmt(d);
+    const end    = fmt(new Date(d.getTime() + 90 * 60000)); // +90 min
+    const title  = encodeURIComponent(`BCC 2026: ${teamA} vs ${teamB} (${stage})`);
+    const loc    = encodeURIComponent(venue);
+    const details = encodeURIComponent(`BCC Football Tournament 2026\n${stage}\nVenue: ${venue}`);
+    return `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&location=${loc}&details=${details}`;
+  }
+
+  /* ─────────────────────────────────────────────────
+     Build a single match card element (inline fallback)
+  ───────────────────────────────────────────────── */
+  function buildMatchCard(match) {
+    // Use shared renderer if available
+    if (typeof renderMatchCard === 'function') {
+      const html = renderMatchCard(match);
+      const temp = document.createElement('div');
+      temp.innerHTML = html.trim();
+      return temp.firstElementChild;
+    }
+
+    const status   = (match.status || 'upcoming').toLowerCase();
+    const teamA    = match.teamA?.name || match.teamAName || 'Team A';
+    const teamB    = match.teamB?.name || match.teamBName || 'Team B';
+    const logoA    = match.teamA?.logo || match.teamALogo || '';
+    const logoB    = match.teamB?.logo || match.teamBLogo || '';
+    const scoreA   = match.scoreA ?? null;
+    const scoreB   = match.scoreB ?? null;
+    const venue    = match.venue    || 'BCC Ground';
+    const stage    = match.stage    || 'Group Stage';
+    const minute   = match.minute   || '';
+    const dateStr  = formatDate(match.matchDate);
+    const timeStr  = formatTime(match.matchDate);
+
+    // Winner detection (for completed)
+    let winnerA = false, winnerB = false;
+    if (status === 'completed' && scoreA !== null && scoreB !== null) {
+      if (Number(scoreA) > Number(scoreB)) winnerA = true;
+      else if (Number(scoreB) > Number(scoreA)) winnerB = true;
+    }
+
+    /* ─ Status badge ─ */
+    let badgeHtml;
+    if (status === 'live') {
+      badgeHtml = `<span class="status-badge live" aria-label="Match is live"><span class="badge-dot" aria-hidden="true"></span>LIVE</span>`;
+    } else if (status === 'upcoming') {
+      badgeHtml = `<span class="status-badge upcoming" aria-label="Upcoming match">UPCOMING</span>`;
+    } else {
+      badgeHtml = `<span class="status-badge completed" aria-label="Match completed">FT</span>`;
+    }
+
+    /* ─ Score / VS block ─ */
+    let scoreHtml;
+    if (status === 'upcoming') {
+      scoreHtml = `<div class="score-block"><span class="vs-text">VS</span></div>`;
+    } else {
+      const clsA = winnerA ? 'score-num winner' : 'score-num';
+      const clsB = winnerB ? 'score-num winner' : 'score-num';
+      const minuteHtml = status === 'live' && minute
+        ? `<div class="match-minute" aria-label="Match minute ${minute}">${escHtml(String(minute))}'</div>` : '';
+      scoreHtml = `
+        <div class="score-block">
+          <div class="score-display">
+            <span class="${clsA}" aria-label="${teamA} score">${scoreA ?? '–'}</span>
+            <span class="score-sep" aria-hidden="true">–</span>
+            <span class="${clsB}" aria-label="${teamB} score">${scoreB ?? '–'}</span>
+          </div>
+          ${minuteHtml}
+        </div>`;
+    }
+
+    /* ─ Team avatar ─ */
+    const avatarA = logoA
+      ? `<div class="team-avatar"><img src="${escHtml(logoA)}" alt="${escHtml(teamA)} logo" loading="lazy"/></div>`
+      : `<div class="team-avatar" aria-hidden="true">${teamInitials(teamA)}</div>`;
+    const avatarB = logoB
+      ? `<div class="team-avatar"><img src="${escHtml(logoB)}" alt="${escHtml(teamB)} logo" loading="lazy"/></div>`
+      : `<div class="team-avatar" aria-hidden="true">${teamInitials(teamB)}</div>`;
+
+    /* ─ Action buttons ─ */
+    let actionsHtml = '';
+    if (status === 'completed') {
+      const waUrl = buildWhatsAppUrl(match);
+      actionsHtml = `
+        <div class="card-actions">
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+             class="action-btn whatsapp" aria-label="Share result on WhatsApp">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.523 5.855L0 24l6.335-1.5A11.928 11.928 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.367l-.36-.213-3.727.882.932-3.618-.235-.372A9.808 9.808 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.431 0 9.818 4.388 9.818 9.818 0 5.431-4.387 9.818-9.818 9.818z"/>
+            </svg>
+            Share Result
+          </a>
+        </div>`;
+    } else if (status === 'upcoming') {
+      const calUrl = buildCalendarUrl(match);
+      actionsHtml = `
+        <div class="card-actions">
+          <a href="${calUrl}" target="_blank" rel="noopener noreferrer"
+             class="action-btn calendar" aria-label="Add match to Google Calendar">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8"  y1="2" x2="8"  y2="6"/>
+              <line x1="3"  y1="10" x2="21" y2="10"/>
+            </svg>
+            Add to Calendar
+          </a>
+        </div>`;
+    }
+
+    /* ─ Assemble card ─ */
+    const card = document.createElement('article');
+    card.className = `match-card ${status}-card`;
+    card.setAttribute('role', 'listitem');
+    card.setAttribute('aria-label', `${teamA} vs ${teamB} – ${status}`);
+    card.dataset.matchId = match.id || '';
+    card.dataset.status  = status;
+    card.dataset.stage   = stageSlug(stage, match.group || '');
+
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="stage-label" aria-label="Stage: ${escHtml(stage)}">${escHtml(stage)}</span>
+        ${badgeHtml}
+      </div>
+      <div class="teams-row">
+        <div class="team-block">
+          ${avatarA}
+          <span class="team-name">${escHtml(teamA)}</span>
+        </div>
+        ${scoreHtml}
+        <div class="team-block">
+          ${avatarB}
+          <span class="team-name">${escHtml(teamB)}</span>
+        </div>
+      </div>
+      <div class="card-meta">
+        ${dateStr ? `
+        <div class="meta-row">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8"  y1="2" x2="8"  y2="6"/>
+            <line x1="3"  y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>${escHtml(dateStr)}${timeStr ? ' · ' + escHtml(timeStr) : ''}</span>
+        </div>` : ''}
+        ${venue ? `
+        <div class="meta-row">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>${escHtml(venue)}</span>
+        </div>` : ''}
+      </div>
+      ${actionsHtml}
+    `;
+
+    return card;
+  }
+
+  /* ─────────────────────────────────────────────────
+     Filter matches array
+  ───────────────────────────────────────────────── */
+  function filterMatches(matches, filter) {
+    if (filter === 'all') return matches;
+
+    const status2filter = { live: 'live', upcoming: 'upcoming', completed: 'completed' };
+    if (status2filter[filter]) {
+      return matches.filter(m => (m.status || 'upcoming').toLowerCase() === filter);
+    }
+    // Stage filter (group-a, group-b, group-c, qf, sf, final)
+    return matches.filter(m => stageSlug(m.stage || '', m.group || '') === filter);
+  }
+
+  /* ─────────────────────────────────────────────────
+     Render all match cards into their grids
+  ───────────────────────────────────────────────── */
+  function renderMatches() {
+    const filtered = filterMatches(allMatches, activeFilter);
+    const sorted   = doSortMatches(filtered);
+
+    // Separate into buckets
+    const live      = sorted.filter(m => m.status === 'live');
+    const upcoming  = sorted.filter(m => m.status === 'upcoming' || !m.status || m.status === 'scheduled');
+    const completed = sorted.filter(m => m.status === 'completed' || m.status === 'ft');
+
+    // Update count
+    countNum.textContent = String(sorted.length);
+
+    // Clear grids
+    gridLive.innerHTML     = '';
+    gridUpcoming.innerHTML = '';
+    gridCompleted.innerHTML = '';
+
+    // Render live
+    if (live.length) {
+      live.forEach(m => gridLive.appendChild(buildMatchCard(m)));
+      secLive.style.display = '';
+    } else {
+      secLive.style.display = 'none';
+    }
+
+    // Render upcoming
+    if (upcoming.length) {
+      upcoming.forEach(m => gridUpcoming.appendChild(buildMatchCard(m)));
+      secUpcoming.style.display = '';
+    } else {
+      secUpcoming.style.display = 'none';
+    }
+
+    // Render completed
+    if (completed.length) {
+      completed.forEach(m => gridCompleted.appendChild(buildMatchCard(m)));
+      secCompleted.style.display = '';
+    } else {
+      secCompleted.style.display = 'none';
+    }
+
+    // Empty state
+    if (!sorted.length) {
+      emptyState.classList.add('visible');
+    } else {
+      emptyState.classList.remove('visible');
+    }
+
+    // Live strip
+    const liveCount = allMatches.filter(m => m.status === 'live').length;
+    if (liveCount > 0) {
+      liveStrip.classList.add('has-live');
+      liveStripText.textContent = `${liveCount} match${liveCount > 1 ? 'es' : ''} LIVE right now!`;
+    } else {
+      liveStrip.classList.remove('has-live');
+    }
+  }
+
+  /* ─────────────────────────────────────────────────
+     Filter button handler
+  ───────────────────────────────────────────────── */
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      activeFilter = btn.dataset.filter;
+      renderMatches();
+      // Scroll to top of content smoothly
+      document.querySelector('.fixtures-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ─────────────────────────────────────────────────
+     Firestore real-time listener
+  ───────────────────────────────────────────────── */
+  function startMatchesListener() {
+    // Use db.js helper if available
+    if (typeof onMatchesSnapshot === 'function') {
+      onMatchesSnapshot((matches) => {
+        checkForNewLive(matches);
+        allMatches = matches;
+        if (!dataLoaded) {
+          skeletons.style.display = 'none';
+          dataLoaded = true;
+        }
+        renderMatches();
+      });
+      return;
+    }
+
+    // Inline Firestore listener
+    const q = query(collection(db, 'matches'), orderBy('matchDate', 'asc'));
+    onSnapshot(q, (snapshot) => {
+      const matches = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      checkForNewLive(matches);
+      allMatches = matches;
+
+      if (!dataLoaded) {
+        skeletons.style.display = 'none';
+        dataLoaded = true;
+      }
+      renderMatches();
+    }, (err) => {
+      console.error('[fixtures] Firestore error:', err);
+      skeletons.style.display = 'none';
+      // Show empty state with error hint
+      emptyState.classList.add('visible');
+      emptyState.querySelector('h3').textContent = 'Could not load matches';
+      emptyState.querySelector('p').textContent  = 'Check your connection and try again.';
+    });
+  }
+
+  /* ─────────────────────────────────────────────────
+     Settings listener (banner / announcement)
+  ───────────────────────────────────────────────── */
+  function startSettingsListener() {
+    const bannerEl    = document.getElementById('site-banner');
+    const bannerText  = document.getElementById('banner-text');
+    const bannerClose = document.getElementById('banner-close-btn');
+
+    bannerClose?.addEventListener('click', () => {
+      bannerEl?.classList.remove('visible');
+    });
+
+    if (typeof onSettingsSnapshot === 'function') {
+      onSettingsSnapshot((settings) => {
+        if (typeof showBanner === 'function') {
+          showBanner(settings);
+        } else {
+          const msg = settings?.announcementText || settings?.bannerText || '';
+          if (msg && bannerEl) {
+            bannerText.textContent = msg;
+            bannerEl.classList.add('visible');
+          }
+        }
+      });
+    }
+  }
+
+  /* ─────────────────────────────────────────────────
+     Banner dismiss persistence
+  ───────────────────────────────────────────────── */
+  (() => {
+    const KEY   = 'bcc_banner_dismissed';
+    const close = document.getElementById('banner-close-btn');
+    close?.addEventListener('click', () => {
+      sessionStorage.setItem(KEY, '1');
+    });
+  })();
+
+  /* ─────────────────────────────────────────────────
+     Keyboard shortcut: / focuses filter buttons
+  ───────────────────────────────────────────────── */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+      e.preventDefault();
+      document.querySelector('.filter-btn')?.focus();
+    }
+  });
+
+  /* ─────────────────────────────────────────────────
+     Init
+  ───────────────────────────────────────────────── */
+  setupNav();
+  setupBackToTop();
+  startMatchesListener();
+  startSettingsListener();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knockout Bracket — BCC Football Tournament 2026</title>
+  <meta name="description" content="Knockout bracket for BCC Football Tournament 2026. Quarter Finals, Semi Finals and Final." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#03081e" />
+</head>
+<body>
+<!-- Ticker Banner -->
+<div class="ticker-wrap" id="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item" id="ticker-content">🏆 BCC Football Tournament 2026 — June 7, 2026</span>
+  </div>
+</div>
+
+<div id="nav-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:998;"></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand-container">
+      <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">⚽</div>
+      <div>
+        <div class="nav-logo-text">BCC Football</div>
+        <div class="nav-logo-sub">Tournament 2026</div>
+      </div>
+    </a>
+      
+    <div class="nav-dev">
+      <span class="nav-dev-label">Designed & Developed by</span>
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 3px; display: inline-block;">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="fixtures.html">Fixtures</a>
+      <a href="standings.html">Standings</a>
+      <a href="bracket.html" class="active">Bracket</a>
+      <a href="scorers.html">Scorers</a>
+      <a href="teams.html">Teams</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="stats.html">Stats</a>
+      <a href="rules.html">Rules</a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html"><span class="mobile-menu-icon">🏠</span> Home</a>
+  <a href="fixtures.html"><span class="mobile-menu-icon">📋</span> Fixtures</a>
+  <a href="standings.html"><span class="mobile-menu-icon">🏆</span> Standings</a>
+  <a href="bracket.html" class="active"><span class="mobile-menu-icon">🎯</span> Bracket</a>
+  <a href="scorers.html"><span class="mobile-menu-icon">⚽</span> Top Scorers</a>
+  <a href="teams.html"><span class="mobile-menu-icon">👥</span> Teams</a>
+  <a href="gallery.html"><span class="mobile-menu-icon">📸</span> Gallery</a>
+  <a href="stats.html"><span class="mobile-menu-icon">📊</span> Stats</a>
+  <a href="rules.html"><span class="mobile-menu-icon">📜</span> Rules</a>
+</div>
+
+<main class="page-container">
+  <div class="section-header">
+    <h1 class="section-title"><span class="icon">🎯</span> Knockout Bracket</h1>
+    <p class="section-subtitle">Quarter Finals → Semi Finals → Grand Final</p>
+  </div>
+
+  <!-- Bracket Format Info -->
+  <div class="card mb-24" style="background:rgba(0, 94, 255,0.05);">
+    <div style="display:flex; flex-wrap:wrap; gap:12px; text-align:center; justify-content:center;">
+      <div style="padding:10px 16px; background:rgba(0, 94, 255,0.1); border-radius:8px; border:1px solid rgba(0, 94, 255,0.3);">
+        <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Quarter Finals</div>
+        <div style="font-weight:700; color:var(--text-primary);">3rd–6th Ranked</div>
+      </div>
+      <div style="font-size:1.2rem; color:var(--text-muted); display:flex; align-items:center;">→</div>
+      <div style="padding:10px 16px; background:rgba(0, 94, 255,0.1); border-radius:8px; border:1px solid rgba(0, 94, 255,0.3);">
+        <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Semi Finals</div>
+        <div style="font-weight:700; color:var(--text-primary);">Top 2 + QF Winners</div>
+      </div>
+      <div style="font-size:1.2rem; color:var(--text-muted); display:flex; align-items:center;">→</div>
+      <div style="padding:10px 16px; background:rgba(245,158,11,0.1); border-radius:8px; border:1px solid rgba(245,158,11,0.3);">
+        <div style="font-size:0.7rem; color:var(--accent-gold); text-transform:uppercase; letter-spacing:0.5px;">Grand Final</div>
+        <div style="font-weight:700; color:var(--accent-gold);">Trophy + Medal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div id="bracket-loading">
+    <div class="skeleton-card skeleton" style="height:300px;"></div>
+  </div>
+
+  <!-- Bracket Container -->
+  <div id="bracket-container" class="hidden"></div>
+
+  <!-- Not Available Notice -->
+  <div id="bracket-not-available" class="hidden">
+    <div class="card text-center" style="padding:40px 20px;">
+      <div style="font-size:3rem; margin-bottom:12px;">🎯</div>
+      <h3 style="color:var(--text-primary); margin-bottom:8px;">Knockout Stage Not Started</h3>
+      <p style="color:var(--text-muted);">The knockout bracket will be available after the group stage is complete. Stay tuned!</p>
+      <div style="margin-top:20px;">
+        <a href="standings.html" class="btn btn-primary">View Group Standings</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigate to Fixtures -->
+  <div class="mt-24" style="text-align:center;">
+    <a href="fixtures.html?filter=QF" class="btn btn-secondary">View Knockout Fixtures →</a>
+  </div>
+
+</main>
+
+<div class="toast-container" id="toast-container"></div>
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+<footer class="footer">
+  <div class="footer-logo">⚽ BCC Football Tournament 2026</div>
+  <div class="footer-links">
+    <a href="fixtures.html">Fixtures</a>
+    <a href="standings.html">Standings</a>
+    <a href="teams.html">Teams</a>
+    <a href="rules.html">Rules</a>
+  </div>
+  <div class="footer-text">Organized by <strong style="color:var(--accent-gold);">Taw Boyz</strong> · BCC Bismi Turf, Ambur</div>
+    <div class="footer-dev">
+      Designed & Developed by 
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+</footer>
+
+<script type="module">
+  import { initNav, initBackToTop, showBanner, showToast } from './js/app.js?v=8';
+  import { onMatchesSnapshot, onSettingsSnapshot } from './js/db.js?v=8';
+  import { renderBracket, getKnockoutMatches } from "./js/bracket.js";
+
+  initNav();
+  initBackToTop();
+
+  onSettingsSnapshot((settings) => {
+    showBanner(settings.bannerMessage);
+
+    const loading = document.getElementById("bracket-loading");
+    const container = document.getElementById("bracket-container");
+    const notAvail = document.getElementById("bracket-not-available");
+
+    // If bracket is hidden by admin
+    if (settings.showBracket === false) {
+      loading.classList.add("hidden");
+      container.classList.add("hidden");
+      notAvail.classList.remove("hidden");
+    }
+  });
+
+  onMatchesSnapshot((matches) => {
+    const loading = document.getElementById("bracket-loading");
+    const container = document.getElementById("bracket-container");
+    const notAvail = document.getElementById("bracket-not-available");
+
+    const knockout = getKnockoutMatches(matches);
+    const hasKnockout = knockout.qf.length > 0 || knockout.sf.length > 0 || knockout.final.length > 0;
+
+    loading.classList.add("hidden");
+
+    if (!hasKnockout) {
+      notAvail.classList.remove("hidden");
+      container.classList.add("hidden");
+      return;
+    }
+
+    notAvail.classList.add("hidden");
+    container.classList.remove("hidden");
+
+    // Render bracket
+    container.innerHTML = '<div id="bracket-inner"></div>';
+    renderBracket(knockout, "bracket-inner");
+  });
+</script>
+</body>
+</html>

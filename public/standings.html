@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standings | BCC Football Tournament 2026</title>
+  <meta name="description" content="Group stage standings and points table for BCC Football Tournament 2026. Track team rankings, goals, and qualification status." />
+  <meta name="theme-color" content="#0f0a1e" />
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=8" />
+
+  <style>
+    /* ── Page-specific overrides ── */
+
+    /* Hero banner */
+    .standings-hero {
+      background: linear-gradient(135deg, #1e1440 0%, #0f0a1e 60%, #1a0a2e 100%);
+      padding: 80px 0 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .standings-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 20% 40%, rgba(0, 94, 255,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(245,158,11,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .standings-hero .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 94, 255,0.15);
+      border: 1px solid rgba(0, 94, 255,0.35);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #00f0ff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .standings-hero h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 10px;
+    }
+    .standings-hero h1 span {
+      background: linear-gradient(90deg, #005eff, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .standings-hero p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Info note */
+    .qualify-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 94, 255,0.1);
+      border: 1px solid rgba(0, 94, 255,0.3);
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin-bottom: 36px;
+      font-size: 0.85rem;
+      color: #c4b5fd;
+    }
+    .qualify-note svg {
+      flex-shrink: 0;
+      color: #005eff;
+    }
+
+    /* Group section */
+    .group-section {
+      margin-bottom: 48px;
+    }
+    .group-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .group-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+    .group-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #005eff, #002288);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .group-meta {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* Standings table wrapper */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 94, 255,0.15);
+      background: #1e1440;
+    }
+    .standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.875rem;
+    }
+    .standings-table thead th {
+      background: rgba(0, 94, 255,0.12);
+      color: rgba(255,255,255,0.5);
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 14px;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 94, 255,0.15);
+      white-space: nowrap;
+    }
+    .standings-table thead th:nth-child(2) {
+      text-align: left;
+    }
+    .standings-table tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.15s ease;
+    }
+    .standings-table tbody tr:last-child {
+      border-bottom: none;
+    }
+    .standings-table tbody tr:hover {
+      background: rgba(0, 94, 255,0.07);
+    }
+    .standings-table td {
+      padding: 13px 14px;
+      text-align: center;
+      color: rgba(255,255,255,0.8);
+      white-space: nowrap;
+    }
+    .standings-table td:nth-child(2) {
+      text-align: left;
+    }
+
+    /* Rank column */
+    .rank-cell {
+      color: rgba(255,255,255,0.35);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* Team name cell */
+    .team-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      color: #fff;
+    }
+    .team-crest {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: rgba(0, 94, 255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #00f0ff;
+      overflow: hidden;
+    }
+    .team-crest img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Qualified badge inline */
+    .q-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(16,185,129,0.15);
+      border: 1px solid rgba(16,185,129,0.35);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #34d399;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    /* Qualified rows */
+    .standings-table tbody tr.qualified {
+      border-left: 3px solid #10b981;
+    }
+    .standings-table tbody tr.qualified td:first-child {
+      padding-left: 11px; /* compensate for border */
+    }
+
+    /* Points cell */
+    .pts-cell {
+      font-weight: 700;
+      color: #f59e0b !important;
+      font-size: 1rem;
+    }
+
+    /* GD positive/negative */
+    .gd-positive { color: #34d399 !important; }
+    .gd-negative { color: #f87171 !important; }
+    .gd-zero { color: rgba(255,255,255,0.4) !important; }
+
+    /* ── Qualifier ranking section ── */
+    .qualifiers-section {
+      margin-top: 56px;
+    }
+    .qualifiers-section .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .qualifiers-section h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+    .qualifiers-note {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 24px;
+    }
+    .qualifiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .qualifier-card {
+      background: #1e1440;
+      border: 1px solid rgba(0, 94, 255,0.15);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .qualifier-card:hover {
+      border-color: rgba(0, 94, 255,0.4);
+      transform: translateY(-2px);
+    }
+    .qualifier-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #10b981;
+    }
+    .qualifier-card.seed-1::before,
+    .qualifier-card.seed-2::before { background: linear-gradient(180deg,#f59e0b,#d97706); }
+    .qualifier-card.seed-3::before,
+    .qualifier-card.seed-4::before { background: linear-gradient(180deg,#005eff,#002288); }
+    .qualifier-card.seed-5::before,
+    .qualifier-card.seed-6::before { background: linear-gradient(180deg,#10b981,#059669); }
+
+    .seed-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .seed-1 .seed-badge, .seed-2 .seed-badge {
+      background: rgba(245,158,11,0.15);
+      color: #f59e0b;
+    }
+    .seed-3 .seed-badge, .seed-4 .seed-badge {
+      background: rgba(0, 94, 255,0.15);
+      color: #00f0ff;
+    }
+    .seed-5 .seed-badge, .seed-6 .seed-badge {
+      background: rgba(16,185,129,0.15);
+      color: #34d399;
+    }
+
+    .qualifier-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .qualifier-team-name {
+      font-weight: 600;
+      color: #fff;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .qualifier-team-meta {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .qualifier-pts {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .qualifier-pts .pts-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #f59e0b;
+      display: block;
+      line-height: 1;
+    }
+    .qualifier-pts .pts-label {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Skeleton loading ── */
+    .skeleton-row td {
+      padding: 13px 14px;
+    }
+    .skeleton-cell {
+      height: 16px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skeleton-qualifier-card {
+      background: #1e1440;
+      border: 1px solid rgba(0, 94, 255,0.1);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .skeleton-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    .skeleton-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .skeleton-line-lg {
+      height: 14px;
+      width: 60%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    .skeleton-line-sm {
+      height: 10px;
+      width: 40%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    /* No data / error state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: rgba(255,255,255,0.35);
+    }
+    .empty-state svg {
+      margin-bottom: 14px;
+      opacity: 0.3;
+    }
+    .empty-state p { margin: 0; font-size: 0.9rem; }
+
+    /* Legend */
+    .table-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .legend-dot.qualified { background: #10b981; }
+    .legend-dot.eliminated { background: rgba(255,255,255,0.15); }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .standings-table { font-size: 0.8rem; }
+      .standings-table thead th,
+      .standings-table td { padding: 10px 10px; }
+      .qualifiers-grid { grid-template-columns: 1fr; }
+      .group-meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+<!-- ══════════════════════════════════════
+       ANNOUNCEMENT BANNER
+  ══════════════════════════════════════ -->
+  <div id="announcement-banner" class="announcement-banner hidden" role="alert" aria-live="polite">
+    <span id="banner-text"></span>
+    <button id="banner-close" class="banner-close" aria-label="Dismiss announcement">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════ -->
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand-container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon">⚽</div>
+        <div>
+          <div class="nav-logo-text">BCC Football</div>
+          <div class="nav-logo-sub">Tournament 2026</div>
+        </div>
+      </a>
+      
+    <div class="nav-dev">
+      <span class="nav-dev-label">Designed & Developed by</span>
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 3px; display: inline-block;">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+    </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="fixtures.html">Fixtures</a>
+        <a href="standings.html" class="active">Standings</a>
+        <a href="bracket.html">Bracket</a>
+        <a href="scorers.html">Scorers</a>
+        <a href="teams.html">Teams</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="stats.html">Stats</a>
+        <a href="rules.html">Rules</a>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"><span class="mobile-menu-icon">🏠</span> Home</a>
+    <a href="fixtures.html"><span class="mobile-menu-icon">📋</span> Fixtures</a>
+    <a href="standings.html" class="active"><span class="mobile-menu-icon">🏆</span> Standings</a>
+    <a href="bracket.html"><span class="mobile-menu-icon">🎯</span> Bracket</a>
+    <a href="scorers.html"><span class="mobile-menu-icon">⚽</span> Top Scorers</a>
+    <a href="teams.html"><span class="mobile-menu-icon">👥</span> Teams</a>
+    <a href="gallery.html"><span class="mobile-menu-icon">📸</span> Gallery</a>
+    <a href="stats.html"><span class="mobile-menu-icon">📊</span> Stats</a>
+    <a href="rules.html"><span class="mobile-menu-icon">📜</span> Rules</a>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       HERO BANNER
+  ══════════════════════════════════════ -->
+  <section class="standings-hero" aria-labelledby="page-title">
+    <div class="container">
+      <div class="hero-badge" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Points Table
+      </div>
+      <h1 id="page-title">Group Stage <span>Standings</span></h1>
+      <p>Live rankings updated automatically from match results</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════ -->
+  <main class="container" style="padding-top: 40px; padding-bottom: 80px;">
+
+    <!-- Qualification note -->
+    <div class="qualify-note" role="note" aria-label="Qualification information">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span>Top 2 from each group qualify for the knockout stage — 6 teams total advance to the quarter-finals.</span>
+    </div>
+
+    <!-- ── GROUP A ─────────────────────── -->
+    <section class="group-section" aria-labelledby="group-a-heading">
+      <div class="group-header">
+        <div class="group-label" aria-hidden="true">A</div>
+        <h2 id="group-a-heading">Group A</h2>
+        <span class="group-meta" id="group-a-meta" aria-live="polite"></span>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="Group A standings table" tabindex="0">
+        <table class="standings-table" id="standings-table-a">
+          <thead>
+            <tr>
+              <th scope="col" title="Position">#</th>
+              <th scope="col">Team</th>
+              <th scope="col" title="Played">P</th>
+              <th scope="col" title="Won">W</th>
+              <th scope="col" title="Drawn">D</th>
+              <th scope="col" title="Lost">L</th>
+              <th scope="col" title="Goals For">GF</th>
+              <th scope="col" title="Goals Against">GA</th>
+              <th scope="col" title="Goal Difference">GD</th>
+              <th scope="col" title="Points">Pts</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body-a">
+            <!-- skeleton -->
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:130px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:100px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:115px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:90px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-legend" aria-hidden="true">
+        <div class="legend-item"><div class="legend-dot qualified"></div><span>Qualified for knockout</span></div>
+        <div class="legend-item"><div class="legend-dot eliminated"></div><span>Eliminated</span></div>
+      </div>
+    </section>
+
+    <!-- ── GROUP B ─────────────────────── -->
+    <section class="group-section" aria-labelledby="group-b-heading">
+      <div class="group-header">
+        <div class="group-label" aria-hidden="true">B</div>
+        <h2 id="group-b-heading">Group B</h2>
+        <span class="group-meta" id="group-b-meta" aria-live="polite"></span>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="Group B standings table" tabindex="0">
+        <table class="standings-table" id="standings-table-b">
+          <thead>
+            <tr>
+              <th scope="col" title="Position">#</th>
+              <th scope="col">Team</th>
+              <th scope="col" title="Played">P</th>
+              <th scope="col" title="Won">W</th>
+              <th scope="col" title="Drawn">D</th>
+              <th scope="col" title="Lost">L</th>
+              <th scope="col" title="Goals For">GF</th>
+              <th scope="col" title="Goals Against">GA</th>
+              <th scope="col" title="Goal Difference">GD</th>
+              <th scope="col" title="Points">Pts</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body-b">
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:130px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:105px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:120px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:85px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-legend" aria-hidden="true">
+        <div class="legend-item"><div class="legend-dot qualified"></div><span>Qualified for knockout</span></div>
+        <div class="legend-item"><div class="legend-dot eliminated"></div><span>Eliminated</span></div>
+      </div>
+    </section>
+
+    <!-- ── GROUP C ─────────────────────── -->
+    <section class="group-section" aria-labelledby="group-c-heading">
+      <div class="group-header">
+        <div class="group-label" aria-hidden="true">C</div>
+        <h2 id="group-c-heading">Group C</h2>
+        <span class="group-meta" id="group-c-meta" aria-live="polite"></span>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="Group C standings table" tabindex="0">
+        <table class="standings-table" id="standings-table-c">
+          <thead>
+            <tr>
+              <th scope="col" title="Position">#</th>
+              <th scope="col">Team</th>
+              <th scope="col" title="Played">P</th>
+              <th scope="col" title="Won">W</th>
+              <th scope="col" title="Drawn">D</th>
+              <th scope="col" title="Lost">L</th>
+              <th scope="col" title="Goals For">GF</th>
+              <th scope="col" title="Goals Against">GA</th>
+              <th scope="col" title="Goal Difference">GD</th>
+              <th scope="col" title="Points">Pts</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body-c">
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:130px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:110px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:95px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+            <tr class="skeleton-row"><td><div class="skeleton-cell" style="width:20px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:120px;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:18px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:22px;margin:auto;"></div></td><td><div class="skeleton-cell" style="width:26px;margin:auto;"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-legend" aria-hidden="true">
+        <div class="legend-item"><div class="legend-dot qualified"></div><span>Qualified for knockout</span></div>
+        <div class="legend-item"><div class="legend-dot eliminated"></div><span>Eliminated</span></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         OVERALL QUALIFIERS RANKING
+    ══════════════════════════════════ -->
+    <section class="qualifiers-section" aria-labelledby="qualifiers-heading">
+      <div class="section-header">
+        <h2 id="qualifiers-heading">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:8px;">
+            <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+          Qualified Teams &amp; Seedings
+        </h2>
+      </div>
+      <p class="qualifiers-note">Seedings 1–2: Group winners · Seedings 3–4: Runners-up with best record · Seedings 5–6: Remaining runners-up</p>
+
+      <div class="qualifiers-grid" id="qualifiers-grid" aria-live="polite" aria-label="Qualified teams seeding list">
+        <!-- Skeleton for qualifiers -->
+        <div class="skeleton-qualifier-card"><div class="skeleton-circle"></div><div class="skeleton-lines"><div class="skeleton-line-lg"></div><div class="skeleton-line-sm"></div></div></div>
+        <div class="skeleton-qualifier-card"><div class="skeleton-circle"></div><div class="skeleton-lines"><div class="skeleton-line-lg"></div><div class="skeleton-line-sm"></div></div></div>
+        <div class="skeleton-qualifier-card"><div class="skeleton-circle"></div><div class="skeleton-lines"><div class="skeleton-line-lg"></div><div class="skeleton-line-sm"></div></div></div>
+        <div class="skeleton-qualifier-card"><div class="skeleton-circle"></div><div class="skeleton-lines"><div class="skeleton-line-lg"></div><div class="skeleton-line-sm"></div></div></div>
+        <div class="skeleton-qualifier-card"><div class="skeleton-circle"></div><div class="skeleton-lines"><div class="skeleton-line-lg"></div><div class="skeleton-line-sm"></div></div></div>
+        <div class="skeleton-qualifier-card"><div class="skeleton-circle"></div><div class="skeleton-lines"><div class="skeleton-line-lg"></div><div class="skeleton-line-sm"></div></div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo footer-logo" aria-label="BCC Football 2026">
+          <div class="logo-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              <path d="M2 12h20"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title">BCC Football</span>
+            <span class="logo-year">2026</span>
+          </div>
+        </a>
+        <p class="footer-tagline">The Beautiful Game, Beautifully Tracked.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <h3 class="footer-group-title">Navigation</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="fixtures.html" class="footer-link">Fixtures</a></li>
+          <li><a href="standings.html" class="footer-link">Standings</a></li>
+          <li><a href="teams.html" class="footer-link">Teams</a></li>
+          <li><a href="knockout.html" class="footer-link">Knockout</a></li>
+          <li><a href="stats.html" class="footer-link">Stats</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h3 class="footer-group-title">Tournament</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="gallery.html" class="footer-link">Gallery</a></li>
+          <li><a href="standings.html" class="footer-link">Group Stage</a></li>
+          <li><a href="knockout.html" class="footer-link">Quarter-Finals</a></li>
+          <li><a href="knockout.html" class="footer-link">Semi-Finals</a></li>
+          <li><a href="knockout.html" class="footer-link">Final</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BCC Football Tournament. All rights reserved.</p>
+    
+    <div class="footer-dev">
+      Designed & Developed by 
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Scroll to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- ══════════════════════════════════════
+       FIREBASE + APP SCRIPTS
+  ══════════════════════════════════════ -->
+  <script type="module">
+    // ── Firebase SDK (ESM CDN) ──────────────────────────────────────────
+    import { initializeApp }       from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getFirestore }        from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import { getAnalytics }        from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js';
+
+    // ── Application modules ─────────────────────────────────────────────
+    import { initNav, showBanner, initBackToTop, showSkeletons } from './js/app.js?v=8';
+    import { onTeamsSnapshot, onMatchesSnapshot, onSettingsSnapshot } from './js/db.js?v=8';
+    import { calculateStandings, renderStandings, getQualifiedTeams }  from './js/standings.js?v=8';
+
+    // ── Firebase config (populated by db.js / app.js init) ─────────────
+    // db.js is expected to export a pre-initialised `db` instance.
+    // If your project initialises Firebase inside db.js, the imports above
+    // are sufficient. Otherwise initialise here using your firebaseConfig:
+    //
+    // const app = initializeApp({ apiKey: '...', ... });
+    // const db  = getFirestore(app);
+
+    // ── State ───────────────────────────────────────────────────────────
+    let teamsMap   = {};   // { teamId: teamDoc }
+    let matchesList = [];  // array of match docs
+    let settingsDoc = {};  // tournament settings
+
+    let unsubTeams    = null;
+    let unsubMatches  = null;
+    let unsubSettings = null;
+
+    // ── DOM refs ────────────────────────────────────────────────────────
+    const GROUPS = ['A', 'B', 'C'];
+    const bodyRefs = {
+      A: document.getElementById('standings-body-a'),
+      B: document.getElementById('standings-body-b'),
+      C: document.getElementById('standings-body-c'),
+    };
+    const metaRefs = {
+      A: document.getElementById('group-a-meta'),
+      B: document.getElementById('group-b-meta'),
+      C: document.getElementById('group-c-meta'),
+    };
+    const qualifiersGrid = document.getElementById('qualifiers-grid');
+
+    // ── Helpers ─────────────────────────────────────────────────────────
+
+    /**
+     * Returns initials from a team name (max 2 chars).
+     * @param {string} name
+     * @returns {string}
+     */
+    function initials(name) {
+      if (!name) return '?';
+      const words = name.trim().split(/\s+/);
+      if (words.length === 1) return words[0].substring(0, 2).toUpperCase();
+      return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+    }
+
+    /**
+     * Build the team crest HTML: img if logoUrl present, else initials fallback.
+     * @param {object} team
+     * @returns {string}
+     */
+    function buildCrest(team) {
+      if (team && team.logoUrl) {
+        return `<div class="team-crest"><img src="${escHtml(team.logoUrl)}" alt="${escHtml(team.name)} crest" loading="lazy" onerror="this.parentElement.textContent='${initials(team.name)}'"/></div>`;
+      }
+      return `<div class="team-crest" aria-hidden="true">${initials(team ? team.name : '?')}</div>`;
+    }
+
+    /**
+     * Escape HTML special characters to prevent XSS.
+     * @param {*} str
+     * @returns {string}
+     */
+    function escHtml(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Format GD value with colour class.
+     * @param {number} gd
+     * @returns {string}  — HTML string
+     */
+    function formatGD(gd) {
+      const cls = gd > 0 ? 'gd-positive' : gd < 0 ? 'gd-negative' : 'gd-zero';
+      const sign = gd > 0 ? '+' : '';
+      return `<span class="${cls}">${sign}${gd}</span>`;
+    }
+
+    // ── Core rendering ───────────────────────────────────────────────────
+
+    /**
+     * Rebuild all three group tables and the qualifiers grid from current state.
+     */
+    function rebuildAll() {
+      // calculateStandings returns { A: [...], B: [...], C: [...] }
+      // each entry: { teamId, team, P, W, D, L, GF, GA, GD, Pts }
+      const standings = calculateStandings(teamsMap, matchesList);
+
+      GROUPS.forEach(g => {
+        const rows = standings[g] || [];
+        renderGroupTable(g, rows);
+      });
+
+      // Qualified teams across all groups (sorted by seeding)
+      const qualified = getQualifiedTeams(standings, matchesList);
+      renderQualifiers(qualified);
+    }
+
+    /**
+     * Render a single group standings table.
+     * @param {string} groupKey  'a' | 'b' | 'c'
+     * @param {Array}  rows      Sorted array of standing row objects
+     */
+    function renderGroupTable(groupKey, rows) {
+      const tbody = bodyRefs[groupKey];
+      const meta  = metaRefs[groupKey];
+
+      if (!rows || rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10" class="empty-state">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M8 15h8M9 9h.01M15 9h.01"/>
+              </svg>
+              <p>No teams in this group yet</p>
+            </td>
+          </tr>`;
+        if (meta) meta.textContent = '';
+        return;
+      }
+
+      // Count completed matches in this group
+      const groupMatches = matchesList.filter(m =>
+        m.stage === 'group' && m.group && m.group.toLowerCase() === groupKey
+      );
+      const played = groupMatches.filter(m => m.status === 'completed').length;
+      const totalMatches = groupMatches.length;
+      const isGroupComplete = totalMatches > 0 && played === totalMatches;
+
+      if (meta) {
+        meta.textContent = played > 0
+          ? `${played} match${played !== 1 ? 'es' : ''} played`
+          : 'No matches played yet';
+      }
+
+      // Render rows — top 2 are "qualified" ONLY if group matches are complete
+      const html = rows.map((row, idx) => {
+        const pos       = idx + 1;
+        const isQ       = pos <= 2 && isGroupComplete;
+        const team      = row.team || {};
+        const teamName  = escHtml(team.name || row.teamId || 'Unknown');
+        const crest     = buildCrest(team);
+        const gdHtml    = formatGD(row.GD);
+        const qTag      = isQ
+          ? `<span class="q-tag" title="Qualified for knockout stage">✓ Q</span>`
+          : '';
+
+        return `
+          <tr class="${isQ ? 'qualified' : ''}" data-team-id="${escHtml(row.teamId)}">
+            <td class="rank-cell">${pos}</td>
+            <td>
+              <div class="team-name-cell">
+                ${crest}
+                <span>${teamName}</span>
+                ${qTag}
+              </div>
+            </td>
+            <td>${row.P}</td>
+            <td>${row.W}</td>
+            <td>${row.D}</td>
+            <td>${row.L}</td>
+            <td>${row.GF}</td>
+            <td>${row.GA}</td>
+            <td>${gdHtml}</td>
+            <td class="pts-cell">${row.Pts}</td>
+          </tr>`;
+      }).join('');
+
+      tbody.innerHTML = html;
+    }
+
+    /**
+     * Render the overall qualifiers seeding grid.
+     * @param {Array} qualified  Array of { seed, teamId, team, group, Pts, GD, GF }
+     *                           sorted seed 1..6
+     */
+    function renderQualifiers(qualified) {
+      if (!qualified || qualified.length === 0) {
+        qualifiersGrid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+            </svg>
+            <p>Qualifiers will appear once matches are played</p>
+          </div>`;
+        return;
+      }
+
+      const seedLabels = ['', 'Group Winner', 'Group Winner', "Runner-up (Best)", "Runner-up (Best)", "Runner-up", "Runner-up"];
+
+      const html = qualified.map(q => {
+        const seed   = q.seed;
+        const team   = q.team || {};
+        const name   = escHtml(team.name || q.teamId || 'TBD');
+        const grp    = q.group ? `Group ${q.group.toUpperCase()}` : '';
+        const label  = seedLabels[seed] || `Seed ${seed}`;
+        const pts    = q.Pts;
+        const gd     = q.GD >= 0 ? `+${q.GD}` : `${q.GD}`;
+
+        return `
+          <div class="qualifier-card seed-${seed}" role="listitem" aria-label="Seed ${seed}: ${name}">
+            <div class="seed-badge">${seed}</div>
+            <div class="qualifier-info">
+              <div class="qualifier-team-name">${name}</div>
+              <div class="qualifier-team-meta">${grp} · ${label}</div>
+            </div>
+            <div class="qualifier-pts">
+              <span class="pts-val">${pts}</span>
+              <span class="pts-label">Pts</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      qualifiersGrid.innerHTML = html;
+    }
+
+    // ── Firestore live listeners ─────────────────────────────────────────
+
+    function startListeners() {
+      // Teams
+      unsubTeams = onTeamsSnapshot(teams => {
+        teamsMap = {};
+        teams.forEach(team => {
+          teamsMap[team.id] = team;
+        });
+        rebuildAll();
+      }, err => {
+        console.error('[standings] teams snapshot error:', err);
+      });
+
+      // Matches
+      unsubMatches = onMatchesSnapshot(matches => {
+        matchesList = matches;
+        rebuildAll();
+      }, err => {
+        console.error('[standings] matches snapshot error:', err);
+      });
+
+      // Settings / banner
+      unsubSettings = onSettingsSnapshot(settings => {
+        if (settings) {
+          settingsDoc = settings;
+          if (settingsDoc.announcementEnabled && settingsDoc.announcementText) {
+            showBanner(settingsDoc.announcementText);
+          }
+        }
+      }, err => {
+        console.error('[standings] settings snapshot error:', err);
+      });
+    }
+
+    // ── Boot ─────────────────────────────────────────────────────────────
+    (function init() {
+      // Initialise shared UI (navbar scroll, mobile toggle, back-to-top)
+      initNav();
+      initBackToTop();
+
+      // Start live Firestore listeners
+      startListeners();
+
+      // Cleanup on page hide (optional, good practice for SPAs)
+      window.addEventListener('pagehide', () => {
+        unsubTeams    && unsubTeams();
+        unsubMatches  && unsubMatches();
+        unsubSettings && unsubSettings();
+      });
+    })();
+  </script>
+
+</body>
+</html>

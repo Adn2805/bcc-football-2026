@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — BCC Football Tournament 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <!-- Confetti for score saves -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    /* Extra toast animation used in admin.js */
+    @keyframes toast-slide-in { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes toast-slide-out { from { transform: translateX(0); opacity: 1; } to { transform: translateX(120%); opacity: 0; } }
+  </style>
+</head>
+<body class="admin-body">
+
+<!-- Admin Sidebar Overlay (mobile) -->
+<div class="admin-overlay" id="admin-overlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="admin-sidebar" id="admin-sidebar">
+  <div class="admin-sidebar-header">
+    <div class="admin-sidebar-logo">⚽</div>
+    <div>
+      <div class="admin-sidebar-title">BCC Football</div>
+      <div class="admin-sidebar-sub">Admin Panel 2026</div>
+    </div>
+  </div>
+
+  <nav class="admin-nav">
+    <div class="admin-nav-section-label">Overview</div>
+    <button class="admin-nav-item" data-section="dashboard">
+      <span class="nav-icon">📊</span> Dashboard
+    </button>
+
+    <div class="admin-nav-divider"></div>
+    <div class="admin-nav-section-label">Management</div>
+
+    <button class="admin-nav-item" data-section="teams">
+      <span class="nav-icon">👥</span> Teams Manager
+    </button>
+    <button class="admin-nav-item" data-section="fixtures">
+      <span class="nav-icon">📋</span> Fixtures Manager
+    </button>
+    <button class="admin-nav-item" data-section="scores">
+      <span class="nav-icon">⚽</span> Enter Scores
+    </button>
+    <button class="admin-nav-item" data-section="scorers">
+      <span class="nav-icon">🥅</span> Top Scorers
+    </button>
+    <button class="admin-nav-item" data-section="announcements">
+      <span class="nav-icon">📢</span> Announcements
+    </button>
+
+    <div class="admin-nav-divider"></div>
+    <div class="admin-nav-section-label">Tournament</div>
+
+    <button class="admin-nav-item" data-section="bracket">
+      <span class="nav-icon">🎯</span> Bracket Manager
+    </button>
+    <button class="admin-nav-item" data-section="settings">
+      <span class="nav-icon">⚙️</span> Settings
+    </button>
+    <button class="admin-nav-item" data-section="gallery">
+      <span class="nav-icon">📸</span> Gallery Manager
+    </button>
+
+    <div class="admin-nav-divider"></div>
+    <button class="admin-nav-item admin-nav-logout" id="logout-btn">
+      <span class="nav-icon">🚪</span> Logout
+    </button>
+  </nav>
+</aside>
+
+<!-- MAIN AREA -->
+<div class="admin-main" id="admin-main">
+
+  <!-- Topbar -->
+  <div class="admin-topbar">
+    <div class="admin-topbar-left">
+      <button class="admin-menu-toggle" id="admin-menu-toggle" aria-label="Menu">☰</button>
+      <span class="admin-page-title" id="admin-page-title">Dashboard</span>
+    </div>
+    <div class="admin-topbar-right">
+      <div class="admin-user-badge">
+        <span>👤</span>
+        <span id="admin-email">Admin</span>
+      </div>
+      <a href="index.html" target="_blank" class="admin-btn admin-btn-secondary admin-btn-sm">🌐 View Site</a>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="admin-content">
+
+    <!-- ================================================ -->
+    <!-- SECTION 1: DASHBOARD -->
+    <!-- ================================================ -->
+    <div class="admin-section" id="section-dashboard">
+      <div class="admin-stat-grid">
+        <div class="admin-stat-card">
+          <div class="admin-stat-value" id="stat-teams">0</div>
+          <div class="admin-stat-label">Total Teams</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-value" id="stat-scheduled">0</div>
+          <div class="admin-stat-label">Matches Scheduled</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-value" id="stat-completed">0</div>
+          <div class="admin-stat-label">Completed</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-value" id="stat-remaining">0</div>
+          <div class="admin-stat-label">Remaining</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">⚡ Quick Actions</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="admin-btn admin-btn-gold" onclick="navigateTo('scores')">⚽ Enter Score</button>
+          <button class="admin-btn admin-btn-primary" onclick="navigateTo('announcements')">📢 Add Announcement</button>
+          <button class="admin-btn admin-btn-secondary" onclick="navigateTo('teams')">👥 Add Team</button>
+          <button class="admin-btn admin-btn-secondary" onclick="navigateTo('fixtures')">📋 Add Fixture</button>
+        </div>
+      </div>
+
+      <!-- Activity Log -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">📋 Recent Activity</div>
+        </div>
+        <div id="activity-log">
+          <div class="empty-state">
+            <div class="empty-state-icon">📋</div>
+            <div class="empty-state-text">No recent activity yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Public site link -->
+      <div class="alert alert-info">
+        🌐 Public website: <a href="index.html" target="_blank" style="color:#93c5fd;">View Site →</a>
+        All changes you make here reflect instantly on the public pages via Firestore real-time listeners.
+      </div>
+    </div>
+
+    <!-- ================================================ -->
+    <!-- SECTION 2: TEAMS MANAGER -->
+    <!-- ================================================ -->
+    <div class="admin-section" id="section-teams">
+      <!-- Add Team Form -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">➕ Add New Team</div>
+        </div>
+        <form class="admin-form" id="add-team-form">
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="team-name-input">Team Name</label>
+              <input type="text" id="team-name-input" class="form-control" placeholder="e.g. Al-Nasser FC" required maxlength="50" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="team-group-input">Group</label>
+              <select id="team-group-input" class="form-control" required>
+                <option value="">Select Group</option>
+                <option value="A">Group A</option>
+                <option value="B">Group B</option>
+                <option value="C">Group C</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="admin-btn admin-btn-primary">➕ Add Team</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Teams List -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">👥 All Teams</div>
+        </div>
+        <div id="teams-list">
+          <div class="empty-state"><div class="empty-state-icon">👥</div><div class="empty-state-text">Loading teams...</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================ -->
+    <!-- SECTION 3: FIXTURES MANAGER -->
+    <!-- ================================================ -->
+    <div class="admin-section" id="section-fixtures">
+      <!-- Generate fixtures button -->
+      <div class="admin-card" style="border-color:rgba(245,158,11,0.3); background:rgba(245,158,11,0.04);">
+        <div class="admin-card-header">
+          <div class="admin-card-title">🔄 Auto-Generate Group Stage</div>
+        </div>
+        <p style="color:#00f0ff; font-size:0.875rem; margin-bottom:14px;">
+          Once all 12 teams are added (4 per group), click below to automatically create all 18 group stage round-robin fixtures.
+        </p>
+        <button class="admin-btn admin-btn-gold" id="generate-fixtures-btn">
+          ⚡ Generate Group Stage Fixtures (18 matches)
+        </button>
+      </div>
+
+      <!-- Add Fixture Form -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">➕ Add Fixture Manually</div>
+        </div>
+        <form class="admin-form" id="add-fixture-form">
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="fix-stage">Stage</label>
+              <select id="fix-stage" class="form-control" required>
+                <option value="group">Group Match</option>
+                <option value="QF">Quarter Final</option>
+                <option value="SF">Semi Final</option>
+                <option value="Final">Final</option>
+              </select>
+            </div>
+            <div class="form-group" id="fix-group-row">
+              <label class="form-label" for="fix-group">Group (for Group Stage)</label>
+              <select id="fix-group" class="form-control">
+                <option value="A">Group A</option>
+                <option value="B">Group B</option>
+                <option value="C">Group C</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fix-label">Match Label</label>
+            <input type="text" id="fix-label" class="form-control" placeholder="e.g. Group A — Match 1 or Quarter Final 1" required />
+          </div>
+
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="fix-team-a">Team A</label>
+              <select id="fix-team-a" class="form-control" required>
+                <option value="">Select team...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fix-team-b">Team B</label>
+              <select id="fix-team-b" class="form-control" required>
+                <option value="">Select team...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row cols-3">
+            <div class="form-group">
+              <label class="form-label" for="fix-date">Date</label>
+              <input type="date" id="fix-date" class="form-control" value="2026-06-07" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fix-time">Time</label>
+              <input type="text" id="fix-time" class="form-control" placeholder="09:00 AM" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fix-status">Status</label>
+              <select id="fix-status" class="form-control">
+                <option value="upcoming">Upcoming</option>
+                <option value="live">Live</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fix-venue">Venue</label>
+            <input type="text" id="fix-venue" class="form-control" value="BCC Bismi Turf, Ambur" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="admin-btn admin-btn-primary">➕ Add Fixture</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Fixtures List -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">📋 All Fixtures</div>
+        </div>
+        <div id="fixtures-list">
+          <div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-text">No fixtures yet.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================ -->
+    <!-- SECTION 4: ENTER SCORES -->
+    <!-- ================================================ -->
+    <div class="admin-section" id="section-scores">
+      <div class="alert alert-info" style="margin-bottom:16px;">
+        ⚽ Select a match below, then use the +/− buttons to enter the score. Hit <strong>Save Score</strong> — it updates live on the website instantly!
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr; gap:16px;">
+
+        <!-- Match selector -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div class="admin-card-title">📋 Select Match</div>
+          </div>
+          <div id="score-match-list">
+            <div class="empty-state"><div class="empty-state-icon">⚽</div><div class="empty-state-text">No active matches. Add fixtures first.</div></div>
+          </div>
+        </div>
+
+        <!-- Score Entry Panel -->
+        <div class="admin-card" id="score-entry-panel">
+          <div style="text-align:center; padding:32px; color:#4b5563;">
+            <div style="font-size:3rem; margin-bottom:12px;">👆</div>
+            <div>Select a match from the list above to enter the score</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================================================ -->
+    <!-- SECTION 5: TOP SCORERS -->
+    <!-- ================================================ -->
+    <div class="admin-section" id="section-scorers">
+      <!-- Add Scorer Form -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">➕ Add Scorer</div>
+        </div>
+        <form class="admin-form" id="add-scorer-form">
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="scorer-name">Player Name</label>
+              <input type="text" id="scorer-name" class="form-control" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="scorer-team">Team Name</label>
+              <input type="text" id="scorer-team" class="form-control" placeholder="Team name" required />
+            </div>
+          </div>
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="scorer-goals">Goals</label>
+              <input type="number" id="scorer-goals" class="form-control" placeholder="0" min="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="scorer-matches">Matches Played</label>
+              <input type="number" id="scorer-matches" class="form-control" placeholder="1" min="1" value="1" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="admin-btn admin-btn-primary">➕ Add Scorer</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Scorers List -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">🥅 Current Scorers</div>
+        </div>
+        <div id="scorers-list">
+          <div class="empty-state"><div class="empty-state-icon">⚽</div><div class="empty-state-text">No scorers yet.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================ -->
+    <!-- SECTION 6: ANNOUNCEMENTS -->
+    <!-- ================================================ -->
+    <div class="admin-section" id="section-announcements">
+      <!-- New Announcement Form -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">📢 New Announcement</div>
+        </div>
+        <form class="admin-form" id="add-announcement-form">
+          <div class="form-group">
+            <label class="form-label" for="ann-title">Title</label>
+            <input type="text" id="ann-title" class="form-control" placeholder="Announcement title" required maxlength="100" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ann-body">Message</label>
+            <textarea id="ann-body" class="form-control" placeholder="Write your announcement here..." rows="4" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-check">
+              <input type="checkbox" id="ann-pinned" class="form-check-input" />
+              <span class="form-check-label">📌 Pin to top (shows first on public site)</span>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="admin-btn admin-btn-primary">📢 Publish Announcement</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Announcements List -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">📋 Published Announcements</div>
+        </div>
+        <div id="announcements-list">
+          <div class="empty-state"><div class="empty-state-icon">📢</div><div class="empty-state-text">No announcements yet.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================ -->
+    <!-- SECTION 7: BRACKET MANAGER -->
+    <!-- ================================================ -->
+    <div class="admin-section" id="section-bracket">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">🎯 Knockout Stage Management</div>
+        </div>
+        <div id="bracket-admin-panel">
+          <div class="empty-state"><div class="empty-state-icon">🎯</div><div class="empty-state-text">Loading bracket data...</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================ -->
+    <!-- SECTION 8: SETTINGS -->
+    <!-- ================================================ -->
+    <div class="admin-section" id="section-settings">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">⚙️ Tournament Settings</div>
+        </div>
+        <form class="admin-form" id="settings-form">
+
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="setting-status">Tournament Status</label>
+              <select id="setting-status" class="form-control">
+                <option value="registration">📝 Registration Open</option>
+                <option value="group_stage">⚽ Group Stage</option>
+                <option value="knockout">⚡ Knockout Stage</option>
+                <option value="completed">🏆 Completed</option>
+              </select>
+              <div class="form-hint">Shown as current phase on public pages</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setting-round">Current Round Label</label>
+              <input type="text" id="setting-round" class="form-control" placeholder="e.g. Group Stage - Day 1" />
+              <div class="form-hint">Displayed on home page below the countdown</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="setting-banner">Scrolling Banner Message</label>
+            <input type="text" id="setting-banner" class="form-control" placeholder="e.g. Registration now open! Call 74180 80710 to register your team." />
+            <div class="form-hint">Appears as a scrolling ticker at the top of ALL public pages. Leave empty to hide.</div>
+          </div>
+
+          <div class="divider-admin"></div>
+
+          <label class="toggle-label">
+            <div class="toggle-text">
+              <div class="toggle-title">Show Bracket Page</div>
+              <div class="toggle-desc">When OFF, the bracket.html page shows a "not available" message</div>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="setting-show-bracket" checked />
+              <span class="toggle-slider"></span>
+            </div>
+          </label>
+
+          <div class="divider-admin"></div>
+
+          <label class="toggle-label">
+            <div class="toggle-text">
+              <div class="toggle-title">🏆 Tournament Complete</div>
+              <div class="toggle-desc">Shows the Champion banner on the home page with the winner's name</div>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="setting-complete" />
+              <span class="toggle-slider"></span>
+            </div>
+          </label>
+
+          <div class="form-group" style="margin-top:12px;">
+            <label class="form-label" for="setting-champion">Champion Team Name</label>
+            <input type="text" id="setting-champion" class="form-control" placeholder="e.g. Al-Nasser FC" />
+            <div class="form-hint">Shown on the champion banner when Tournament Complete is ON</div>
+          </div>
+
+          <div class="form-actions" style="margin-top:20px;">
+            <button type="submit" class="admin-btn admin-btn-gold admin-btn-lg">💾 Save Settings</button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="admin-card" style="border-color:rgba(239,68,68,0.3);">
+        <div class="admin-card-header">
+          <div class="admin-card-title" style="color:#ef4444;">⚠️ Danger Zone</div>
+        </div>
+        <div class="alert alert-warning" style="margin-bottom:16px;">
+          Changes to settings take effect immediately on the live website. All public visitors will see the updated information within seconds.
+        </div>
+        
+        <div style="border:1px solid rgba(239,68,68,0.3); border-radius:8px; padding:16px; background:rgba(239,68,68,0.05);">
+          <h4 style="color:#ef4444; margin:0 0 8px 0;">Factory Reset</h4>
+          <p style="font-size:0.85rem; color:#d1d5db; margin:0 0 12px 0;">
+            This will permanently delete ALL teams, fixtures, scorers, and announcements, and reset all settings to their default values. This action cannot be undone.
+          </p>
+          <button id="factory-reset-btn" class="admin-btn admin-btn-danger" style="background:#dc2626; border-color:#b91c1c;">🚨 Factory Reset Tournament</button>
+        </div>
+
+        <div style="font-size:0.85rem; color:#6b7280; margin-top:16px;">
+          <strong style="color:#00f0ff;">Admin URL:</strong> This page is only accessible by typing /admin.html in the browser. It is not linked from any public page.<br/>
+          <strong style="color:#00f0ff;">Logout:</strong> Use the "Logout" button in the sidebar. Your session will end immediately.
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================ -->
+    <!-- SECTION 9: GALLERY MANAGER -->
+    <!-- ================================================ -->
+    <div class="admin-section" id="section-gallery">
+      <!-- Add Photo Form -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">📸 Add New Photo</div>
+        </div>
+        <form class="admin-form" id="add-photo-form">
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="photo-file-input">Select Photo (Upload from Device)</label>
+              <input type="file" id="photo-file-input" class="form-control" accept="image/*" required style="padding: 10px;" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="photo-caption-input">Caption</label>
+              <input type="text" id="photo-caption-input" class="form-control" placeholder="e.g. Kickoff of Match 1 / Grand Finale" required maxlength="100" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="admin-btn admin-btn-primary">📸 Add Photo</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Gallery Photo List -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">🖼️ Uploaded Photos</div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Preview</th>
+                <th>Caption</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="gallery-list-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /admin-content -->
+</div><!-- /admin-main -->
+
+<!-- Edit Fixture Modal -->
+<div id="edit-fixture-modal" style="display:none;" class="confirm-modal-overlay">
+  <div class="confirm-modal" style="max-width:480px;">
+    <div class="confirm-modal-title">✏️ Edit Fixture</div>
+    <input type="hidden" id="ef-id" />
+    <div class="admin-form" style="margin-top:16px;">
+      <div class="form-group">
+        <label class="form-label">Match Label</label>
+        <input type="text" id="ef-label" class="form-control" />
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" id="ef-date" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Time</label>
+          <input type="text" id="ef-time" class="form-control" placeholder="09:00 AM" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Venue</label>
+        <input type="text" id="ef-venue" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <select id="ef-status" class="form-control">
+          <option value="upcoming">Upcoming</option>
+          <option value="live">Live</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+    </div>
+    <div class="confirm-modal-actions" style="margin-top:16px;">
+      <button class="admin-btn admin-btn-secondary" onclick="closeEditFixture()">Cancel</button>
+      <button class="admin-btn admin-btn-primary" onclick="saveEditFixture()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./js/admin.js?v=8"></script>
+</body>
+</html>

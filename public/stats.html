@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tournament Statistics — BCC Football Tournament 2026</title>
+  <meta name="description" content="View live statistics, top scorers leaderboard, clean sheets, and tournament records for the BCC Football Tournament 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#03081e" />
+  <style>
+    /* Stats Page specific styles */
+    .stats-dashboard {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    @media(min-width: 768px) {
+      .stats-dashboard {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+    
+    .stats-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media(min-width: 480px) {
+      .stats-card-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-metric-card {
+      background: var(--bg-card);
+      border: var(--border-card);
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-metric-icon {
+      font-size: 1.5rem;
+    }
+    .stat-metric-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+    .stat-metric-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .leaderboard-table th {
+      background: rgba(0, 94, 255, 0.1);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .leaderboard-table td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      color: var(--text-primary);
+    }
+    .leaderboard-table tr:last-child td {
+      border-bottom: none;
+    }
+    .leaderboard-table tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .record-card {
+      background: var(--bg-card);
+      border: var(--border-card);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .record-icon {
+      font-size: 2.2rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      background: rgba(0, 94, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .record-info {
+      flex: 1;
+    }
+    .record-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+    .record-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 2px;
+    }
+    .record-subtext {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+<div class="ticker-wrap" id="ticker-wrap">
+  <div class="ticker"><span class="ticker-item" id="ticker-content">🏆 BCC Football Tournament 2026 — June 7, 2026</span></div>
+</div>
+
+<div id="nav-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:998;"></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand-container">
+      <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">⚽</div>
+      <div><div class="nav-logo-text">BCC Football</div><div class="nav-logo-sub">Tournament 2026</div></div>
+    </a>
+      
+    <div class="nav-dev">
+      <span class="nav-dev-label">Designed & Developed by</span>
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 3px; display: inline-block;">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="fixtures.html">Fixtures</a>
+      <a href="standings.html">Standings</a>
+      <a href="bracket.html">Bracket</a>
+      <a href="scorers.html">Scorers</a>
+      <a href="teams.html">Teams</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="stats.html" class="active">Stats</a>
+      <a href="rules.html">Rules</a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html"><span class="mobile-menu-icon">🏠</span> Home</a>
+  <a href="fixtures.html"><span class="mobile-menu-icon">📋</span> Fixtures</a>
+  <a href="standings.html"><span class="mobile-menu-icon">🏆</span> Standings</a>
+  <a href="bracket.html"><span class="mobile-menu-icon">🎯</span> Bracket</a>
+  <a href="scorers.html"><span class="mobile-menu-icon">⚽</span> Top Scorers</a>
+  <a href="teams.html"><span class="mobile-menu-icon">👥</span> Teams</a>
+  <a href="gallery.html"><span class="mobile-menu-icon">📸</span> Gallery</a>
+  <a href="stats.html" class="active"><span class="mobile-menu-icon">📊</span> Stats</a>
+  <a href="rules.html"><span class="mobile-menu-icon">📜</span> Rules</a>
+</div>
+
+<main class="page-container">
+  <div class="section-header">
+    <h1 class="section-title"><span class="icon">📊</span> Tournament Statistics</h1>
+    <p class="section-subtitle">Golden Boot standings, team records, and calculations in real time</p>
+  </div>
+
+  <!-- Stat Cards Grid -->
+  <div class="stats-card-grid">
+    <div class="stat-metric-card">
+      <div class="stat-metric-icon">📋</div>
+      <div class="stat-metric-value" id="stat-played">0</div>
+      <div class="stat-metric-label">Played</div>
+    </div>
+    <div class="stat-metric-card">
+      <div class="stat-metric-icon">⚽</div>
+      <div class="stat-metric-value" id="stat-goals">0</div>
+      <div class="stat-metric-label">Total Goals</div>
+    </div>
+    <div class="stat-metric-card">
+      <div class="stat-metric-icon">📈</div>
+      <div class="stat-metric-value" id="stat-avg">0.0</div>
+      <div class="stat-metric-label">Goals / Match</div>
+    </div>
+    <div class="stat-metric-card">
+      <div class="stat-metric-icon">🧤</div>
+      <div class="stat-metric-value" id="stat-cleansheets">0</div>
+      <div class="stat-metric-label">Clean Sheets</div>
+    </div>
+  </div>
+
+  <div class="stats-dashboard">
+    <!-- Left Column: Tables -->
+    <div>
+      <!-- Golden Boot -->
+      <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 20px;">
+        <div class="card-header" style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <div class="card-title" style="margin: 0; font-size: 1rem;">👑 Golden Boot (Top Scorers)</div>
+        </div>
+        <div id="golden-boot-loading" style="padding: 20px;">
+          <div class="skeleton-card skeleton"></div>
+        </div>
+        <div id="golden-boot-container" class="hidden">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th style="width: 50px;">Rank</th>
+                <th>Player</th>
+                <th>Team</th>
+                <th style="text-align: center;">Matches</th>
+                <th style="text-align: center; color: var(--accent-gold);">Goals</th>
+              </tr>
+            </thead>
+            <tbody id="golden-boot-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Clean Sheets Table -->
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <div class="card-header" style="padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <div class="card-title" style="margin: 0; font-size: 1rem;">🧤 Clean Sheet Tally</div>
+        </div>
+        <div id="clean-sheets-loading" style="padding: 20px;">
+          <div class="skeleton-card skeleton"></div>
+        </div>
+        <div id="clean-sheets-container" class="hidden">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th style="width: 50px;">Rank</th>
+                <th>Team</th>
+                <th style="text-align: center; color: #10b981;">Clean Sheets</th>
+              </tr>
+            </thead>
+            <tbody id="clean-sheets-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Records -->
+    <div>
+      <div class="record-card">
+        <div class="record-icon">🔥</div>
+        <div class="record-info">
+          <div class="record-title">Top Scoring Team</div>
+          <div class="record-value" id="record-top-team">—</div>
+          <div class="record-subtext" id="record-top-team-val">0 goals scored</div>
+        </div>
+      </div>
+
+      <div class="record-card">
+        <div class="record-icon">🏆</div>
+        <div class="record-info">
+          <div class="record-title">Biggest Victory</div>
+          <div class="record-value" id="record-biggest-win">—</div>
+          <div class="record-subtext" id="record-biggest-win-score">Score: —</div>
+        </div>
+      </div>
+
+      <div class="record-card">
+        <div class="record-icon">⚽</div>
+        <div class="record-info">
+          <div class="record-title">Highest Scoring Match</div>
+          <div class="record-value" id="record-highest-score-match">—</div>
+          <div class="record-subtext" id="record-highest-score-val">0 goals combined</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-container">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo footer-logo">
+        <div class="logo-icon">⚽</div>
+        <div class="logo-text"><span class="logo-title">BCC Football</span><span class="logo-year">2026</span></div>
+      </a>
+      <p class="footer-tagline">The Beautiful Game, Beautifully Tracked.</p>
+    </div>
+    <div class="footer-links-group">
+      <h3 class="footer-group-title">Navigation</h3>
+      <ul class="footer-links">
+        <li><a href="index.html" class="footer-link">Home</a></li>
+        <li><a href="fixtures.html" class="footer-link">Fixtures</a></li>
+        <li><a href="standings.html" class="footer-link">Standings</a></li>
+        <li><a href="bracket.html" class="footer-link">Bracket</a></li>
+        <li><a href="scorers.html" class="footer-link">Scorers</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-group">
+      <h3 class="footer-group-title">Tournament</h3>
+      <ul class="footer-links">
+        <li><a href="teams.html" class="footer-link">Teams</a></li>
+        <li><a href="gallery.html" class="footer-link">Gallery</a></li>
+        <li><a href="stats.html" class="footer-link">Stats</a></li>
+        <li><a href="rules.html" class="footer-link">Rules</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 BCC Football Tournament. All rights reserved.</p>
+  
+    <div class="footer-dev">
+      Designed & Developed by 
+      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16">
+          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+        </svg>
+        @__adnan__28
+      </a>
+    </div>
+    </div>
+</footer>
+
+<button id="back-to-top" class="back-to-top">▲</button>
+
+<script type="module">
+  import { initNav, showBanner, initBackToTop } from './js/app.js?v=8';
+  import { onMatchesSnapshot, onScorersSnapshot, onSettingsSnapshot } from './js/db.js?v=8';
+
+  // Setup standard navigation
+  initNav();
+  initBackToTop();
+
+  // Settings Listener
+  onSettingsSnapshot(settings => {
+    if (settings && settings.announcementEnabled && settings.announcementText) {
+      showBanner(settings.announcementText);
+    }
+  });
+
+  // Top Scorers
+  onScorersSnapshot((scorers) => {
+    const loadingEl = document.getElementById('golden-boot-loading');
+    const containerEl = document.getElementById('golden-boot-container');
+    const tbody = document.getElementById('golden-boot-tbody');
+
+    if (!tbody) return;
+
+    if (scorers.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:20px; color:var(--text-muted);">No player scorer statistics yet.</td></tr>`;
+    } else {
+      tbody.innerHTML = scorers.slice(0, 10).map((player, idx) => `
+        <tr>
+          <td style="font-weight:700; color: ${idx === 0 ? 'var(--accent-gold)' : idx === 1 ? '#c0c0c0' : idx === 2 ? '#cd7f32' : 'var(--text-muted)'};">
+            ${idx + 1}
+          </td>
+          <td style="font-weight:600; color:#fff;">${escapeHtml(player.playerName)}</td>
+          <td>${escapeHtml(player.teamName)}</td>
+          <td style="text-align: center;">${player.matchesPlayed || 1}</td>
+          <td style="text-align: center; font-weight:800; color:var(--accent-gold); font-size:0.95rem;">${player.goals}</td>
+        </tr>
+      `).join('');
+    }
+
+    loadingEl.style.display = 'none';
+    containerEl.classList.remove('hidden');
+  });
+
+  // Matches Snapshot for calculation
+  onMatchesSnapshot((matches) => {
+    const completedMatches = matches.filter(m => m.status === 'completed' && m.teamA_goals !== null && m.teamB_goals !== null);
+    
+    // 1. Basic tally
+    const played = completedMatches.length;
+    let totalGoals = 0;
+    
+    // Clean Sheets Object
+    const cleanSheets = {};
+    // Team Goals Object
+    const teamGoals = {};
+    
+    let biggestWinMatch = null;
+    let maxDiff = -1;
+    
+    let highestScoringMatch = null;
+    let maxGoalsCombined = -1;
+
+    completedMatches.forEach(m => {
+      const gA = Number(m.teamA_goals);
+      const gB = Number(m.teamB_goals);
+      
+      totalGoals += (gA + gB);
+
+      // Clean sheet tally
+      if (gA === 0) {
+        cleanSheets[m.teamB_name] = (cleanSheets[m.teamB_name] || 0) + 1;
+      }
+      if (gB === 0) {
+        cleanSheets[m.teamA_name] = (cleanSheets[m.teamA_name] || 0) + 1;
+      }
+
+      // Team goals tally
+      teamGoals[m.teamA_name] = (teamGoals[m.teamA_name] || 0) + gA;
+      teamGoals[m.teamB_name] = (teamGoals[m.teamB_name] || 0) + gB;
+
+      // Biggest win check
+      const diff = Math.abs(gA - gB);
+      if (diff > maxDiff) {
+        maxDiff = diff;
+        biggestWinMatch = m;
+      }
+
+      // Highest scoring match check
+      const combined = gA + gB;
+      if (combined > maxGoalsCombined) {
+        maxGoalsCombined = combined;
+        highestScoringMatch = m;
+      }
+    });
+
+    const avg = played > 0 ? (totalGoals / played).toFixed(1) : '0.0';
+
+    // Update basic counters in DOM
+    setElVal('stat-played', played);
+    setElVal('stat-goals', totalGoals);
+    setElVal('stat-avg', avg);
+
+    // Sum total clean sheets
+    const totalCleanSheets = Object.values(cleanSheets).reduce((a, b) => a + b, 0);
+    setElVal('stat-cleansheets', totalCleanSheets);
+
+    // Render clean sheet table
+    const csTbody = document.getElementById('clean-sheets-tbody');
+    const csLoading = document.getElementById('clean-sheets-loading');
+    const csContainer = document.getElementById('clean-sheets-container');
+    if (csTbody) {
+      const csSorted = Object.entries(cleanSheets)
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count);
+
+      if (csSorted.length === 0) {
+        csTbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:20px; color:var(--text-muted);">No clean sheets recorded yet.</td></tr>`;
+      } else {
+        csTbody.innerHTML = csSorted.slice(0, 10).map((team, idx) => `
+          <tr>
+            <td style="font-weight:700; color:var(--text-muted);">${idx + 1}</td>
+            <td style="font-weight:600; color:#fff;">${escapeHtml(team.name)}</td>
+            <td style="text-align: center; font-weight:800; color:#10b981; font-size:0.95rem;">${team.count}</td>
+          </tr>
+        `).join('');
+      }
+      if (csLoading) csLoading.style.display = 'none';
+      if (csContainer) csContainer.classList.remove('hidden');
+    }
+
+    // Top Scoring Team Record
+    const topTeamEl = document.getElementById('record-top-team');
+    const topTeamValEl = document.getElementById('record-top-team-val');
+    const teamGoalsSorted = Object.entries(teamGoals)
+      .map(([name, goals]) => ({ name, goals }))
+      .sort((a, b) => b.goals - a.goals);
+    
+    if (teamGoalsSorted.length > 0) {
+      if (topTeamEl) topTeamEl.textContent = teamGoalsSorted[0].name;
+      if (topTeamValEl) topTeamValEl.textContent = `${teamGoalsSorted[0].goals} goals scored`;
+    } else {
+      if (topTeamEl) topTeamEl.textContent = '—';
+      if (topTeamValEl) topTeamValEl.textContent = '0 goals scored';
+    }
+
+    // Biggest Win Record
+    const biggestWinEl = document.getElementById('record-biggest-win');
+    const biggestWinScoreEl = document.getElementById('record-biggest-win-score');
+    if (biggestWinMatch) {
+      const label = `${biggestWinMatch.teamA_name} vs ${biggestWinMatch.teamB_name}`;
+      const score = `${biggestWinMatch.teamA_goals} — ${biggestWinMatch.teamB_goals}`;
+      if (biggestWinEl) biggestWinEl.textContent = label;
+      if (biggestWinScoreEl) biggestWinScoreEl.textContent = `Score: ${score} (${biggestWinMatch.matchLabel})`;
+    } else {
+      if (biggestWinEl) biggestWinEl.textContent = '—';
+      if (biggestWinScoreEl) biggestWinScoreEl.textContent = 'Score: —';
+    }
+
+    // Highest Scoring Match Record
+    const highestScoreMatchEl = document.getElementById('record-highest-score-match');
+    const highestScoreValEl = document.getElementById('record-highest-score-val');
+    if (highestScoringMatch) {
+      const label = `${highestScoringMatch.teamA_name} vs ${highestScoringMatch.teamB_name}`;
+      const combinedVal = `${highestScoringMatch.teamA_goals + highestScoringMatch.teamB_goals} goals combined (${highestScoringMatch.teamA_goals}—${highestScoringMatch.teamB_goals})`;
+      if (highestScoreMatchEl) highestScoreMatchEl.textContent = label;
+      if (highestScoreValEl) highestScoreValEl.textContent = combinedVal;
+    } else {
+      if (highestScoreMatchEl) highestScoreMatchEl.textContent = '—';
+      if (highestScoreValEl) highestScoreValEl.textContent = '0 goals combined';
+    }
+  });
+
+  function setElVal(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+
+  function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+</script>
+</body>
+</html>
