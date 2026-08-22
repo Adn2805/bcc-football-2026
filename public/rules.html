@@ -4,59 +4,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tournament Rules — Champions Cup 2026</title>
-  <meta name="description" content="Official rules for Champions Cup 2026. Group format, knockout rules, match rules and more." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Official tournament rules, match timing, scoring guidelines, tiebreaker parameters, prizes, and individual awards for Champions Cup 2026." />
+  <meta property="og:title" content="Tournament Rules — Champions Cup 2026" />
+  <meta property="og:description" content="Official tournament rules, match timing, scoring guidelines, tiebreaker parameters, prizes, and individual awards for Champions Cup 2026." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bcc-football-2026-b09d6.web.app/rules.html" />
+
   <link rel="stylesheet" href="css/style.css?v=8" />
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#03081e" />
 </head>
 <body>
-<div class="ticker-wrap" id="ticker-wrap">
-  <div class="ticker"><span class="ticker-item" id="ticker-content">🏆 Champions Cup 2026 — August 23, 2026 — BCC (bismi) turf, Ambur</span></div>
+
+<!-- Ticker banner for real-time announcements -->
+<div class="ticker-wrap" id="ticker-banner" role="region" aria-label="Announcements Ticker">
+  <div class="ticker" id="ticker-content"></div>
 </div>
 
-<div id="nav-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:998;"></div>
-
-<nav class="navbar">
+<!-- Header Navigation -->
+<header class="navbar" role="banner">
   <div class="nav-container">
     <div class="nav-brand-container">
-      <a href="index.html" class="nav-logo">
-      <div class="nav-logo-icon">⚽</div>
-      <div><div class="nav-logo-text">Champions Cup</div><div class="nav-logo-sub">Tournament 2026</div></div>
-    </a>
-      
-    <div class="nav-dev">
-      <span class="nav-dev-label">Designed & Developed by</span>
-      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
-        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 3px; display: inline-block;">
-          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
-        </svg>
-        @__adnan__28
+      <a href="index.html" class="nav-logo" aria-label="Champions Cup 2026 Logo Home">
+        <div class="nav-logo-icon" aria-hidden="true">⚽</div>
+        <div>
+          <div class="nav-logo-text">CHAMPIONS CUP</div>
+          <div class="nav-logo-sub">2026</div>
+        </div>
       </a>
+      <!-- Developer Credit aligned next to logo -->
+      <div class="nav-dev">
+        <span class="nav-dev-label">Dev</span>
+        <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile of developer">
+          Adnan
+        </a>
+      </div>
     </div>
-    </div>
-    <div class="nav-links">
+    
+    <nav class="nav-links" role="navigation" aria-label="Main Menu">
       <a href="index.html">Home</a>
       <a href="fixtures.html">Fixtures</a>
       <a href="standings.html">Standings</a>
-      <a href="bracket.html">Bracket</a>
-      <a href="scorers.html">Scorers</a>
       <a href="teams.html">Teams</a>
-      <a href="gallery.html">Gallery</a>
+      <a href="bracket.html">Bracket</a>
       <a href="stats.html">Stats</a>
       <a href="rules.html" class="active">Rules</a>
-    </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+    <button class="nav-hamburger" id="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
-</nav>
+</header>
 
-<div class="mobile-menu" id="mobile-menu">
+<!-- Mobile Navigation Menu -->
+<div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile Navigation">
   <a href="index.html"><span class="mobile-menu-icon">🏠</span> Home</a>
-  <a href="fixtures.html"><span class="mobile-menu-icon">📋</span> Fixtures</a>
-  <a href="standings.html"><span class="mobile-menu-icon">🏆</span> Standings</a>
-  <a href="bracket.html"><span class="mobile-menu-icon">🎯</span> Bracket</a>
-  <a href="scorers.html"><span class="mobile-menu-icon">⚽</span> Top Scorers</a>
+  <a href="fixtures.html"><span class="mobile-menu-icon">📅</span> Fixtures</a>
+  <a href="standings.html"><span class="mobile-menu-icon">📊</span> Standings</a>
+  <a href="bracket.html"><span class="mobile-menu-icon">🏆</span> Bracket</a>
   <a href="teams.html"><span class="mobile-menu-icon">👥</span> Teams</a>
   <a href="gallery.html"><span class="mobile-menu-icon">📸</span> Gallery</a>
   <a href="stats.html"><span class="mobile-menu-icon">📊</span> Stats</a>
@@ -69,220 +76,264 @@
     <p class="section-subtitle">Official rules for Champions Cup 2026</p>
   </div>
 
-  <!-- Tournament Info Card -->
-  <div class="card mb-24" style="background:linear-gradient(135deg,rgba(0, 94, 255,0.1),rgba(245,158,11,0.05)); border-color:rgba(0, 94, 255,0.4);">
-    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px;">
-      <div style="display:flex; flex-direction:column; gap:4px;">
-        <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Tournament</span>
-        <span style="font-weight:700; color:var(--text-primary);">Champions Cup 2026</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px;">
-        <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Organizer</span>
-        <span style="font-weight:700; color:var(--accent-gold);">AFC-A & AFC-B Teams</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px;">
-        <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Date</span>
-        <span style="font-weight:700; color:var(--text-primary);">August 23, 2026</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px;">
-        <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Venue</span>
-        <span style="font-weight:700; color:var(--text-primary);">BCC (bismi) turf, Ambur</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px;">
-        <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Teams</span>
-        <span style="font-weight:700; color:var(--text-primary);">12 Teams (Limited)</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px;">
-        <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Entry Fee</span>
-        <span style="font-weight:700; color:var(--accent-gold);">₹1,599/- (₹600 advance)</span>
-      </div>
+  <div class="rules-layout">
+    <!-- Left Sidebar tabs -->
+    <div class="rules-sidebar" role="tablist" aria-label="Rules sections">
+      <button class="rules-tab active" data-tab="overview" role="tab" aria-selected="true" aria-controls="tab-overview">Overview</button>
+      <button class="rules-tab" data-tab="format" role="tab" aria-selected="false" aria-controls="tab-format">Format</button>
+      <button class="rules-tab" data-tab="rules" role="tab" aria-selected="false" aria-controls="tab-rules">Match Rules</button>
+      <button class="rules-tab" data-tab="tiebreaker" role="tab" aria-selected="false" aria-controls="tab-tiebreaker">Qualification</button>
+      <button class="rules-tab" data-tab="knockout" role="tab" aria-selected="false" aria-controls="tab-knockout">Knockout</button>
+      <button class="rules-tab" data-tab="prizes" role="tab" aria-selected="false" aria-controls="tab-prizes">Prizes &amp; Awards</button>
+      <button class="rules-tab" data-tab="contact" role="tab" aria-selected="false" aria-controls="tab-contact">Contact</button>
     </div>
-  </div>
 
-  <!-- Section 1: Group Stage -->
-  <div class="rules-section">
-    <h2 class="rules-section-title">📊 Group Stage Format</h2>
-    <ul class="rules-list">
-      <li>16 teams are divided into 4 groups — Group A, Group B, Group C, and Group D. Each group has exactly 4 teams.</li>
-      <li>In the group stage, every team plays against all other teams in the same group (round-robin format). Each team plays exactly 3 matches.</li>
-      <li>A total of 6 matches are played per group, making 24 group stage matches in total across all 4 groups.</li>
-      <li>The <strong>top 2 teams</strong> from each group advance to the knockout stage. That means 8 teams in total qualify.</li>
-      <li>The bottom 2 teams in each group are eliminated after the group stage.</li>
-    </ul>
-  </div>
-
-  <!-- Section 2: Ranking Rules -->
-  <div class="rules-section">
-    <h2 class="rules-section-title">🏆 Group Ranking (Tiebreaker) Rules</h2>
-    <div style="display:flex; flex-direction:column; gap:10px;">
-      <div style="background:rgba(0, 94, 255,0.08); border:1px solid var(--border-color); border-radius:10px; padding:14px 16px; display:flex; gap:14px; align-items:center;">
-        <div style="width:36px; height:36px; background:var(--accent-purple); border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; flex-shrink:0;">1</div>
-        <div>
-          <div style="font-weight:700; color:var(--text-primary);">Total Points</div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">Win = 3 pts · Draw = 1 pt · Loss = 0 pts</div>
-        </div>
-      </div>
-      <div style="background:rgba(0, 94, 255,0.08); border:1px solid var(--border-color); border-radius:10px; padding:14px 16px; display:flex; gap:14px; align-items:center;">
-        <div style="width:36px; height:36px; background:rgba(0, 94, 255,0.4); border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; flex-shrink:0;">2</div>
-        <div>
-          <div style="font-weight:700; color:var(--text-primary);">Goal Difference (if points are equal)</div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">GD = Goals For minus Goals Against. Higher GD ranks first.</div>
-        </div>
-      </div>
-      <div style="background:rgba(0, 94, 255,0.08); border:1px solid var(--border-color); border-radius:10px; padding:14px 16px; display:flex; gap:14px; align-items:center;">
-        <div style="width:36px; height:36px; background:rgba(0, 94, 255,0.2); border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; flex-shrink:0;">3</div>
-        <div>
-          <div style="font-weight:700; color:var(--text-primary);">Goals Scored (if GD is also equal)</div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">More goals scored ranks higher. Applies only if both pts and GD are equal.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Section 3: Knockout Format -->
-  <div class="rules-section">
-    <h2 class="rules-section-title">⚡ Knockout Stage Format</h2>
-    <ul class="rules-list">
-      <li>The top 2 teams from each of the 4 groups qualify for the knockout stage (8 teams total).</li>
-      <li>There are no byes or cross-group seed rankings. Teams play their own group counterparts in the Quarter-Finals:</li>
-      <li><strong>Quarter Final 1 (Group A):</strong> 1st place Group A (A1) vs 2nd place Group A (A2).</li>
-      <li><strong>Quarter Final 2 (Group C):</strong> 1st place Group C (C1) vs 2nd place Group C (C2).</li>
-      <li><strong>Quarter Final 3 (Group B):</strong> 1st place Group B (B1) vs 2nd place Group B (B2).</li>
-      <li><strong>Quarter Final 4 (Group D):</strong> 1st place Group D (D1) vs 2nd place Group D (D2).</li>
-      <li><strong>Semi Final 1:</strong> Winner of Quarter Final 1 vs Winner of Quarter Final 2.</li>
-      <li><strong>Semi Final 2:</strong> Winner of Quarter Final 3 vs Winner of Quarter Final 4.</li>
-      <li><strong>Grand Final:</strong> Winner of Semi Final 1 vs Winner of Semi Final 2.</li>
-    </ul>
-
-    <!-- Bracket visual -->
-    <div class="card mt-16" style="overflow-x:auto;">
-      <div style="display:flex; align-items:center; justify-content:center; gap:8px; min-width:600px; padding:10px 0;">
-        <!-- Left Side QFs -->
-        <div style="display:flex; flex-direction:column; gap:20px; align-items:center;">
-          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
-            <div style="color:var(--text-muted); font-size:0.6rem;">QF 1 (Group A)</div>
-            <div style="font-weight:700; color:var(--text-primary);">A1 vs A2</div>
-          </div>
-          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
-            <div style="color:var(--text-muted); font-size:0.6rem;">QF 2 (Group C)</div>
-            <div style="font-weight:700; color:var(--text-primary);">C1 vs C2</div>
-          </div>
-        </div>
-        <div style="font-size:1.2rem; color:var(--text-muted);">→</div>
-        <!-- SF 1 -->
-        <div style="background:rgba(0, 94, 255,0.12); border:1px solid rgba(0, 94, 255,0.4); border-radius:8px; padding:8px 14px; font-size:0.8rem; text-align:center; min-width:130px;">
-          <div style="color:var(--text-muted); font-size:0.65rem;">SF 1</div>
-          <div style="font-weight:700; color:var(--text-primary);">Winner QF1 vs QF2</div>
-        </div>
-        <div style="font-size:1.2rem; color:var(--text-muted);">→</div>
-        <!-- Grand Final -->
-        <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.4); border-radius:8px; padding:12px 16px; text-align:center; min-width:110px;">
-          <div style="color:var(--accent-gold); font-size:0.65rem; font-weight:700;">GRAND FINAL</div>
-          <div style="font-size:1.3rem;">🏆</div>
-        </div>
-        <div style="font-size:1.2rem; color:var(--text-muted);">←</div>
-        <!-- SF 2 -->
-        <div style="background:rgba(0, 94, 255,0.12); border:1px solid rgba(0, 94, 255,0.4); border-radius:8px; padding:8px 14px; font-size:0.8rem; text-align:center; min-width:130px;">
-          <div style="color:var(--text-muted); font-size:0.65rem;">SF 2</div>
-          <div style="font-weight:700; color:var(--text-primary);">Winner QF3 vs QF4</div>
-        </div>
-        <div style="font-size:1.2rem; color:var(--text-muted);">←</div>
-        <!-- Right Side QFs -->
-        <div style="display:flex; flex-direction:column; gap:20px; align-items:center;">
-          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
-            <div style="color:var(--text-muted); font-size:0.6rem;">QF 3 (Group B)</div>
-            <div style="font-weight:700; color:var(--text-primary);">B1 vs B2</div>
-          </div>
-          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
-            <div style="color:var(--text-muted); font-size:0.6rem;">QF 4 (Group D)</div>
-            <div style="font-weight:700; color:var(--text-primary);">D1 vs D2</div>
+    <!-- Right Side Content Area -->
+    <div class="rules-content-area">
+      
+      <!-- Overview Tab -->
+      <div class="rules-tab-content active" id="tab-overview" role="tabpanel" aria-labelledby="rules-tab-overview">
+        <div class="card" style="background:linear-gradient(135deg,rgba(245,158,11,0.05),rgba(255,255,255,0.02)); border-color:var(--border-color);">
+          <h2 class="rules-section-title">📅 Tournament Information</h2>
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:16px;">
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Tournament</span>
+              <span style="font-weight:700; color:var(--text-primary);">Champions Cup 2026</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Organizer</span>
+              <span style="font-weight:700; color:var(--accent-gold);">AFC-A & AFC-B Teams</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Date</span>
+              <span style="font-weight:700; color:var(--text-primary);">August 23, 2026</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Venue</span>
+              <span style="font-weight:700; color:var(--text-primary);">BCC (bismi) turf, Ambur</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Teams</span>
+              <span style="font-weight:700; color:var(--text-primary);">16 Teams</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Entry Fee</span>
+              <span style="font-weight:700; color:var(--accent-gold);">₹1,599</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Match Timing</span>
+              <span style="font-weight:700; color:var(--text-primary);">10 Min - 2 Min - 10 Min</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Squad Size</span>
+              <span style="font-weight:700; color:var(--text-primary);">Max 8 Players (6+2 sub)</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px; grid-column: span 2;">
+              <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted);">Registration Deadline</span>
+              <span style="font-weight:700; color:var(--accent-gold);">August 20, 2026</span>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Format Tab -->
+      <div class="rules-tab-content" id="tab-format" role="tabpanel" aria-labelledby="rules-tab-format">
+        <div class="rules-section">
+          <h2 class="rules-section-title">📊 Group Stage Format</h2>
+          <ul class="rules-list">
+            <li>16 teams are divided into 4 groups — Group A, Group B, Group C, and Group D. Each group has exactly 4 teams.</li>
+            <li>In the group stage, every team plays against all other teams in the same group (round-robin format). Each team plays exactly 3 matches.</li>
+            <li>A total of 6 matches are played per group, making 24 group stage matches in total across all 4 groups.</li>
+            <li>The <strong>top 2 teams</strong> from each group advance to the knockout stage. That means 8 teams in total qualify.</li>
+            <li>The bottom 2 teams in each group are eliminated after the group stage.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Match Rules Tab -->
+      <div class="rules-tab-content" id="tab-rules" role="tabpanel" aria-labelledby="rules-tab-rules">
+        <div class="rules-section">
+          <h2 class="rules-section-title">⚽ Rules &amp; Match Timing</h2>
+          <ul class="rules-list">
+            <li><strong>Format:</strong> 6 Players per Team (on field).</li>
+            <li><strong>Maximum Squad:</strong> 8 players (6 playing + 2 substitutes).</li>
+            <li><strong>Match Timing (10-2-10):</strong> 10 Minutes 1st Half — 2 Minutes Break — 10 Minutes 2nd Half.</li>
+            <li>Standard football rules will apply with tournament-specific modifications.</li>
+            <li>All teams must report at least <strong>15 minutes</strong> before their first match.</li>
+            <li>The referee's decision will be final. Respect the referee at all times.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tiebreaker Tab -->
+      <div class="rules-tab-content" id="tab-tiebreaker" role="tabpanel" aria-labelledby="rules-tab-tiebreaker">
+        <div class="rules-section">
+          <h2 class="rules-section-title">🏆 Group Ranking (Tiebreaker) Rules</h2>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="background:rgba(245,158,11,0.05); border:1px solid var(--border-color); border-radius:10px; padding:14px 16px; display:flex; gap:14px; align-items:center;">
+              <div style="width:36px; height:36px; background:rgba(245,158,11,0.15); color:var(--accent-gold); border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; flex-shrink:0;">1</div>
+              <div>
+                <div style="font-weight:700; color:var(--text-primary);">Total Points</div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">Win = 3 pts · Draw = 1 pt · Loss = 0 pts</div>
+              </div>
+            </div>
+            <div style="background:rgba(245,158,11,0.05); border:1px solid var(--border-color); border-radius:10px; padding:14px 16px; display:flex; gap:14px; align-items:center;">
+              <div style="width:36px; height:36px; background:rgba(245,158,11,0.15); color:var(--accent-gold); border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; flex-shrink:0;">2</div>
+              <div>
+                <div style="font-weight:700; color:var(--text-primary);">Goal Difference</div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">GD = Goals For minus Goals Against. Higher GD ranks first.</div>
+              </div>
+            </div>
+            <div style="background:rgba(245,158,11,0.05); border:1px solid var(--border-color); border-radius:10px; padding:14px 16px; display:flex; gap:14px; align-items:center;">
+              <div style="width:36px; height:36px; background:rgba(245,158,11,0.15); color:var(--accent-gold); border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; flex-shrink:0;">3</div>
+              <div>
+                <div style="font-weight:700; color:var(--text-primary);">Goals Scored</div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">More goals scored ranks higher. Applies only if points and GD are equal.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Knockout Tab -->
+      <div class="rules-tab-content" id="tab-knockout" role="tabpanel" aria-labelledby="rules-tab-knockout">
+        <div class="rules-section">
+          <h2 class="rules-section-title">⚡ Knockout Stage Format</h2>
+          <ul class="rules-list">
+            <li>The top 2 teams from each of the 4 groups qualify for the knockout stage (8 teams total).</li>
+            <li>There are no byes or cross-group seed rankings. Teams play their own group counterparts in the Quarter-Finals:</li>
+            <li><strong>Quarter Final 1 (Group A):</strong> 1st place Group A (A1) vs 2nd place Group A (A2).</li>
+            <li><strong>Quarter Final 2 (Group C):</strong> 1st place Group C (C1) vs 2nd place Group C (C2).</li>
+            <li><strong>Quarter Final 3 (Group B):</strong> 1st place Group B (B1) vs 2nd place Group B (B2).</li>
+            <li><strong>Quarter Final 4 (Group D):</strong> 1st place Group D (D1) vs 2nd place Group D (D2).</li>
+            <li><strong>Semi Final 1:</strong> Winner of Quarter Final 1 vs Winner of Quarter Final 2.</li>
+            <li><strong>Semi Final 2:</strong> Winner of Quarter Final 3 vs Winner of Quarter Final 4.</li>
+            <li><strong>Grand Final:</strong> Winner of Semi Final 1 vs Winner of Semi Final 2.</li>
+          </ul>
+
+          <!-- Bracket visual -->
+          <div class="card mt-16" style="overflow-x:auto;">
+            <div style="display:flex; align-items:center; justify-content:center; gap:8px; min-width:600px; padding:10px 0;">
+              <!-- Left Side QFs -->
+              <div style="display:flex; flex-direction:column; gap:20px; align-items:center;">
+                <div style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.25); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
+                  <div style="color:var(--text-muted); font-size:0.6rem;">QF 1 (Group A)</div>
+                  <div style="font-weight:700; color:var(--text-primary);">A1 vs A2</div>
+                </div>
+                <div style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.25); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
+                  <div style="color:var(--text-muted); font-size:0.6rem;">QF 2 (Group C)</div>
+                  <div style="font-weight:700; color:var(--text-primary);">C1 vs C2</div>
+                </div>
+              </div>
+              <div style="font-size:1.2rem; color:var(--text-muted);">→</div>
+              <!-- SF 1 -->
+              <div style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); border-radius:8px; padding:8px 14px; font-size:0.8rem; text-align:center; min-width:130px;">
+                <div style="color:var(--text-muted); font-size:0.65rem;">SF 1</div>
+                <div style="font-weight:700; color:var(--text-primary);">Winner QF1 vs QF2</div>
+              </div>
+              <div style="font-size:1.2rem; color:var(--text-muted);">→</div>
+              <!-- Grand Final -->
+              <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.4); border-radius:8px; padding:12px 16px; text-align:center; min-width:110px;">
+                <div style="color:var(--accent-gold); font-size:0.65rem; font-weight:700;">GRAND FINAL</div>
+                <div style="font-size:1.3rem;">🏆</div>
+              </div>
+              <div style="font-size:1.2rem; color:var(--text-muted);">←</div>
+              <!-- SF 2 -->
+              <div style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); border-radius:8px; padding:8px 14px; font-size:0.8rem; text-align:center; min-width:130px;">
+                <div style="color:var(--text-muted); font-size:0.65rem;">SF 2</div>
+                <div style="font-weight:700; color:var(--text-primary);">Winner QF3 vs QF4</div>
+              </div>
+              <div style="font-size:1.2rem; color:var(--text-muted);">←</div>
+              <!-- Right Side QFs -->
+              <div style="display:flex; flex-direction:column; gap:20px; align-items:center;">
+                <div style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.25); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
+                  <div style="color:var(--text-muted); font-size:0.6rem;">QF 3 (Group B)</div>
+                  <div style="font-weight:700; color:var(--text-primary);">B1 vs B2</div>
+                </div>
+                <div style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.25); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
+                  <div style="color:var(--text-muted); font-size:0.65rem;">QF 4 (Group D)</div>
+                  <div style="font-weight:700; color:var(--text-primary);">D1 vs D2</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prizes Tab -->
+      <div class="rules-tab-content" id="tab-prizes" role="tabpanel" aria-labelledby="rules-tab-prizes">
+        <div class="rules-section">
+          <h2 class="rules-section-title">🥇 Winning Prizes &amp; Awards</h2>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; align-items:center; gap:16px; background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(245,158,11,0.03)); border:1px solid rgba(245,158,11,0.4); border-radius:12px; padding:16px;">
+              <div style="font-size:2.5rem;">🏆</div>
+              <div>
+                <div style="font-weight:800; font-size:1.05rem; color:var(--accent-gold);">1st Prize</div>
+                <div style="color:var(--text-secondary); font-size:0.85rem;">1st Prize Trophy + Medal</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:16px; background:rgba(192,192,192,0.05); border:1px solid rgba(192,192,192,0.2); border-radius:12px; padding:16px;">
+              <div style="font-size:2.5rem;">🥈</div>
+              <div>
+                <div style="font-weight:800; font-size:1.05rem; color:#c0c0c0;">2nd Prize</div>
+                <div style="color:var(--text-secondary); font-size:0.85rem;">2nd Prize Trophy + Medal</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:16px; background:rgba(180,83,9,0.05); border:1px solid rgba(180,83,9,0.2); border-radius:12px; padding:16px;">
+              <div style="font-size:2.5rem;">🥉</div>
+              <div>
+                <div style="font-weight:800; font-size:1.05rem; color:#b45309;">3rd Prize</div>
+                <div style="color:var(--text-secondary); font-size:0.85rem;">3rd Prize Trophy + Medal</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:16px;">
+              <div style="font-size:2.5rem;">🏅</div>
+              <div>
+                <div style="font-weight:800; font-size:1.05rem; color:#a1a1aa;">4th Prize</div>
+                <div style="color:var(--text-secondary); font-size:0.85rem;">4th Prize Trophy + Medal</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:16px; background:rgba(245,158,11,0.05); border:1px solid var(--border-color); border-radius:12px; padding:16px;">
+              <div style="font-size:2.5rem;">⭐</div>
+              <div>
+                <div style="font-weight:800; font-size:1.05rem; color:var(--text-primary);">Individual Awards</div>
+                <div style="color:var(--text-secondary); font-size:0.85rem;">Best Keeper · Top Scorer · Best Player</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Tab -->
+      <div class="rules-tab-content" id="tab-contact" role="tabpanel" aria-labelledby="rules-tab-contact">
+        <div class="rules-section">
+          <h2 class="rules-section-title">📞 Contact</h2>
+          <div class="contact-cards">
+            <a href="tel:9342269116" class="contact-card" style="text-decoration:none;">
+              <div class="contact-icon">📞</div>
+              <div>
+                <div class="contact-label">Maaz (Call / WhatsApp)</div>
+                <div class="contact-value">93422 69116</div>
+              </div>
+            </a>
+            <a href="tel:9710832020" class="contact-card" style="text-decoration:none;">
+              <div class="contact-icon">📱</div>
+              <div>
+                <div class="contact-label">Hisham (Call / WhatsApp)</div>
+                <div class="contact-value">97108 32020</div>
+              </div>
+            </a>
+          </div>
+          <div class="card mt-16" style="background:rgba(239,68,68,0.05); border-color:rgba(239,68,68,0.3);">
+            <div style="font-size:0.9rem; color:var(--color-danger); font-weight:600; text-align:center;">
+              ⚠️ Limited teams only. Contact us NOW to secure your team's spot!
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
-
-  <!-- Section 4: Match Rules -->
-  <div class="rules-section">
-    <h2 class="rules-section-title">⚽ Rules & Match Timing</h2>
-    <ul class="rules-list">
-      <li><strong>Format:</strong> 6 Players per Team.</li>
-      <li><strong>Maximum Squad:</strong> 8 players (6 playing + 2 substitutes).</li>
-      <li><strong>Match Timing (10-2-10):</strong> 10 Minutes 1st Half — 2 Minutes Break — 10 Minutes 2nd Half.</li>
-      <li>Standard football rules will apply with tournament-specific modifications.</li>
-      <li>All teams must report at least <strong>15 minutes</strong> before their first match.</li>
-      <li>The referee's decision will be final. Respect the referee at all times.</li>
-    </ul>
-  </div>
-
-  <!-- Section 5: Prizes -->
-  <div class="rules-section">
-    <h2 class="rules-section-title">🥇 Winning Prizes & Awards</h2>
-    <div style="display:flex; flex-direction:column; gap:10px;">
-      <div style="display:flex; align-items:center; gap:16px; background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(245,158,11,0.03)); border:1px solid rgba(245,158,11,0.4); border-radius:12px; padding:16px;">
-        <div style="font-size:2.5rem;">🏆</div>
-        <div>
-          <div style="font-weight:800; font-size:1.05rem; color:var(--accent-gold);">1st Prize</div>
-          <div style="color:var(--text-secondary); font-size:0.85rem;">1st Prize Trophy + Medal</div>
-        </div>
-      </div>
-      <div style="display:flex; align-items:center; gap:16px; background:rgba(192,192,192,0.05); border:1px solid rgba(192,192,192,0.2); border-radius:12px; padding:16px;">
-        <div style="font-size:2.5rem;">🥈</div>
-        <div>
-          <div style="font-weight:800; font-size:1.05rem; color:#c0c0c0;">2nd Prize</div>
-          <div style="color:var(--text-secondary); font-size:0.85rem;">2nd Prize Trophy + Medal</div>
-        </div>
-      </div>
-      <div style="display:flex; align-items:center; gap:16px; background:rgba(180,83,9,0.05); border:1px solid rgba(180,83,9,0.2); border-radius:12px; padding:16px;">
-        <div style="font-size:2.5rem;">🥉</div>
-        <div>
-          <div style="font-weight:800; font-size:1.05rem; color:#b45309;">3rd Prize</div>
-          <div style="color:var(--text-secondary); font-size:0.85rem;">3rd Prize Trophy + Medal</div>
-        </div>
-      </div>
-      <div style="display:flex; align-items:center; gap:16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:16px;">
-        <div style="font-size:2.5rem;">🏅</div>
-        <div>
-          <div style="font-weight:800; font-size:1.05rem; color:#a1a1aa;">4th Prize</div>
-          <div style="color:var(--text-secondary); font-size:0.85rem;">4th Prize Trophy + Medal</div>
-        </div>
-      </div>
-      <div style="display:flex; align-items:center; gap:16px; background:rgba(0, 94, 255,0.05); border:1px solid var(--border-color); border-radius:12px; padding:16px;">
-        <div style="font-size:2.5rem;">⭐</div>
-        <div>
-          <div style="font-weight:800; font-size:1.05rem; color:var(--text-primary);">Individual Awards</div>
-          <div style="color:var(--text-secondary); font-size:0.85rem;">Best Keeper · Top Scorer · Best Player</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Contact -->
-  <div class="rules-section">
-    <h2 class="rules-section-title">📞 Contact</h2>
-    <div class="contact-cards">
-      <a href="tel:9342269116" class="contact-card" style="text-decoration:none;">
-        <div class="contact-icon">📞</div>
-        <div>
-          <div class="contact-label">Maaz (Call / WhatsApp)</div>
-          <div class="contact-value">93422 69116</div>
-        </div>
-      </a>
-      <a href="tel:9710832020" class="contact-card" style="text-decoration:none;">
-        <div class="contact-icon">📱</div>
-        <div>
-          <div class="contact-label">Hisham (Call / WhatsApp)</div>
-          <div class="contact-value">97108 32020</div>
-        </div>
-      </a>
-    </div>
-    <div class="card mt-16" style="background:rgba(239,68,68,0.05); border-color:rgba(239,68,68,0.3);">
-      <div style="font-size:0.9rem; color:var(--color-danger); font-weight:600; text-align:center;">
-        ⚠️ Limited teams only. Contact us NOW to secure your team's spot!
-      </div>
-    </div>
-  </div>
-
 </main>
 
 <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
@@ -296,15 +347,15 @@
     <a href="rules.html">Rules</a>
   </div>
   <div class="footer-text">Organized by <strong style="color:var(--accent-gold);">AFC-A & AFC-B Teams</strong> · BCC (bismi) turf, Ambur</div>
-    <div class="footer-dev">
-      Designed & Developed by 
-      <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16">
-          <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
-        </svg>
-        @__adnan__28
-      </a>
-    </div>
+  <div class="footer-dev">
+    Designed & Developed by 
+    <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16">
+        <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.002zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+      </svg>
+      @__adnan__28
+    </a>
+  </div>
 </footer>
 
 <script type="module">
@@ -313,6 +364,27 @@
   initNav();
   initBackToTop();
   onSettingsSnapshot(s => showBanner(s.bannerMessage));
+
+  // Interactive Sidebar tabs handler
+  const tabs = document.querySelectorAll('.rules-tab');
+  const contents = document.querySelectorAll('.rules-tab-content');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const tabId = tab.getAttribute('data-tab');
+      
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      contents.forEach(c => c.classList.remove('active'));
+
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const targetEl = document.getElementById(`tab-${tabId}`);
+      if (targetEl) targetEl.classList.add('active');
+    });
+  });
 </script>
 </body>
 </html>
