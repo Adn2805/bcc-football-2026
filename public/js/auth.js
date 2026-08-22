@@ -1,6 +1,6 @@
 /**
  * auth.js
- * Firebase Authentication Logic for AFC Football League
+ * Firebase Authentication Logic for Champions Cup 2026
  *
  * Handles: admin login, logout, auth state checking, page protection
  */

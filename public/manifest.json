@@ -1,7 +1,7 @@
 {
-  "name": "AFC Football League",
-  "short_name": "AFC Football",
-  "description": "AFC Football League — Live scores, fixtures, standings organized by Taw Boyz",
+  "name": "Champions Cup 2026",
+  "short_name": "Champions Cup",
+  "description": "Champions Cup 2026 — Live scores, fixtures, standings organized by AFC-A & AFC-B Teams",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f0a1e",

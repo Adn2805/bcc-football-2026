@@ -1,6 +1,6 @@
 /**
  * bracket.js
- * UCL-Style Knockout Bracket Renderer for AFC Football League
+ * UCL-Style Knockout Bracket Renderer for Champions Cup 2026
  * Supports: Mobile (vertical stacked) + Desktop (horizontal with connectors)
  */
 

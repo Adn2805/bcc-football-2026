@@ -1,6 +1,6 @@
 /**
  * db.js — All Firestore Read/Write Functions
- * AFC Football League
+ * Champions Cup 2026
  * Robust version with error handling on all listeners
  */
 
@@ -354,7 +354,7 @@ export async function deleteAnnouncement(id) {
 // ============================================================
 
 const DEFAULTS = {
-  name: "AFC Football League",
+  name: "Champions Cup 2026",
   status: "registration",
   currentRound: "Registration Open",
   showBracket: true,

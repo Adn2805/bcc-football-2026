@@ -1,6 +1,6 @@
 /**
  * admin.js
- * Full Admin Panel Logic for AFC Football League
+ * Full Admin Panel Logic for Champions Cup 2026
  *
  * Sections: Dashboard, Teams, Fixtures, Scores, Scorers, Announcements, Bracket, Settings
  * Auth protected: redirects to login if not authenticated
@@ -1542,7 +1542,7 @@ const factoryResetSeedBtn = document.getElementById("factory-reset-seed-btn");
 if (factoryResetSeedBtn) {
   factoryResetSeedBtn.addEventListener("click", async () => {
     const code = Math.floor(1000 + Math.random() * 9000).toString();
-    const promptAns = prompt(`🚨 SEED NEW TOURNAMENT 🚨\n\nThis will permanently delete all existing data, reset settings, and populate the database with the 16 teams for the AFC Football League.\n\nType the code [ ${code} ] below to confirm:`);
+    const promptAns = prompt(`🚨 SEED NEW TOURNAMENT 🚨\n\nThis will permanently delete all existing data, reset settings, and populate the database with the 16 teams for the Champions Cup 2026.\n\nType the code [ ${code} ] below to confirm:`);
     
     if (promptAns !== code) {
       if (promptAns !== null) alert("Incorrect code. Seeding cancelled.");
@@ -1554,7 +1554,7 @@ if (factoryResetSeedBtn) {
       factoryResetSeedBtn.textContent = "⏳ Seeding tournament...";
       try {
         await seedAFCTournament();
-        alert("✅ AFC Football League seeded successfully! 16 teams added in Groups A, B, C, and D.");
+        alert("✅ Champions Cup 2026 seeded successfully! 16 teams added in Groups A, B, C, and D.");
         window.location.reload();
       } catch (err) {
         console.error("Seeding Error", err);

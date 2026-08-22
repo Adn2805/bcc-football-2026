@@ -1,6 +1,6 @@
 /**
  * firebase-config.js
- * Firebase Initialization for AFC Football League
+ * Firebase Initialization for Champions Cup 2026
  * 
  * IMPORTANT: Replace the firebaseConfig below with your own project config.
  * Get it from: Firebase Console → Project Settings → Your Apps → Web App → Config

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Match Details — AFC Football League</title>
-  <meta name="description" content="Match detail page for AFC Football League." />
+  <title>Match Details — Champions Cup 2026</title>
+  <meta name="description" content="Match detail page for Champions Cup 2026." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=8" />
@@ -13,7 +13,7 @@
 </head>
 <body>
 <div class="ticker-wrap" id="ticker-wrap">
-  <div class="ticker"><span class="ticker-item" id="ticker-content">🏆 AFC Football League</span></div>
+  <div class="ticker"><span class="ticker-item" id="ticker-content">🏆 Champions Cup 2026</span></div>
 </div>
 
 <div id="nav-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:998;"></div>
@@ -23,7 +23,7 @@
     <div class="nav-brand-container">
       <a href="index.html" class="nav-logo">
       <div class="nav-logo-icon">⚽</div>
-      <div><div class="nav-logo-text">AFC Football</div><div class="nav-logo-sub">Tournament 2026</div></div>
+      <div><div class="nav-logo-text">Champions Cup</div><div class="nav-logo-sub">Tournament 2026</div></div>
     </a>
       
     <div class="nav-dev">
@@ -159,14 +159,14 @@
 <div class="toast-container" id="toast-container"></div>
 
 <footer class="footer">
-  <div class="footer-logo">⚽ AFC Football League</div>
+  <div class="footer-logo">⚽ Champions Cup 2026</div>
   <div class="footer-links">
     <a href="fixtures.html">Fixtures</a>
     <a href="standings.html">Standings</a>
     <a href="teams.html">Teams</a>
     <a href="rules.html">Rules</a>
   </div>
-  <div class="footer-text">Organized by <strong style="color:var(--accent-gold);">Taw Boyz</strong> · BCC (bismi) turf, Ambur</div>
+  <div class="footer-text">Organized by <strong style="color:var(--accent-gold);">AFC-A & AFC-B Teams</strong> · BCC (bismi) turf, Ambur</div>
     <div class="footer-dev">
       Designed & Developed by 
       <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
@@ -205,7 +205,7 @@
       }
 
       document.getElementById("match-content").classList.remove("hidden");
-      document.title = `${match.teamA_name} vs ${match.teamB_name} — AFC Football 2026`;
+      document.title = `${match.teamA_name} vs ${match.teamB_name} — Champions Cup 2026`;
 
       // Team names
       document.getElementById("match-team-a-name").textContent = match.teamA_name || "—";
@@ -273,7 +273,7 @@
       // WhatsApp share
       document.getElementById("whatsapp-share-btn").onclick = () => {
         const text = encodeURIComponent(
-          `⚽ AFC Football League\n${match.teamA_name} ${goalA} — ${goalB} ${match.teamB_name}\n📌 ${match.matchLabel}\n🔗 ${SITE_URL}/match.html?id=${match.id}`
+          `⚽ Champions Cup 2026\n${match.teamA_name} ${goalA} — ${goalB} ${match.teamB_name}\n📌 ${match.matchLabel}\n🔗 ${SITE_URL}/match.html?id=${match.id}`
         );
         window.open(`https://wa.me/?text=${text}`, "_blank");
       };
@@ -303,7 +303,7 @@
       "BEGIN:VEVENT",
       `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
       `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
-      `SUMMARY:${title} - AFC Football 2026`,
+      `SUMMARY:${title} - Champions Cup 2026`,
       `LOCATION:${venue}`,
       "STATUS:CONFIRMED",
       "END:VEVENT", "END:VCALENDAR"

@@ -1,6 +1,6 @@
 /**
  * standings.js
- * Points Table Calculation Logic for AFC Football League
+ * Points Table Calculation Logic for Champions Cup 2026
  *
  * Calculates W/D/L/GF/GA/GD/Points for each team based on completed matches.
  * Sorting priority: Points → Goal Difference → Goals For

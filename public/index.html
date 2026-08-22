@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AFC Football League — Organized by Taw Boyz</title>
-  <meta name="description" content="AFC Football League at BCC (bismi) turf, Ambur on August 23, 2026. Organized by Taw Boyz. 12 teams. Live scores, fixtures, standings and more." />
+  <title>Champions Cup 2026 — Organized by AFC-A & AFC-B Teams</title>
+  <meta name="description" content="Champions Cup 2026 at BCC (bismi) turf, Ambur on August 23, 2026. Organized by AFC-A & AFC-B Teams. 12 teams. Live scores, fixtures, standings and more." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=8" />
@@ -24,7 +24,7 @@
 <!-- Ticker Banner -->
 <div class="ticker-wrap" id="ticker-wrap">
   <div class="ticker">
-    <span class="ticker-item" id="ticker-content">🏆 AFC Football League — August 23, 2026 — BCC (bismi) turf, Ambur — Organized by Taw Boyz</span>
+    <span class="ticker-item" id="ticker-content">🏆 Champions Cup 2026 — August 23, 2026 — BCC (bismi) turf, Ambur — Organized by AFC-A & AFC-B Teams</span>
   </div>
 </div>
 
@@ -38,7 +38,7 @@
       <a href="index.html" class="nav-logo">
       <div class="nav-logo-icon">⚽</div>
       <div>
-        <div class="nav-logo-text">AFC Football</div>
+        <div class="nav-logo-text">Champions Cup</div>
         <div class="nav-logo-sub">Tournament 2026</div>
       </div>
     </a>
@@ -87,13 +87,13 @@
 <section class="hero">
   <div class="hero-badge">
     <span>🏆</span>
-    <span>Organized by Taw Boyz</span>
+    <span>Organized by AFC-A & AFC-B Teams</span>
   </div>
   
   <div class="ucl-banner">
     <!-- Left: Tournament Info & Countdown -->
     <div class="ucl-banner-left">
-      <h1 class="ucl-banner-title">AFC <span>Football</span><br/>League</h1>
+      <h1 class="ucl-banner-title" style="font-size: 1.8rem; line-height: 1.2;">AFC Football Club Presents<br/><span style="font-size: 2.8rem; font-weight: 900; color: var(--accent-gold); display: block; margin: 4px 0;">CHAMPIONS CUP 2026</span></h1>
       <p class="ucl-banner-subtitle">August 23, 2026 · BCC (bismi) turf, Ambur</p>
       
       <!-- Countdown Timer -->
@@ -151,7 +151,7 @@
   <!-- Champion Banner (hidden by default, shown when tournament complete) -->
   <div id="champion-banner" class="champion-banner hidden">
     <div class="champion-trophy">🏆</div>
-    <div class="champion-label">🎉 AFC Football 2026 Champion 🎉</div>
+    <div class="champion-label">🎉 Champions Cup 2026 Champion 🎉</div>
     <div class="champion-team" id="champion-team-name">—</div>
     <p style="color:var(--accent-gold-light); margin-top:8px; font-size:0.9rem;">Congratulations! Tournament Completed.</p>
   </div>
@@ -308,6 +308,67 @@
     </div>
   </div>
 
+  <!-- Sponsors Section -->
+  <style>
+    .sponsors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .sponsor-card {
+      background: var(--bg-card);
+      border: var(--border-card);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .sponsor-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+    .sponsor-logo-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+    .sponsor-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+  </style>
+
+  <div class="section-header mt-24">
+    <h2 class="section-title"><span class="icon">🤝</span> Our Proud Sponsors</h2>
+  </div>
+  <div class="sponsors-grid">
+    <div class="sponsor-card">
+      <div class="sponsor-logo-icon">☕</div>
+      <div class="sponsor-name">Tea Cafe Hot N Cool</div>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-logo-icon">📦</div>
+      <div class="sponsor-name">Syed Brothers</div>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-logo-icon">✈️</div>
+      <div class="sponsor-name">Kinza Pilgrim Services</div>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-logo-icon">👞</div>
+      <div class="sponsor-name">Afreen Shoe</div>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-logo-icon">👔</div>
+      <div class="sponsor-name">Hiba Collection</div>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-logo-icon">👟</div>
+      <div class="sponsor-name">KGN Footwear</div>
+    </div>
+  </div>
+
   <!-- Contact Section -->
   <div class="section-header mt-24">
     <h2 class="section-title"><span class="icon">📞</span> Contact</h2>
@@ -353,7 +414,7 @@
       <div id="qr-code"></div>
     </div>
     <p style="color:var(--text-secondary); font-size:0.8rem; margin-top:8px;" id="site-url-display">bcc-football-2026.web.app</p>
-    <button class="btn btn-secondary btn-sm mt-8" onclick="shareWhatsApp('', 'AFC Football League', '', '', '', 'Tournament Website')">📱 Share via WhatsApp</button>
+    <button class="btn btn-secondary btn-sm mt-8" onclick="shareWhatsApp('', 'Champions Cup 2026', '', '', '', 'Tournament Website')">📱 Share via WhatsApp</button>
   </div>
 
 </main>
@@ -366,7 +427,7 @@
 
 <!-- FOOTER -->
 <footer class="footer">
-  <div class="footer-logo">⚽ AFC Football League</div>
+  <div class="footer-logo">⚽ Champions Cup 2026</div>
   <div class="footer-links">
     <a href="fixtures.html">Fixtures</a>
     <a href="standings.html">Standings</a>
@@ -374,7 +435,7 @@
     <a href="rules.html">Rules</a>
   </div>
   <div class="footer-text">
-    Organized by <strong style="color:var(--accent-gold);">Taw Boyz</strong> · BCC (bismi) turf, Ambur<br/>
+    Organized by <strong style="color:var(--accent-gold);">AFC-A & AFC-B Teams</strong> · BCC (bismi) turf, Ambur<br/>
     📞 93422 69116 / 97108 32020
   </div>
     <div class="footer-dev">
@@ -405,7 +466,7 @@
 
   // WhatsApp share override for home page
   window.shareWhatsApp = function() {
-    const text = encodeURIComponent(`🏆 AFC Football League\n📅 August 23, 2026 | 📍 BCC (bismi) turf, Ambur\nOrganized by Taw Boyz\n🔗 ${SITE_URL}`);
+    const text = encodeURIComponent(`🏆 Champions Cup 2026\n📅 August 23, 2026 | 📍 BCC (bismi) turf, Ambur\nOrganized by AFC-A & AFC-B Teams\n🔗 ${SITE_URL}`);
     window.open(`https://wa.me/?text=${text}`, "_blank");
   };
 
