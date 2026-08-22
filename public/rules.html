@@ -143,53 +143,60 @@
   <div class="rules-section">
     <h2 class="rules-section-title">⚡ Knockout Stage Format</h2>
     <ul class="rules-list">
-      <li>The 8 qualified teams are ranked 1st to 8th across all groups combined (Group Winners ranked 1–4, Runners-up ranked 5–8 using pts → GD → GF tiebreakers).</li>
-      <li>There are no byes. The tournament proceeds with a standard 8-team Quarter Final structure:</li>
-      <li><strong>Quarter Final 1:</strong> Seed 1 vs Seed 8.</li>
-      <li><strong>Quarter Final 2:</strong> Seed 2 vs Seed 7.</li>
-      <li><strong>Quarter Final 3:</strong> Seed 3 vs Seed 6.</li>
-      <li><strong>Quarter Final 4:</strong> Seed 4 vs Seed 5.</li>
-      <li><strong>Semi Final 1:</strong> Winner of Quarter Final 1 vs Winner of Quarter Final 4.</li>
-      <li><strong>Semi Final 2:</strong> Winner of Quarter Final 2 vs Winner of Quarter Final 3.</li>
+      <li>The top 2 teams from each of the 4 groups qualify for the knockout stage (8 teams total).</li>
+      <li>There are no byes or cross-group seed rankings. Teams play their own group counterparts in the Quarter-Finals:</li>
+      <li><strong>Quarter Final 1 (Group A):</strong> 1st place Group A (A1) vs 2nd place Group A (A2).</li>
+      <li><strong>Quarter Final 2 (Group C):</strong> 1st place Group C (C1) vs 2nd place Group C (C2).</li>
+      <li><strong>Quarter Final 3 (Group B):</strong> 1st place Group B (B1) vs 2nd place Group B (B2).</li>
+      <li><strong>Quarter Final 4 (Group D):</strong> 1st place Group D (D1) vs 2nd place Group D (D2).</li>
+      <li><strong>Semi Final 1:</strong> Winner of Quarter Final 1 vs Winner of Quarter Final 2.</li>
+      <li><strong>Semi Final 2:</strong> Winner of Quarter Final 3 vs Winner of Quarter Final 4.</li>
       <li><strong>Grand Final:</strong> Winner of Semi Final 1 vs Winner of Semi Final 2.</li>
     </ul>
 
     <!-- Bracket visual -->
     <div class="card mt-16" style="overflow-x:auto;">
-      <div style="display:flex; align-items:center; justify-content:center; gap:8px; min-width:360px; flex-wrap:wrap;">
-        <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
-          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:100px;">
-            <div style="color:var(--text-muted); font-size:0.6rem;">QF 1</div>
-            <div style="font-weight:700; color:var(--text-primary);">Seed 1 vs 8</div>
+      <div style="display:flex; align-items:center; justify-content:center; gap:8px; min-width:600px; padding:10px 0;">
+        <!-- Left Side QFs -->
+        <div style="display:flex; flex-direction:column; gap:20px; align-items:center;">
+          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
+            <div style="color:var(--text-muted); font-size:0.6rem;">QF 1 (Group A)</div>
+            <div style="font-weight:700; color:var(--text-primary);">A1 vs A2</div>
           </div>
-          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:100px;">
-            <div style="color:var(--text-muted); font-size:0.6rem;">QF 4</div>
-            <div style="font-weight:700; color:var(--text-primary);">Seed 4 vs 5</div>
-          </div>
-          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:100px;">
-            <div style="color:var(--text-muted); font-size:0.6rem;">QF 2</div>
-            <div style="font-weight:700; color:var(--text-primary);">Seed 2 vs 7</div>
-          </div>
-          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:100px;">
-            <div style="color:var(--text-muted); font-size:0.6rem;">QF 3</div>
-            <div style="font-weight:700; color:var(--text-primary);">Seed 3 vs 6</div>
+          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
+            <div style="color:var(--text-muted); font-size:0.6rem;">QF 2 (Group C)</div>
+            <div style="font-weight:700; color:var(--text-primary);">C1 vs C2</div>
           </div>
         </div>
         <div style="font-size:1.2rem; color:var(--text-muted);">→</div>
-        <div style="display:flex; flex-direction:column; gap:24px; align-items:center;">
-          <div style="background:rgba(0, 94, 255,0.12); border:1px solid rgba(0, 94, 255,0.4); border-radius:8px; padding:8px 14px; font-size:0.8rem; text-align:center; min-width:110px;">
-            <div style="color:var(--text-muted); font-size:0.65rem;">SF 1</div>
-            <div style="font-weight:700; color:var(--text-primary);">Winner QF1 vs QF4</div>
-          </div>
-          <div style="background:rgba(0, 94, 255,0.12); border:1px solid rgba(0, 94, 255,0.4); border-radius:8px; padding:8px 14px; font-size:0.8rem; text-align:center; min-width:110px;">
-            <div style="color:var(--text-muted); font-size:0.65rem;">SF 2</div>
-            <div style="font-weight:700; color:var(--text-primary);">Winner QF2 vs QF3</div>
-          </div>
+        <!-- SF 1 -->
+        <div style="background:rgba(0, 94, 255,0.12); border:1px solid rgba(0, 94, 255,0.4); border-radius:8px; padding:8px 14px; font-size:0.8rem; text-align:center; min-width:130px;">
+          <div style="color:var(--text-muted); font-size:0.65rem;">SF 1</div>
+          <div style="font-weight:700; color:var(--text-primary);">Winner QF1 vs QF2</div>
         </div>
         <div style="font-size:1.2rem; color:var(--text-muted);">→</div>
-        <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.4); border-radius:8px; padding:12px 16px; text-align:center; min-width:100px;">
+        <!-- Grand Final -->
+        <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.4); border-radius:8px; padding:12px 16px; text-align:center; min-width:110px;">
           <div style="color:var(--accent-gold); font-size:0.65rem; font-weight:700;">GRAND FINAL</div>
           <div style="font-size:1.3rem;">🏆</div>
+        </div>
+        <div style="font-size:1.2rem; color:var(--text-muted);">←</div>
+        <!-- SF 2 -->
+        <div style="background:rgba(0, 94, 255,0.12); border:1px solid rgba(0, 94, 255,0.4); border-radius:8px; padding:8px 14px; font-size:0.8rem; text-align:center; min-width:130px;">
+          <div style="color:var(--text-muted); font-size:0.65rem;">SF 2</div>
+          <div style="font-weight:700; color:var(--text-primary);">Winner QF3 vs QF4</div>
+        </div>
+        <div style="font-size:1.2rem; color:var(--text-muted);">←</div>
+        <!-- Right Side QFs -->
+        <div style="display:flex; flex-direction:column; gap:20px; align-items:center;">
+          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
+            <div style="color:var(--text-muted); font-size:0.6rem;">QF 3 (Group B)</div>
+            <div style="font-weight:700; color:var(--text-primary);">B1 vs B2</div>
+          </div>
+          <div style="background:rgba(0, 94, 255,0.1); border:1px solid rgba(0, 94, 255,0.3); border-radius:8px; padding:6px 12px; font-size:0.75rem; text-align:center; min-width:110px;">
+            <div style="color:var(--text-muted); font-size:0.6rem;">QF 4 (Group D)</div>
+            <div style="font-weight:700; color:var(--text-primary);">D1 vs D2</div>
+          </div>
         </div>
       </div>
     </div>
