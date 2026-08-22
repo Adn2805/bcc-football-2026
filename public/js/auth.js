@@ -1,6 +1,6 @@
 /**
  * auth.js
- * Firebase Authentication Logic for BCC Football Tournament 2026
+ * Firebase Authentication Logic for AFC Football League
  *
  * Handles: admin login, logout, auth state checking, page protection
  */

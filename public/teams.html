@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teams — BCC Football Tournament 2026</title>
-  <meta name="description" content="All 12 teams participating in BCC Football Tournament 2026 at BCC Bismi Turf, Ambur." />
+  <title>Teams — AFC Football League</title>
+  <meta name="description" content="All 12 teams participating in AFC Football League at BCC (bismi) turf, Ambur." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=8" />
@@ -25,11 +25,32 @@
     }
     @keyframes sheet-slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
     .team-sheet-handle { width: 40px; height: 4px; background: var(--border-color); border-radius: 2px; margin: 0 auto 16px; }
+    
+    /* Circular initials team badges with group gradients */
+    .initials-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px auto;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.15);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    .initials-badge.group-a { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+    .initials-badge.group-b { background: linear-gradient(135deg, #7c2d12, #ea580c); }
+    .initials-badge.group-c { background: linear-gradient(135deg, #064e3b, #10b981); }
+    .initials-badge.group-d { background: linear-gradient(135deg, #581c87, #a855f7); }
   </style>
 </head>
 <body>
 <div class="ticker-wrap" id="ticker-wrap">
-  <div class="ticker"><span class="ticker-item" id="ticker-content">🏆 BCC Football Tournament 2026 — June 7, 2026</span></div>
+  <div class="ticker"><span class="ticker-item" id="ticker-content">🏆 AFC Football League — August 23, 2026</span></div>
 </div>
 
 <div id="nav-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:998;"></div>
@@ -39,7 +60,7 @@
     <div class="nav-brand-container">
       <a href="index.html" class="nav-logo">
       <div class="nav-logo-icon">⚽</div>
-      <div><div class="nav-logo-text">BCC Football</div><div class="nav-logo-sub">Tournament 2026</div></div>
+      <div><div class="nav-logo-text">AFC Football</div><div class="nav-logo-sub">Tournament 2026</div></div>
     </a>
       
     <div class="nav-dev">
@@ -82,7 +103,7 @@
 <main class="page-container">
   <div class="section-header">
     <h1 class="section-title"><span class="icon">👥</span> All Teams</h1>
-    <p class="section-subtitle">12 teams competing for glory — click a team to see their fixtures</p>
+    <p class="section-subtitle">16 teams competing for glory — click a team to see their fixtures</p>
   </div>
 
   <!-- Group Filter -->
@@ -91,6 +112,7 @@
     <button class="filter-tab" data-filter="A" id="tab-a"><span class="group-badge group-a" style="width:18px;height:18px;font-size:0.65rem;">A</span> Group A</button>
     <button class="filter-tab" data-filter="B" id="tab-b"><span class="group-badge group-b" style="width:18px;height:18px;font-size:0.65rem;">B</span> Group B</button>
     <button class="filter-tab" data-filter="C" id="tab-c"><span class="group-badge group-c" style="width:18px;height:18px;font-size:0.65rem;">C</span> Group C</button>
+    <button class="filter-tab" data-filter="D" id="tab-d"><span class="group-badge group-d" style="width:18px;height:18px;font-size:0.65rem;">D</span> Group D</button>
   </div>
 
   <!-- Loading -->
@@ -132,14 +154,14 @@
 <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
 
 <footer class="footer">
-  <div class="footer-logo">⚽ BCC Football Tournament 2026</div>
+  <div class="footer-logo">⚽ AFC Football League</div>
   <div class="footer-links">
     <a href="fixtures.html">Fixtures</a>
     <a href="standings.html">Standings</a>
     <a href="teams.html">Teams</a>
     <a href="rules.html">Rules</a>
   </div>
-  <div class="footer-text">Organized by <strong style="color:var(--accent-gold);">Taw Boyz</strong> · BCC Bismi Turf, Ambur</div>
+  <div class="footer-text">Organized by <strong style="color:var(--accent-gold);">Taw Boyz</strong> · BCC (bismi) turf, Ambur</div>
     <div class="footer-dev">
       Designed & Developed by 
       <a href="https://www.instagram.com/__adnan__28?igsh=MWVrbDIwc3R4MjBvNQ==" target="_blank" aria-label="Instagram Profile">
@@ -180,6 +202,15 @@
     renderTeams();
   });
 
+  function getTeamInitials(name) {
+    if (!name) return "FC";
+    const parts = name.trim().split(/\s+/);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+    return name.slice(0, 2).toUpperCase();
+  }
+
   function renderTeams() {
     const loading = document.getElementById("teams-loading");
     const grid = document.getElementById("teams-grid");
@@ -198,10 +229,10 @@
 
     grid.innerHTML = filtered.map(team => {
       const stats = getTeamStats(team.id, allMatches);
-      const emoji = teamEmojiMap[team.id] || "⚽";
+      const initials = getTeamInitials(team.name);
       return `
         <div class="team-card fade-in" onclick="openTeamModal('${team.id}')">
-          <div class="team-card-icon">${emoji}</div>
+          <div class="team-card-icon initials-badge group-${(team.group||'').toLowerCase()}">${initials}</div>
           <div class="team-card-name">${team.name}</div>
           <div style="margin-bottom:8px;">
             <span class="group-badge group-${(team.group||'').toLowerCase()}">${team.group}</span>
@@ -267,9 +298,10 @@
           `;
         }).join("");
 
+    const initials = getTeamInitials(team.name);
     document.getElementById("team-modal-body").innerHTML = `
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
-        <div style="font-size:2.5rem;">${teamEmojiMap[teamId] || '⚽'}</div>
+        <div class="initials-badge group-${(team.group||'').toLowerCase()}" style="margin:0; width:50px; height:50px; font-size:1.05rem;">${initials}</div>
         <div>
           <div style="font-size:1.2rem; font-weight:800; color:var(--text-primary);">${team.name}</div>
           <div style="display:flex; gap:8px; margin-top:4px; align-items:center;">

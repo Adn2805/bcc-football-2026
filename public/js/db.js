@@ -1,6 +1,6 @@
 /**
  * db.js — All Firestore Read/Write Functions
- * BCC Football Tournament 2026
+ * AFC Football League
  * Robust version with error handling on all listeners
  */
 
@@ -109,8 +109,8 @@ export async function deleteMatch(matchId) {
   await deleteDoc(doc(db, "matches", matchId));
 }
 
-export async function generateGroupFixtures(teams, defaultDate = "2026-06-07") {
-  const groups = ["A", "B", "C"];
+export async function generateGroupFixtures(teams, defaultDate = "2026-08-23") {
+  const groups = ["A", "B", "C", "D"];
   let count = 0;
   for (const group of groups) {
     const gt = teams.filter(t => t.group === group);
@@ -124,7 +124,7 @@ export async function generateGroupFixtures(teams, defaultDate = "2026-06-07") {
           teamB_id: gt[j].id, teamB_name: gt[j].name,
           teamA_goals: null, teamB_goals: null,
           date: defaultDate, time: "09:00 AM",
-          venue: "BCC Bismi Turf, Ambur",
+          venue: "BCC (bismi) turf, Ambur",
           status: "upcoming", mom_player: null, mom_team: null
         });
         num++; count++;
@@ -134,9 +134,9 @@ export async function generateGroupFixtures(teams, defaultDate = "2026-06-07") {
   return count;
 }
 
-export async function generateKnockoutFixtures(qualifiedTeams, defaultDate = "2026-06-07") {
-  if (!qualifiedTeams || qualifiedTeams.length !== 6) {
-    throw new Error("Exactly 6 qualified teams are required to generate knockout fixtures.");
+export async function generateKnockoutFixtures(qualifiedTeams, defaultDate = "2026-08-23") {
+  if (!qualifiedTeams || qualifiedTeams.length !== 8) {
+    throw new Error("Exactly 8 qualified teams are required to generate knockout fixtures.");
   }
 
   // Delete any existing knockout matches (stage !== "group") first to avoid duplicates
@@ -146,79 +146,115 @@ export async function generateKnockoutFixtures(qualifiedTeams, defaultDate = "20
     .map(d => deleteDoc(doc(db, "matches", d.id)));
   await Promise.all(deletePromises);
 
-  // 1. Create QF1: Seed 3 vs Seed 4
+  // 1. Create QF1: Seed 1 vs Seed 8
   const qf1Id = await addMatch({
     stage: "QF",
     matchLabel: "Quarter Final 1",
-    teamA_id: qualifiedTeams[2].id,
-    teamA_name: qualifiedTeams[2].name,
-    teamB_id: qualifiedTeams[3].id,
-    teamB_name: qualifiedTeams[3].name,
+    teamA_id: qualifiedTeams[0].id,
+    teamA_name: qualifiedTeams[0].name,
+    teamB_id: qualifiedTeams[7].id,
+    teamB_name: qualifiedTeams[7].name,
     teamA_goals: null,
     teamB_goals: null,
     date: defaultDate,
-    time: "03:00 PM",
-    venue: "BCC Bismi Turf, Ambur",
+    time: "08:00 AM",
+    venue: "BCC (bismi) turf, Ambur",
     status: "upcoming",
     mom_player: null,
     mom_team: null
   });
 
-  // 2. Create QF2: Seed 5 vs Seed 6
+  // 2. Create QF2: Seed 2 vs Seed 7
   const qf2Id = await addMatch({
     stage: "QF",
     matchLabel: "Quarter Final 2",
-    teamA_id: qualifiedTeams[4].id,
-    teamA_name: qualifiedTeams[4].name,
+    teamA_id: qualifiedTeams[1].id,
+    teamA_name: qualifiedTeams[1].name,
+    teamB_id: qualifiedTeams[6].id,
+    teamB_name: qualifiedTeams[6].name,
+    teamA_goals: null,
+    teamB_goals: null,
+    date: defaultDate,
+    time: "09:00 AM",
+    venue: "BCC (bismi) turf, Ambur",
+    status: "upcoming",
+    mom_player: null,
+    mom_team: null
+  });
+
+  // 3. Create QF3: Seed 3 vs Seed 6
+  const qf3Id = await addMatch({
+    stage: "QF",
+    matchLabel: "Quarter Final 3",
+    teamA_id: qualifiedTeams[2].id,
+    teamA_name: qualifiedTeams[2].name,
     teamB_id: qualifiedTeams[5].id,
     teamB_name: qualifiedTeams[5].name,
     teamA_goals: null,
     teamB_goals: null,
     date: defaultDate,
-    time: "04:00 PM",
-    venue: "BCC Bismi Turf, Ambur",
+    time: "10:00 AM",
+    venue: "BCC (bismi) turf, Ambur",
     status: "upcoming",
     mom_player: null,
     mom_team: null
   });
 
-  // 3. Create SF1: Seed 1 vs Winner of QF2
+  // 4. Create QF4: Seed 4 vs Seed 5
+  const qf4Id = await addMatch({
+    stage: "QF",
+    matchLabel: "Quarter Final 4",
+    teamA_id: qualifiedTeams[3].id,
+    teamA_name: qualifiedTeams[3].name,
+    teamB_id: qualifiedTeams[4].id,
+    teamB_name: qualifiedTeams[4].name,
+    teamA_goals: null,
+    teamB_goals: null,
+    date: defaultDate,
+    time: "11:00 AM",
+    venue: "BCC (bismi) turf, Ambur",
+    status: "upcoming",
+    mom_player: null,
+    mom_team: null
+  });
+
+  // 5. Create SF1: Winner of QF1 vs Winner of QF4
   const sf1Id = await addMatch({
     stage: "SF",
     matchLabel: "Semi Final 1",
-    teamA_id: qualifiedTeams[0].id,
-    teamA_name: qualifiedTeams[0].name,
-    teamB_id: "TBD_QF2",
-    teamB_name: "Winner of QF2",
+    teamA_id: "TBD_QF1",
+    teamA_name: "Winner of QF1",
+    teamB_id: "TBD_QF4",
+    teamB_name: "Winner of QF4",
     teamA_goals: null,
     teamB_goals: null,
     date: defaultDate,
-    time: "05:00 PM",
-    venue: "BCC Bismi Turf, Ambur",
+    time: "03:00 PM",
+    venue: "BCC (bismi) turf, Ambur",
     status: "upcoming",
     mom_player: null,
     mom_team: null
   });
 
-  // 4. Create SF2: Seed 2 vs Winner of QF1
+  // 6. Create SF2: Winner of QF2 vs Winner of QF3
   const sf2Id = await addMatch({
     stage: "SF",
     matchLabel: "Semi Final 2",
-    teamA_id: qualifiedTeams[1].id,
-    teamA_name: qualifiedTeams[1].name,
-    teamB_id: "TBD_QF1",
-    teamB_name: "Winner of QF1",
+    teamA_id: "TBD_QF2",
+    teamA_name: "Winner of QF2",
+    teamB_id: "TBD_QF3",
+    teamB_name: "Winner of QF3",
     teamA_goals: null,
     teamB_goals: null,
     date: defaultDate,
-    time: "06:00 PM",
-    venue: "BCC Bismi Turf, Ambur",
+    time: "04:00 PM",
+    venue: "BCC (bismi) turf, Ambur",
     status: "upcoming",
     mom_player: null,
     mom_team: null
   });
 
-  // 5. Create Grand Final: Winner SF1 vs Winner SF2
+  // 7. Create Grand Final: Winner SF1 vs Winner SF2
   const finalId = await addMatch({
     stage: "Final",
     matchLabel: "Grand Final",
@@ -229,14 +265,14 @@ export async function generateKnockoutFixtures(qualifiedTeams, defaultDate = "20
     teamA_goals: null,
     teamB_goals: null,
     date: defaultDate,
-    time: "07:30 PM",
-    venue: "BCC Bismi Turf, Ambur",
+    time: "06:00 PM",
+    venue: "BCC (bismi) turf, Ambur",
     status: "upcoming",
     mom_player: null,
     mom_team: null
   });
 
-  return { qf1Id, qf2Id, sf1Id, sf2Id, finalId };
+  return { qf1Id, qf2Id, qf3Id, qf4Id, sf1Id, sf2Id, finalId };
 }
 
 export async function resetKnockouts() {
@@ -318,7 +354,7 @@ export async function deleteAnnouncement(id) {
 // ============================================================
 
 const DEFAULTS = {
-  name: "BCC Football Tournament 2026",
+  name: "AFC Football League",
   status: "registration",
   currentRound: "Registration Open",
   showBracket: true,
@@ -384,4 +420,31 @@ export async function factoryReset() {
     await Promise.all(promises);
   }
   await setDoc(doc(db, "settings", "tournament"), DEFAULTS);
+}
+
+export async function seedAFCTournament() {
+  await factoryReset();
+  
+  const initialTeams = [
+    { name: "JASST FC", group: "A" },
+    { name: "VNB FC", group: "A" },
+    { name: "IFC JR", group: "A" },
+    { name: "DEEPU BROTHERS", group: "A" },
+    { name: "313", group: "B" },
+    { name: "AMBUR WARRIORS", group: "B" },
+    { name: "AFC A", group: "B" },
+    { name: "SUFC", group: "B" },
+    { name: "FFC A", group: "C" },
+    { name: "IFC", group: "C" },
+    { name: "TAW", group: "C" },
+    { name: "NFC", group: "C" },
+    { name: "AFC B", group: "D" },
+    { name: "OG ISLAMIA", group: "D" },
+    { name: "FFC B", group: "D" },
+    { name: "SUPA STRIKAS", group: "D" }
+  ];
+  
+  for (const team of initialTeams) {
+    await addTeam(team.name, team.group);
+  }
 }

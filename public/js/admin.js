@@ -1,6 +1,6 @@
 /**
  * admin.js
- * Full Admin Panel Logic for BCC Football Tournament 2026
+ * Full Admin Panel Logic for AFC Football League
  *
  * Sections: Dashboard, Teams, Fixtures, Scores, Scorers, Announcements, Bracket, Settings
  * Auth protected: redirects to login if not authenticated
@@ -13,7 +13,7 @@ import {
   generateKnockoutFixtures, resetKnockouts,
   onScorersSnapshot, addScorer, updateScorer, deleteScorer,
   onAnnouncementsSnapshot, addAnnouncement, updateAnnouncement, deleteAnnouncement,
-  onSettingsSnapshot, updateSettings, initSettings, factoryReset,
+  onSettingsSnapshot, updateSettings, initSettings, factoryReset, seedAFCTournament,
   onGallerySnapshot, addGalleryPhoto, deleteGalleryPhoto
 } from "./db.js";
 import { calculateStandings, getQualifiedTeams } from "./standings.js";
@@ -349,7 +349,7 @@ function initForms() {
       const teamBName = allTeams.find(t => t.id === teamBId)?.name || "";
       const date = document.getElementById("fix-date").value;
       const time = document.getElementById("fix-time").value;
-      const venue = document.getElementById("fix-venue").value || "BCC Bismi Turf, Ambur";
+      const venue = document.getElementById("fix-venue").value || "BCC (bismi) turf, Ambur";
       const status = document.getElementById("fix-status").value;
 
       if (!teamAId || !teamBId || teamAId === teamBId) {
@@ -374,7 +374,7 @@ function initForms() {
       logActivity(`Added fixture: ${teamAName} vs ${teamBName}`);
       showAdminToast("Fixture added!", "success");
       addFixtureForm.reset();
-      document.getElementById("fix-venue").value = "BCC Bismi Turf, Ambur";
+      document.getElementById("fix-venue").value = "BCC (bismi) turf, Ambur";
       btn.disabled = false;
       btn.textContent = "Add Fixture";
     });
@@ -393,18 +393,18 @@ function initForms() {
   const genBtn = document.getElementById("generate-fixtures-btn");
   if (genBtn) {
     genBtn.addEventListener("click", async () => {
-      if (allTeams.length < 12) {
-        showAdminToast("Need all 12 teams before generating fixtures.", "error");
+      if (allTeams.length < 16) {
+        showAdminToast("Need all 16 teams before generating fixtures.", "error");
         return;
       }
-      const groupCounts = { A: 0, B: 0, C: 0 };
+      const groupCounts = { A: 0, B: 0, C: 0, D: 0 };
       allTeams.forEach(t => { if (groupCounts[t.group] !== undefined) groupCounts[t.group]++; });
-      if (groupCounts.A !== 4 || groupCounts.B !== 4 || groupCounts.C !== 4) {
+      if (groupCounts.A !== 4 || groupCounts.B !== 4 || groupCounts.C !== 4 || groupCounts.D !== 4) {
         showAdminToast("Each group must have exactly 4 teams first.", "error");
         return;
       }
 
-      showConfirmModal("Generate Group Fixtures", "This will create all 18 group stage match fixtures. Continue?", async () => {
+      showConfirmModal("Generate Group Fixtures", "This will create all 24 group stage match fixtures. Continue?", async () => {
         genBtn.disabled = true;
         genBtn.textContent = "Generating...";
         const count = await generateGroupFixtures(allTeams);
@@ -663,7 +663,7 @@ window.openEditFixture = function(matchId) {
   document.getElementById("ef-label").value = match.matchLabel || "";
   document.getElementById("ef-date").value = match.date || "";
   document.getElementById("ef-time").value = match.time || "";
-  document.getElementById("ef-venue").value = match.venue || "BCC Bismi Turf, Ambur";
+  document.getElementById("ef-venue").value = match.venue || "BCC (bismi) turf, Ambur";
   document.getElementById("ef-status").value = match.status || "upcoming";
 
   modal.style.display = "flex";
@@ -915,16 +915,28 @@ async function checkAndAdvanceKnockoutLocal(matchId, status, scoreA, scoreB) {
     // Reset next-stage placeholders if the status was changed back from completed
     if (match.stage === "QF") {
       if (match.matchLabel && match.matchLabel.toLowerCase().includes("1")) {
-        const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("2"));
-        if (nextMatch && nextMatch.teamB_id !== "TBD_QF1") {
-          await updateMatch(nextMatch.id, { teamB_id: "TBD_QF1", teamB_name: "Winner of QF1" });
-          logActivity(`Reset Semi Final 2 placeholder`);
+        const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("1"));
+        if (nextMatch && nextMatch.teamA_id !== "TBD_QF1") {
+          await updateMatch(nextMatch.id, { teamA_id: "TBD_QF1", teamA_name: "Winner of QF1" });
+          logActivity(`Reset Semi Final 1 Team A placeholder`);
+        }
+      } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("4")) {
+        const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("1"));
+        if (nextMatch && nextMatch.teamB_id !== "TBD_QF4") {
+          await updateMatch(nextMatch.id, { teamB_id: "TBD_QF4", teamB_name: "Winner of QF4" });
+          logActivity(`Reset Semi Final 1 Team B placeholder`);
         }
       } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("2")) {
-        const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("1"));
-        if (nextMatch && nextMatch.teamB_id !== "TBD_QF2") {
-          await updateMatch(nextMatch.id, { teamB_id: "TBD_QF2", teamB_name: "Winner of QF2" });
-          logActivity(`Reset Semi Final 1 placeholder`);
+        const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("2"));
+        if (nextMatch && nextMatch.teamA_id !== "TBD_QF2") {
+          await updateMatch(nextMatch.id, { teamA_id: "TBD_QF2", teamA_name: "Winner of QF2" });
+          logActivity(`Reset Semi Final 2 Team A placeholder`);
+        }
+      } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("3")) {
+        const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("2"));
+        if (nextMatch && nextMatch.teamB_id !== "TBD_QF3") {
+          await updateMatch(nextMatch.id, { teamB_id: "TBD_QF3", teamB_name: "Winner of QF3" });
+          logActivity(`Reset Semi Final 2 Team B placeholder`);
         }
       }
     } else if (match.stage === "SF") {
@@ -963,22 +975,40 @@ async function checkAndAdvanceKnockoutLocal(matchId, status, scoreA, scoreB) {
 
   if (match.stage === "QF") {
     if (match.matchLabel && match.matchLabel.toLowerCase().includes("1")) {
-      const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("2"));
-      if (nextMatch && (nextMatch.teamB_id !== winnerId || nextMatch.teamB_name !== winnerName)) {
+      const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("1"));
+      if (nextMatch && (nextMatch.teamA_id !== winnerId || nextMatch.teamA_name !== winnerName)) {
         await updateMatch(nextMatch.id, {
-          teamB_id: winnerId,
-          teamB_name: winnerName
+          teamA_id: winnerId,
+          teamA_name: winnerName
         });
-        logActivity(`Advanced ${winnerName} (QF1 Winner) to Semi Final 2`);
+        logActivity(`Advanced ${winnerName} (QF1 Winner) to Semi Final 1`);
       }
-    } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("2")) {
+    } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("4")) {
       const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("1"));
       if (nextMatch && (nextMatch.teamB_id !== winnerId || nextMatch.teamB_name !== winnerName)) {
         await updateMatch(nextMatch.id, {
           teamB_id: winnerId,
           teamB_name: winnerName
         });
-        logActivity(`Advanced ${winnerName} (QF2 Winner) to Semi Final 1`);
+        logActivity(`Advanced ${winnerName} (QF4 Winner) to Semi Final 1`);
+      }
+    } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("2")) {
+      const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("2"));
+      if (nextMatch && (nextMatch.teamA_id !== winnerId || nextMatch.teamA_name !== winnerName)) {
+        await updateMatch(nextMatch.id, {
+          teamA_id: winnerId,
+          teamA_name: winnerName
+        });
+        logActivity(`Advanced ${winnerName} (QF2 Winner) to Semi Final 2`);
+      }
+    } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("3")) {
+      const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("2"));
+      if (nextMatch && (nextMatch.teamB_id !== winnerId || nextMatch.teamB_name !== winnerName)) {
+        await updateMatch(nextMatch.id, {
+          teamB_id: winnerId,
+          teamB_name: winnerName
+        });
+        logActivity(`Advanced ${winnerName} (QF3 Winner) to Semi Final 2`);
       }
     }
   } else if (match.stage === "SF") {
@@ -1219,14 +1249,14 @@ window.generateKnockoutFixturesHandler = async function() {
   const standings = calculateStandings(allTeams, allMatches);
   const qualified = getQualifiedTeams(standings, allMatches);
 
-  if (qualified.length !== 6) {
-    showAdminToast("Could not find exactly 6 qualified teams. Make sure all group matches are run and completed.", "error");
+  if (qualified.length !== 8) {
+    showAdminToast("Could not find exactly 8 qualified teams. Make sure all group matches are run and completed.", "error");
     return;
   }
 
   showConfirmModal(
     "Generate Knockout Fixtures",
-    "This will auto-schedule the Quarter Finals, Semi Finals, and Grand Final for the 6 qualified teams. Any existing knockout fixtures will be overwritten. Continue?",
+    "This will auto-schedule the Quarter Finals, Semi Finals, and Grand Final for the 8 qualified teams. Any existing knockout fixtures will be overwritten. Continue?",
     async () => {
       try {
         const btn = document.getElementById("generate-knockouts-btn");
@@ -1234,7 +1264,7 @@ window.generateKnockoutFixturesHandler = async function() {
         
         await generateKnockoutFixtures(qualified);
         
-        logActivity("Generated knockout fixtures for the 6 qualified teams");
+        logActivity("Generated knockout fixtures for the 8 qualified teams");
         showAdminToast("✅ Knockout fixtures generated successfully!", "success");
         
         // Update tournament status in settings to "knockout"
@@ -1338,6 +1368,8 @@ function renderBracketAdmin() {
     <h4 style="color:#00f0ff; font-weight:700; margin-bottom:10px;">⚡ Quarter Finals</h4>
     ${makeMatchRow(qf[0])}
     ${makeMatchRow(qf[1])}
+    ${makeMatchRow(qf[2])}
+    ${makeMatchRow(qf[3])}
 
     <h4 style="color:#00f0ff; font-weight:700; margin:16px 0 10px;">🏟️ Semi Finals</h4>
     ${makeMatchRow(sf[0])}
@@ -1498,6 +1530,37 @@ if (factoryResetBtn) {
         alert("❌ Error during factory reset. Check console.");
         factoryResetBtn.disabled = false;
         factoryResetBtn.textContent = "🚨 Factory Reset Tournament";
+      }
+    }
+  });
+}
+
+// ============================================================
+// FACTORY RESET & SEED AFC TOURNAMENT HANDLER
+// ============================================================
+const factoryResetSeedBtn = document.getElementById("factory-reset-seed-btn");
+if (factoryResetSeedBtn) {
+  factoryResetSeedBtn.addEventListener("click", async () => {
+    const code = Math.floor(1000 + Math.random() * 9000).toString();
+    const promptAns = prompt(`🚨 SEED NEW TOURNAMENT 🚨\n\nThis will permanently delete all existing data, reset settings, and populate the database with the 16 teams for the AFC Football League.\n\nType the code [ ${code} ] below to confirm:`);
+    
+    if (promptAns !== code) {
+      if (promptAns !== null) alert("Incorrect code. Seeding cancelled.");
+      return;
+    }
+    
+    if (confirm("Are you ABSOLUTELY sure? This will overwrite the current database contents.")) {
+      factoryResetSeedBtn.disabled = true;
+      factoryResetSeedBtn.textContent = "⏳ Seeding tournament...";
+      try {
+        await seedAFCTournament();
+        alert("✅ AFC Football League seeded successfully! 16 teams added in Groups A, B, C, and D.");
+        window.location.reload();
+      } catch (err) {
+        console.error("Seeding Error", err);
+        alert("❌ Error during seeding. Check console.");
+        factoryResetSeedBtn.disabled = false;
+        factoryResetSeedBtn.textContent = "🚨 Factory Reset & Setup AFC Tournament";
       }
     }
   });

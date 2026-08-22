@@ -1,6 +1,6 @@
 /**
  * app.js
- * Shared Public Page Utilities for BCC Football Tournament 2026
+ * Shared Public Page Utilities for AFC Football League
  *
  * Includes: nav, countdown, toast notifications, skeletons,
  * back-to-top, match card rendering, WhatsApp share, calendar download, QR code
@@ -371,7 +371,7 @@ export function detectLiveMatches(matches) {
  */
 window.shareWhatsApp = function(matchId, teamA, teamB, goalsA, goalsB, label) {
   const text = encodeURIComponent(
-    `⚽ BCC Football Tournament 2026\n${teamA} ${goalsA} — ${goalsB} ${teamB}\n📌 ${label}\n🔗 View: ${SITE_URL}/match.html?id=${matchId}`
+    `⚽ AFC Football League\n${teamA} ${goalsA} — ${goalsB} ${teamB}\n📌 ${label}\n🔗 View: ${SITE_URL}/match.html?id=${matchId}`
   );
   window.open(`https://wa.me/?text=${text}`, "_blank");
 };
@@ -400,12 +400,12 @@ window.addToCalendar = function(title, date, time, venue) {
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//BCC Football Tournament 2026//EN",
+    "PRODID:-//AFC Football League//EN",
     "BEGIN:VEVENT",
     `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
     `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
-    `SUMMARY:${title} - BCC Football 2026`,
-    `DESCRIPTION:BCC Football Tournament 2026 organized by Taw Boyz`,
+    `SUMMARY:${title} - AFC Football League`,
+    `DESCRIPTION:AFC Football League organized by Taw Boyz`,
     `LOCATION:${venue}`,
     "STATUS:CONFIRMED",
     "END:VEVENT",

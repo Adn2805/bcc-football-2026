@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="BCC Football Tournament 2026 – Live Fixtures, Scores & Match Schedule" />
+  <meta name="description" content="AFC Football League – Live Fixtures, Scores & Match Schedule" />
   <meta name="theme-color" content="#0f0a1e" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Fixtures | BCC Football Tournament 2026" />
-  <meta property="og:description" content="Follow live scores, upcoming matches and completed results for BCC Football Tournament 2026." />
+  <meta property="og:title" content="Fixtures | AFC Football League" />
+  <meta property="og:description" content="Follow live scores, upcoming matches and completed results for AFC Football League." />
   <meta property="og:type" content="website" />
 
-  <title>Fixtures | BCC Football Tournament 2026</title>
+  <title>Fixtures | AFC Football League</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -865,7 +865,7 @@
       <a href="index.html" class="nav-logo">
       <div class="nav-logo-icon">⚽</div>
       <div>
-        <div class="nav-logo-text">BCC Football</div>
+        <div class="nav-logo-text">AFC Football</div>
         <div class="nav-logo-sub">Tournament 2026</div>
       </div>
     </a>
@@ -938,6 +938,7 @@
     <button class="filter-btn"        data-filter="group-a"   role="tab" aria-selected="false" aria-controls="matches-section">Group A</button>
     <button class="filter-btn"        data-filter="group-b"   role="tab" aria-selected="false" aria-controls="matches-section">Group B</button>
     <button class="filter-btn"        data-filter="group-c"   role="tab" aria-selected="false" aria-controls="matches-section">Group C</button>
+    <button class="filter-btn"        data-filter="group-d"   role="tab" aria-selected="false" aria-controls="matches-section">Group D</button>
     <button class="filter-btn"        data-filter="qf"        role="tab" aria-selected="false" aria-controls="matches-section">QF</button>
     <button class="filter-btn"        data-filter="sf"        role="tab" aria-selected="false" aria-controls="matches-section">SF</button>
     <button class="filter-btn"        data-filter="final"     role="tab" aria-selected="false" aria-controls="matches-section">Final</button>
@@ -1129,7 +1130,7 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <h3>⚽ BCC Football 2026</h3>
+        <h3>⚽ AFC Football 2026</h3>
         <p>The premier internal football tournament. Passion, teamwork, and glory on every pitch.</p>
       </div>
       <div class="footer-col">
@@ -1152,7 +1153,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 BCC Football Tournament. All rights reserved.</p>
+      <p>© 2026 AFC Football Tournament. All rights reserved.</p>
       <p>Built with ❤️ for the beautiful game</p>
     
     <div class="footer-dev">
@@ -1359,6 +1360,7 @@
     if (s.includes('group a') || (s === 'group' && g === 'a')) return 'group-a';
     if (s.includes('group b') || (s === 'group' && g === 'b')) return 'group-b';
     if (s.includes('group c') || (s === 'group' && g === 'c')) return 'group-c';
+    if (s.includes('group d') || (s === 'group' && g === 'd')) return 'group-d';
     if (s.includes('quarter') || s === 'qf') return 'qf';
     if (s.includes('semi')    || s === 'sf') return 'sf';
     if (s === 'final') return 'final';
@@ -1405,7 +1407,7 @@
     const date     = formatDate(match.matchDate);
     const venue    = match.venue || 'BCC Ground';
     const url      = `${SITE_URL}/fixtures.html`;
-    const text     = `⚽ *BCC Football 2026 – Full Time!*\n\n` +
+    const text     = `⚽ *AFC Football 2026 – Full Time!*\n\n` +
                      `*${teamA}* ${scoreA} – ${scoreB} *${teamB}*\n` +
                      `📍 ${venue} · 📅 ${date}\n\n` +
                      `🔗 More: ${url}`;
@@ -1426,7 +1428,7 @@
     const end    = fmt(new Date(d.getTime() + 90 * 60000)); // +90 min
     const title  = encodeURIComponent(`BCC 2026: ${teamA} vs ${teamB} (${stage})`);
     const loc    = encodeURIComponent(venue);
-    const details = encodeURIComponent(`BCC Football Tournament 2026\n${stage}\nVenue: ${venue}`);
+    const details = encodeURIComponent(`AFC Football League\n${stage}\nVenue: ${venue}`);
     return `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&location=${loc}&details=${details}`;
   }
 

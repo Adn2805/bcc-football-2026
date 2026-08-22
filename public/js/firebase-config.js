@@ -1,6 +1,6 @@
 /**
  * firebase-config.js
- * Firebase Initialization for BCC Football Tournament 2026
+ * Firebase Initialization for AFC Football League
  * 
  * IMPORTANT: Replace the firebaseConfig below with your own project config.
  * Get it from: Firebase Console → Project Settings → Your Apps → Web App → Config
@@ -38,7 +38,7 @@ const auth = getAuth(app);
 const SITE_URL = "https://bcc-football-2026-b09d6.web.app";
 
 // Tournament date for countdown timer
-const TOURNAMENT_DATE = new Date("2026-06-07T08:00:00+05:30");
+const TOURNAMENT_DATE = new Date("2026-08-23T08:00:00+05:30");
 
 // Export for use in other modules
 export { app, db, auth, SITE_URL, TOURNAMENT_DATE };

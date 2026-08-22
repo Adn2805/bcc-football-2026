@@ -1,6 +1,6 @@
 /**
  * standings.js
- * Points Table Calculation Logic for BCC Football Tournament 2026
+ * Points Table Calculation Logic for AFC Football League
  *
  * Calculates W/D/L/GF/GA/GD/Points for each team based on completed matches.
  * Sorting priority: Points → Goal Difference → Goals For
@@ -89,7 +89,7 @@ export function calculateStandings(teams, matches) {
   });
 
   // Group by group letter
-  const standings = { A: [], B: [], C: [] };
+  const standings = { A: [], B: [], C: [], D: [] };
   Object.values(teamMap).forEach(team => {
     if (standings[team.group]) {
       standings[team.group].push(team);
@@ -108,6 +108,7 @@ export function calculateStandings(teams, matches) {
   standings.A = sortGroup(standings.A);
   standings.B = sortGroup(standings.B);
   standings.C = sortGroup(standings.C);
+  standings.D = sortGroup(standings.D);
 
   return standings;
 }
@@ -122,7 +123,7 @@ export function getQualifiedTeams(standings, matches) {
   const matchesList = Array.isArray(matches) ? matches : [];
 
   // Top 2 from each group
-  ["A", "B", "C"].forEach(group => {
+  ["A", "B", "C", "D"].forEach(group => {
     const groupMatches = matchesList.filter(m =>
       m.stage === "group" && m.group && m.group.toUpperCase() === group
     );
@@ -136,15 +137,18 @@ export function getQualifiedTeams(standings, matches) {
     }
   });
 
-  // Rank qualified teams overall: Points desc → GD desc → GF desc
+  // Rank qualified teams overall: Group winners first (1-4), then Runners-up (5-8)
   qualified.sort((a, b) => {
+    if (a.groupRank !== b.groupRank) {
+      return a.groupRank - b.groupRank; // 1 before 2
+    }
     if (b.Pts !== a.Pts) return b.Pts - a.Pts;
     if (b.GD !== a.GD) return b.GD - a.GD;
     if (b.GF !== a.GF) return b.GF - a.GF;
     return (a.name || "").localeCompare(b.name || "");
   });
 
-  // Assign overall rank 1-6 and seed
+  // Assign overall rank 1-8 and seed
   qualified.forEach((team, index) => {
     team.overallRank = index + 1;
     team.seed = index + 1;
@@ -162,7 +166,7 @@ export function renderStandings(standings, containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  const groups = ["A", "B", "C"];
+  const groups = ["A", "B", "C", "D"];
   container.innerHTML = "";
 
   groups.forEach(group => {
