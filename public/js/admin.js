@@ -920,22 +920,22 @@ async function checkAndAdvanceKnockoutLocal(matchId, status, scoreA, scoreB) {
           await updateMatch(nextMatch.id, { teamA_id: "TBD_QF1", teamA_name: "Winner of QF1" });
           logActivity(`Reset Semi Final 1 Team A placeholder`);
         }
-      } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("4")) {
-        const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("1"));
-        if (nextMatch && nextMatch.teamB_id !== "TBD_QF4") {
-          await updateMatch(nextMatch.id, { teamB_id: "TBD_QF4", teamB_name: "Winner of QF4" });
-          logActivity(`Reset Semi Final 1 Team B placeholder`);
-        }
       } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("2")) {
-        const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("2"));
-        if (nextMatch && nextMatch.teamA_id !== "TBD_QF2") {
-          await updateMatch(nextMatch.id, { teamA_id: "TBD_QF2", teamA_name: "Winner of QF2" });
-          logActivity(`Reset Semi Final 2 Team A placeholder`);
+        const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("1"));
+        if (nextMatch && nextMatch.teamB_id !== "TBD_QF2") {
+          await updateMatch(nextMatch.id, { teamB_id: "TBD_QF2", teamB_name: "Winner of QF2" });
+          logActivity(`Reset Semi Final 1 Team B placeholder`);
         }
       } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("3")) {
         const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("2"));
-        if (nextMatch && nextMatch.teamB_id !== "TBD_QF3") {
-          await updateMatch(nextMatch.id, { teamB_id: "TBD_QF3", teamB_name: "Winner of QF3" });
+        if (nextMatch && nextMatch.teamA_id !== "TBD_QF3") {
+          await updateMatch(nextMatch.id, { teamA_id: "TBD_QF3", teamA_name: "Winner of QF3" });
+          logActivity(`Reset Semi Final 2 Team A placeholder`);
+        }
+      } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("4")) {
+        const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("2"));
+        if (nextMatch && nextMatch.teamB_id !== "TBD_QF4") {
+          await updateMatch(nextMatch.id, { teamB_id: "TBD_QF4", teamB_name: "Winner of QF4" });
           logActivity(`Reset Semi Final 2 Team B placeholder`);
         }
       }
@@ -983,32 +983,32 @@ async function checkAndAdvanceKnockoutLocal(matchId, status, scoreA, scoreB) {
         });
         logActivity(`Advanced ${winnerName} (QF1 Winner) to Semi Final 1`);
       }
-    } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("4")) {
+    } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("2")) {
       const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("1"));
       if (nextMatch && (nextMatch.teamB_id !== winnerId || nextMatch.teamB_name !== winnerName)) {
         await updateMatch(nextMatch.id, {
           teamB_id: winnerId,
           teamB_name: winnerName
         });
-        logActivity(`Advanced ${winnerName} (QF4 Winner) to Semi Final 1`);
+        logActivity(`Advanced ${winnerName} (QF2 Winner) to Semi Final 1`);
       }
-    } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("2")) {
+    } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("3")) {
       const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("2"));
       if (nextMatch && (nextMatch.teamA_id !== winnerId || nextMatch.teamA_name !== winnerName)) {
         await updateMatch(nextMatch.id, {
           teamA_id: winnerId,
           teamA_name: winnerName
         });
-        logActivity(`Advanced ${winnerName} (QF2 Winner) to Semi Final 2`);
+        logActivity(`Advanced ${winnerName} (QF3 Winner) to Semi Final 2`);
       }
-    } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("3")) {
+    } else if (match.matchLabel && match.matchLabel.toLowerCase().includes("4")) {
       const nextMatch = allMatches.find(m => m.stage === "SF" && m.matchLabel && m.matchLabel.toLowerCase().includes("2"));
       if (nextMatch && (nextMatch.teamB_id !== winnerId || nextMatch.teamB_name !== winnerName)) {
         await updateMatch(nextMatch.id, {
           teamB_id: winnerId,
           teamB_name: winnerName
         });
-        logActivity(`Advanced ${winnerName} (QF3 Winner) to Semi Final 2`);
+        logActivity(`Advanced ${winnerName} (QF4 Winner) to Semi Final 2`);
       }
     }
   } else if (match.stage === "SF") {
@@ -1335,7 +1335,7 @@ function renderBracketAdmin() {
     if (isGroupStageComplete) {
       generatorHtml = `
         <div class="alert alert-success" style="margin-bottom:16px; border-color:rgba(16,185,129,0.4); background:rgba(16,185,129,0.05);">
-          🎉 <strong>Group Stage Complete!</strong> All ${totalGroupCount} group matches have been played. You can now automatically seed the 6 qualified teams and generate the knockout brackets.
+          🎉 <strong>Group Stage Complete!</strong> All ${totalGroupCount} group matches have been played. You can now automatically seed the 8 qualified teams and generate the knockout brackets.
         </div>
         <button class="admin-btn admin-btn-gold admin-btn-full" id="generate-knockouts-btn" onclick="generateKnockoutFixturesHandler()" style="margin-bottom:24px;">
           🏆 Generate Knockout Fixtures
@@ -1344,7 +1344,7 @@ function renderBracketAdmin() {
     } else {
       generatorHtml = `
         <div class="alert alert-warning" style="margin-bottom:16px; border-color:rgba(245,158,11,0.3); background:rgba(245,158,11,0.04);">
-          ⏳ <strong>Group Stage In Progress:</strong> Completed ${completedGroupCount} of ${totalGroupCount || 18} matches. Once all matches are completed, you will be able to generate the knockout fixtures here.
+          ⏳ <strong>Group Stage In Progress:</strong> Completed ${completedGroupCount} of ${totalGroupCount || 24} matches. Once all matches are completed, you will be able to generate the knockout fixtures here.
         </div>
         <button class="admin-btn admin-btn-full" disabled style="background:#374151; color:#9ca3af; border:1px solid #4b5563; cursor:not-allowed; margin-bottom:24px;">
           🏆 Generate Knockout Fixtures (Locked)

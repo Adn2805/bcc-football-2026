@@ -122,8 +122,9 @@ export function getQualifiedTeams(standings, matches) {
   const qualified = [];
   const matchesList = Array.isArray(matches) ? matches : [];
 
-  // Top 2 from each group
-  ["A", "B", "C", "D"].forEach(group => {
+  // Return in exact sequence: A1, A2, C1, C2, B1, B2, D1, D2
+  const groupOrder = ["A", "C", "B", "D"];
+  groupOrder.forEach(group => {
     const groupMatches = matchesList.filter(m =>
       m.stage === "group" && m.group && m.group.toUpperCase() === group
     );
@@ -132,23 +133,12 @@ export function getQualifiedTeams(standings, matches) {
 
     if (isComplete) {
       const groupStandings = standings[group] || [];
-      if (groupStandings.length >= 1) qualified.push({ ...groupStandings[0], groupRank: 1 });
-      if (groupStandings.length >= 2) qualified.push({ ...groupStandings[1], groupRank: 2 });
+      if (groupStandings.length >= 1) qualified.push({ ...groupStandings[0], groupRank: 1, seedGroup: group });
+      if (groupStandings.length >= 2) qualified.push({ ...groupStandings[1], groupRank: 2, seedGroup: group });
     }
   });
 
-  // Rank qualified teams overall: Group winners first (1-4), then Runners-up (5-8)
-  qualified.sort((a, b) => {
-    if (a.groupRank !== b.groupRank) {
-      return a.groupRank - b.groupRank; // 1 before 2
-    }
-    if (b.Pts !== a.Pts) return b.Pts - a.Pts;
-    if (b.GD !== a.GD) return b.GD - a.GD;
-    if (b.GF !== a.GF) return b.GF - a.GF;
-    return (a.name || "").localeCompare(b.name || "");
-  });
-
-  // Assign overall rank 1-8 and seed
+  // Assign overall rank and seed dynamically based on this order
   qualified.forEach((team, index) => {
     team.overallRank = index + 1;
     team.seed = index + 1;

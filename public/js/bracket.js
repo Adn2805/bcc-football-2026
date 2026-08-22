@@ -132,9 +132,7 @@ function svgConnector(matchCount) {
 }
 
 /**
- * MAIN RENDER — Desktop horizontal bracket
- */
-function renderDesktopBracket(knockout, containerId) {
+ * MAIN RENDER — Desktop horizfunction renderDesktopBracket(knockout, containerId) {
   const { qf, sf, final } = knockout;
 
   const qf1 = qf[0] || null;
@@ -149,82 +147,90 @@ function renderDesktopBracket(knockout, containerId) {
   if (!el) return;
 
   el.innerHTML = `
-    <div class="bracket-desktop" style="height:420px; align-items: stretch; padding: 10px 0;">
+    <div class="bracket-desktop" style="height:420px; align-items: stretch; padding: 10px 0; justify-content: space-between;">
 
-      <!-- QUARTER FINALS -->
-      <div class="bracket-round" style="height:420px; justify-content: space-between;">
-        <div class="bracket-round-header">⚡ Quarter Finals</div>
-        <div class="bracket-round-matches" style="height:380px; display:flex; flex-direction:column; justify-content:space-between; gap:0;">
-          <div style="height:180px; display:flex; flex-direction:column; justify-content:space-between;">
-            ${renderBracketMatchCard(qf1)}
-            ${renderBracketMatchCard(qf4)}
-          </div>
-          <div style="height:180px; display:flex; flex-direction:column; justify-content:space-between;">
-            ${renderBracketMatchCard(qf2)}
-            ${renderBracketMatchCard(qf3)}
+      <!-- LEFT COLUMN: QF1 & QF2 (Groups A & C) -->
+      <div class="bracket-round" style="height:420px; justify-content: space-between; min-width:200px;">
+        <div class="bracket-round-header">⚡ Left Quarter Finals</div>
+        <div class="bracket-round-matches" style="height:380px; display:flex; flex-direction:column; justify-content:space-between; padding: 20px 0; box-sizing: border-box;">
+          ${renderBracketMatchCard(qf1)}
+          ${renderBracketMatchCard(qf2)}
+        </div>
+      </div>
+
+      <!-- LEFT CONNECTOR: QF1 & QF2 → SF1 -->
+      <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; flex-shrink:0; width:40px; position:relative; height:420px; margin-top:34px;">
+        <svg width="40" height="420" viewBox="0 0 40 420" style="overflow:visible;">
+          <line x1="0" y1="90" x2="20" y2="90" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
+          <line x1="0" y1="290" x2="20" y2="290" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
+          <line x1="20" y1="90" x2="20" y2="290" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
+          <line x1="20" y1="190" x2="40" y2="190" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
+          <circle cx="20" cy="190" r="4" fill="rgba(0, 94, 255,0.7)"/>
+        </svg>
+      </div>
+
+      <!-- LEFT-CENTER COLUMN: SF1 -->
+      <div class="bracket-round" style="height:420px; justify-content: space-between; min-width:200px;">
+        <div class="bracket-round-header">🏟️ Semi Final 1</div>
+        <div class="bracket-round-matches" style="height:380px; display:flex; flex-direction:column; justify-content:center;">
+          ${renderBracketMatchCard(sf1)}
+        </div>
+      </div>
+
+      <!-- CENTER-LEFT CONNECTOR: SF1 → Final -->
+      <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; flex-shrink:0; width:40px; position:relative; height:420px; margin-top:34px;">
+        <svg width="40" height="420" viewBox="0 0 40 420" style="overflow:visible;">
+          <line x1="0" y1="190" x2="20" y2="190" stroke="rgba(245,158,11,0.5)" stroke-width="2"/>
+          <line x1="20" y1="190" x2="20" y2="120" stroke="rgba(245,158,11,0.5)" stroke-width="2"/>
+          <line x1="20" y1="120" x2="40" y2="120" stroke="rgba(245,158,11,0.5)" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- CENTER COLUMN: GRAND FINAL & CHAMPION -->
+      <div class="bracket-round" style="height:420px; min-width:210px; justify-content: space-between;">
+        <div class="bracket-round-header final-header">🏆 Grand Final</div>
+        <div class="bracket-round-matches" style="height:380px; display:flex; flex-direction:column; justify-content:space-between; padding: 20px 0; box-sizing: border-box; align-items:center;">
+          <div style="width:100%;">${renderBracketMatchCard(fin)}</div>
+          <div style="display:flex; justify-content:center; align-items:center; width:100%; flex:1;">
+            ${renderChampionBox(fin)}
           </div>
         </div>
       </div>
 
-      <!-- QF → SF Connector -->
-      <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; flex-shrink:0; width:50px; gap:0; position:relative; height:420px; margin-top:34px;">
-        <svg width="50" height="420" viewBox="0 0 50 420" style="overflow:visible;">
-          <!-- Upper QF1 & QF4 → SF1 -->
-          <line x1="0" y1="42.5" x2="25" y2="42.5" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
-          <line x1="0" y1="137.5" x2="25" y2="137.5" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
-          <line x1="25" y1="42.5" x2="25" y2="137.5" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
-          <line x1="25" y1="90" x2="50" y2="90" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
-          <circle cx="25" cy="90" r="4" fill="rgba(0, 94, 255,0.7)"/>
-
-          <!-- Lower QF2 & QF3 → SF2 -->
-          <line x1="0" y1="282.5" x2="25" y2="282.5" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
-          <line x1="0" y1="377.5" x2="25" y2="377.5" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
-          <line x1="25" y1="282.5" x2="25" y2="377.5" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
-          <line x1="25" y1="330" x2="50" y2="330" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
-          <circle cx="25" cy="330" r="4" fill="rgba(0, 94, 255,0.7)"/>
+      <!-- CENTER-RIGHT CONNECTOR: SF2 → Final -->
+      <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; flex-shrink:0; width:40px; position:relative; height:420px; margin-top:34px;">
+        <svg width="40" height="420" viewBox="0 0 40 420" style="overflow:visible;">
+          <line x1="40" y1="190" x2="20" y2="190" stroke="rgba(245,158,11,0.5)" stroke-width="2"/>
+          <line x1="20" y1="190" x2="20" y2="120" stroke="rgba(245,158,11,0.5)" stroke-width="2"/>
+          <line x1="20" y1="120" x2="0" y2="120" stroke="rgba(245,158,11,0.5)" stroke-width="2"/>
         </svg>
       </div>
 
-      <!-- SEMI FINALS -->
-      <div class="bracket-round" style="height:420px; justify-content: space-between;">
-        <div class="bracket-round-header">🏟️ Semi Finals</div>
-        <div class="bracket-round-matches" style="height:380px; display:flex; flex-direction:column; justify-content:space-between; padding: 47.5px 0; box-sizing: border-box; gap:0;">
-          ${renderBracketMatchCard(sf1)}
+      <!-- RIGHT-CENTER COLUMN: SF2 -->
+      <div class="bracket-round" style="height:420px; justify-content: space-between; min-width:200px;">
+        <div class="bracket-round-header">🏟️ Semi Final 2</div>
+        <div class="bracket-round-matches" style="height:380px; display:flex; flex-direction:column; justify-content:center;">
           ${renderBracketMatchCard(sf2)}
         </div>
       </div>
 
-      <!-- SF → Final Connector -->
-      <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; flex-shrink:0; width:50px; position:relative; height:420px; margin-top:34px;">
-        <svg width="50" height="420" viewBox="0 0 50 420" style="overflow:visible;">
-          <line x1="0" y1="90" x2="25" y2="90" stroke="rgba(245,158,11,0.5)" stroke-width="2"/>
-          <line x1="25" y1="90" x2="25" y2="330" stroke="rgba(245,158,11,0.5)" stroke-width="2"/>
-          <line x1="0" y1="330" x2="25" y2="330" stroke="rgba(245,158,11,0.5)" stroke-width="2"/>
-          <line x1="25" y1="210" x2="50" y2="210" stroke="rgba(245,158,11,0.5)" stroke-width="2"/>
-          <circle cx="25" cy="210" r="4" fill="rgba(245,158,11,0.8)"/>
+      <!-- RIGHT CONNECTOR: QF3 & QF4 → SF2 -->
+      <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; flex-shrink:0; width:40px; position:relative; height:420px; margin-top:34px;">
+        <svg width="40" height="420" viewBox="0 0 40 420" style="overflow:visible;">
+          <line x1="40" y1="90" x2="20" y2="90" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
+          <line x1="40" y1="290" x2="20" y2="290" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
+          <line x1="20" y1="90" x2="20" y2="290" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
+          <line x1="20" y1="190" x2="0" y2="190" stroke="rgba(0, 94, 255,0.5)" stroke-width="2"/>
+          <circle cx="20" cy="190" r="4" fill="rgba(0, 94, 255,0.7)"/>
         </svg>
       </div>
 
-      <!-- FINAL -->
-      <div class="bracket-round" style="height:420px; min-width:200px; justify-content: space-between;">
-        <div class="bracket-round-header final-header">🏆 Grand Final</div>
-        <div class="bracket-round-matches" style="height:380px; display:flex; flex-direction:column; justify-content:center; padding: 167.5px 0; box-sizing: border-box; gap:0;">
-          ${renderBracketMatchCard(fin)}
-        </div>
-      </div>
-
-      <!-- Final → Champion Connector -->
-      <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; flex-shrink:0; width:40px; height:420px; margin-top:34px;">
-        <svg width="40" height="420" viewBox="0 0 40 420">
-          <line x1="0" y1="210" x2="40" y2="210" stroke="rgba(245,158,11,0.6)" stroke-width="2" stroke-dasharray="4 3"/>
-        </svg>
-      </div>
-
-      <!-- CHAMPION -->
-      <div class="bracket-round" style="height:420px; min-width:170px; justify-content: space-between;">
-        <div class="bracket-round-header final-header">🥇 Winner</div>
-        <div style="display:flex; justify-content:center; align-items:center; height:380px;">
-          ${renderChampionBox(fin)}
+      <!-- RIGHT COLUMN: QF3 & QF4 (Groups B & D) -->
+      <div class="bracket-round" style="height:420px; justify-content: space-between; min-width:200px;">
+        <div class="bracket-round-header">⚡ Right Quarter Finals</div>
+        <div class="bracket-round-matches" style="height:380px; display:flex; flex-direction:column; justify-content:space-between; padding: 20px 0; box-sizing: border-box;">
+          ${renderBracketMatchCard(qf3)}
+          ${renderBracketMatchCard(qf4)}
         </div>
       </div>
 

@@ -146,14 +146,14 @@ export async function generateKnockoutFixtures(qualifiedTeams, defaultDate = "20
     .map(d => deleteDoc(doc(db, "matches", d.id)));
   await Promise.all(deletePromises);
 
-  // 1. Create QF1: Seed 1 vs Seed 8
+  // 1. Create QF1: Group A (A1 vs A2)
   const qf1Id = await addMatch({
     stage: "QF",
-    matchLabel: "Quarter Final 1",
+    matchLabel: "Quarter Final 1 (Group A)",
     teamA_id: qualifiedTeams[0].id,
     teamA_name: qualifiedTeams[0].name,
-    teamB_id: qualifiedTeams[7].id,
-    teamB_name: qualifiedTeams[7].name,
+    teamB_id: qualifiedTeams[1].id,
+    teamB_name: qualifiedTeams[1].name,
     teamA_goals: null,
     teamB_goals: null,
     date: defaultDate,
@@ -164,14 +164,14 @@ export async function generateKnockoutFixtures(qualifiedTeams, defaultDate = "20
     mom_team: null
   });
 
-  // 2. Create QF2: Seed 2 vs Seed 7
+  // 2. Create QF2: Group C (C1 vs C2)
   const qf2Id = await addMatch({
     stage: "QF",
-    matchLabel: "Quarter Final 2",
-    teamA_id: qualifiedTeams[1].id,
-    teamA_name: qualifiedTeams[1].name,
-    teamB_id: qualifiedTeams[6].id,
-    teamB_name: qualifiedTeams[6].name,
+    matchLabel: "Quarter Final 2 (Group C)",
+    teamA_id: qualifiedTeams[2].id,
+    teamA_name: qualifiedTeams[2].name,
+    teamB_id: qualifiedTeams[3].id,
+    teamB_name: qualifiedTeams[3].name,
     teamA_goals: null,
     teamB_goals: null,
     date: defaultDate,
@@ -182,12 +182,12 @@ export async function generateKnockoutFixtures(qualifiedTeams, defaultDate = "20
     mom_team: null
   });
 
-  // 3. Create QF3: Seed 3 vs Seed 6
+  // 3. Create QF3: Group B (B1 vs B2)
   const qf3Id = await addMatch({
     stage: "QF",
-    matchLabel: "Quarter Final 3",
-    teamA_id: qualifiedTeams[2].id,
-    teamA_name: qualifiedTeams[2].name,
+    matchLabel: "Quarter Final 3 (Group B)",
+    teamA_id: qualifiedTeams[4].id,
+    teamA_name: qualifiedTeams[4].name,
     teamB_id: qualifiedTeams[5].id,
     teamB_name: qualifiedTeams[5].name,
     teamA_goals: null,
@@ -200,14 +200,14 @@ export async function generateKnockoutFixtures(qualifiedTeams, defaultDate = "20
     mom_team: null
   });
 
-  // 4. Create QF4: Seed 4 vs Seed 5
+  // 4. Create QF4: Group D (D1 vs D2)
   const qf4Id = await addMatch({
     stage: "QF",
-    matchLabel: "Quarter Final 4",
-    teamA_id: qualifiedTeams[3].id,
-    teamA_name: qualifiedTeams[3].name,
-    teamB_id: qualifiedTeams[4].id,
-    teamB_name: qualifiedTeams[4].name,
+    matchLabel: "Quarter Final 4 (Group D)",
+    teamA_id: qualifiedTeams[6].id,
+    teamA_name: qualifiedTeams[6].name,
+    teamB_id: qualifiedTeams[7].id,
+    teamB_name: qualifiedTeams[7].name,
     teamA_goals: null,
     teamB_goals: null,
     date: defaultDate,
@@ -218,14 +218,14 @@ export async function generateKnockoutFixtures(qualifiedTeams, defaultDate = "20
     mom_team: null
   });
 
-  // 5. Create SF1: Winner of QF1 vs Winner of QF4
+  // 5. Create SF1: Winner of QF1 vs Winner of QF2
   const sf1Id = await addMatch({
     stage: "SF",
     matchLabel: "Semi Final 1",
     teamA_id: "TBD_QF1",
     teamA_name: "Winner of QF1",
-    teamB_id: "TBD_QF4",
-    teamB_name: "Winner of QF4",
+    teamB_id: "TBD_QF2",
+    teamB_name: "Winner of QF2",
     teamA_goals: null,
     teamB_goals: null,
     date: defaultDate,
@@ -236,14 +236,14 @@ export async function generateKnockoutFixtures(qualifiedTeams, defaultDate = "20
     mom_team: null
   });
 
-  // 6. Create SF2: Winner of QF2 vs Winner of QF3
+  // 6. Create SF2: Winner of QF3 vs Winner of QF4
   const sf2Id = await addMatch({
     stage: "SF",
     matchLabel: "Semi Final 2",
-    teamA_id: "TBD_QF2",
-    teamA_name: "Winner of QF2",
-    teamB_id: "TBD_QF3",
-    teamB_name: "Winner of QF3",
+    teamA_id: "TBD_QF3",
+    teamA_name: "Winner of QF3",
+    teamB_id: "TBD_QF4",
+    teamB_name: "Winner of QF4",
     teamA_goals: null,
     teamB_goals: null,
     date: defaultDate,
