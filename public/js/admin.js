@@ -907,9 +907,45 @@ window.adjustScore = function(team, delta) {
   }
 };
 
+async function autoGenerateKnockoutFixturesIfNeeded() {
+  const groupMatches = allMatches.filter(m => m.stage === "group");
+  const isGroupStageComplete = groupMatches.length > 0 && groupMatches.every(m => m.status === "completed");
+
+  if (!isGroupStageComplete) return;
+
+  // Check if knockout matches are already generated
+  const hasQFs = allMatches.some(m => m.stage === "QF");
+  if (hasQFs) return; // Already generated, don't generate again!
+
+  const standings = calculateStandings(allTeams, allMatches);
+  const qualified = getQualifiedTeams(standings, allMatches);
+
+  if (qualified.length !== 8) {
+    console.warn("Could not find exactly 8 qualified teams during auto-generation.");
+    return;
+  }
+
+  try {
+    console.log("Auto-generating knockout fixtures...");
+    await generateKnockoutFixtures(qualified);
+    logActivity("Auto-generated knockout fixtures for the 8 qualified teams");
+    showAdminToast("✅ Group stage complete! Knockout fixtures generated automatically.", "success");
+    await updateSettings({ status: "knockout", currentRound: "Knockout Stage" });
+  } catch (err) {
+    console.error("Auto-generation of knockout fixtures failed:", err);
+  }
+}
+
 async function checkAndAdvanceKnockoutLocal(matchId, status, scoreA, scoreB) {
   const match = allMatches.find(m => m.id === matchId);
-  if (!match || match.stage === "group") return;
+  if (!match) return;
+
+  if (match.stage === "group") {
+    if (status === "completed") {
+      await autoGenerateKnockoutFixturesIfNeeded();
+    }
+    return;
+  }
 
   if (status !== "completed") {
     // Reset next-stage placeholders if the status was changed back from completed
