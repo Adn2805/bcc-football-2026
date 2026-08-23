@@ -143,19 +143,43 @@ input,select,textarea { font-family:inherit; }
 }
 
 @media (max-width: 480px) {
+  .nav-container {
+    padding: 0 10px !important;
+    gap: 8px !important;
+  }
   .nav-brand-container {
-    gap: 8px;
+    gap: 6px !important;
+    max-width: calc(100% - 45px) !important; /* leave space for hamburger menu */
   }
   .nav-dev-label {
-    display: none; /* hide label on mobile to save horizontal space */
+    display: none !important; /* hide label on mobile to save horizontal space */
   }
   .nav-dev {
-    border-left: 1px solid rgba(255,255,255,0.15);
-    padding-left: 8px;
-    justify-content: center;
+    border-left: 1px solid rgba(255,255,255,0.12) !important;
+    padding-left: 6px !important;
+    justify-content: center !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
   }
   .nav-dev a {
-    font-size: 0.7rem;
+    font-size: 0 !important; /* hide long '@__adnan__28' text node */
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  .nav-dev a svg {
+    width: 10px !important;
+    height: 10px !important;
+    margin-right: 2px !important;
+    flex-shrink: 0 !important;
+  }
+  .nav-dev a::after {
+    content: "Adnan" !important; /* display clean, shorter handle */
+    font-size: 0.62rem !important;
+    font-weight: 700 !important;
+  }
+  .nav-hamburger {
+    margin-left: auto !important; /* push hamburger to the right and keep distance */
+    padding: 8px !important;
   }
 }
 
@@ -1585,5 +1609,34 @@ input,select,textarea { font-family:inherit; }
   .standings-table tbody tr:hover td:first-child,
   .standings-table tbody tr:hover td:nth-child(2) {
     background: rgba(245, 158, 11, 0.1) !important;
+  }
+}
+
+/* Standings Team Name constraints for narrow mobile viewports (max-width: 480px) */
+@media (max-width: 480px) {
+  .standings-table th:nth-child(2),
+  .standings-table td:nth-child(2) {
+    max-width: 105px !important;
+    min-width: 105px !important;
+    width: 105px !important;
+  }
+  .team-name-cell {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+  }
+  .team-name-cell span {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: inline-block !important;
+    max-width: calc(100% - 26px) !important; /* leaves space for 22px crest + 4px gap */
+  }
+  .q-tag {
+    font-size: 0.55rem !important;
+    padding: 1px 3px !important;
+    margin-left: 2px !important;
   }
 }
